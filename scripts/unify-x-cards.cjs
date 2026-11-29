@@ -33,7 +33,7 @@ for(const file of files){
  const clean=head.replace(/<meta\b[^>]*>/gi,t=>/^(og:|twitter:)/.test(attr(t,'property'))||/^twitter:/.test(attr(t,'name'))?'':t);
  const extra=canon?'':'\n<link rel="canonical" href="'+enc(url)+'">';
  const insertion=extra+'\n'+tags.map(t=>'<meta '+t[0]+'="'+t[1]+'" content="'+enc(t[2])+'">').join('\n')+'\n';
- const dst=src.replace(match[0],match[0].replace(head,clean.trimEnd()+insertion));
+ const dst=src.replace(match[0],()=>match[0].replace(head,()=>clean.replace(/[ \t]+$/gm,'').trimEnd()+insertion));
  if(dst!==src){fs.writeFileSync(file,dst);updated++}
  const newhead=(dst.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)||[])[1]||'';
  for(const name of ['og:title','og:description','og:url','og:image']){
