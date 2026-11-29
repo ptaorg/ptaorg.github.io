@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Normalize all public tracked HTML X/OG metadata while retaining page-specific text.
 const fs=require('fs'), cp=require('child_process');
-const host='https://ptaorg.com', image=host+'/assets/og-image.png';
+const host='https://ptaorg.com', image=host+'/assets/ptaorg-x-card-20261129.jpg';
 const files=cp.execFileSync('git',['ls-files','-z','--','*.html'],{encoding:'utf8'}).split('\0').filter(Boolean);
 const attr=(tag,key)=>{const m=tag.match(new RegExp('\\b'+key+'\\s*=\\s*(["\\x27])([^"\\x27]*)\\1','i'));return m?m[2]:''};
 const meta=(head,kind,name)=>{const tags=head.match(/<meta\b[^>]*>/gi)||[];return (tags.map(t=>({key:attr(t,kind),content:attr(t,'content')})).find(x=>x.key===name)||{}).content||''};
