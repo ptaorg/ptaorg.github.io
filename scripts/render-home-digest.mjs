@@ -16,7 +16,7 @@ const newsHTML=newest.map(a=>{
  const date=a.modified||a.published,href=String(a.url||'').replace(/^https:\/\/ptaorg\.com\//,'');
  if(!/^(?:journal\/)?[\w./-]+\.html$/.test(href))throw Error('Unexpected journal URL: '+href);
  const kind=(a.published&&a.modified&&a.modified>a.published)?'更新':'新規公開';
- return '<li><div class="update-meta"><span class="label label-analysis">当委員会の論考</span><span class="update-kind">'+kind+'</span><time datetime="'+date+'">'+date+'</time></div><h3><a href="'+esc(href)+'">'+esc(a.title)+'</a></h3>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+'</li>';
+ return '<li><div class="update-meta"><span class="update-kind">'+kind+'</span><time datetime="'+date+'">'+date+'</time></div><h3><a href="'+esc(href)+'">'+esc(a.title)+'</a></h3></li>';
 }).join('\n');
 const file=path.join(root,'index.html'),original=fs.readFileSync(file,'utf8');
 let html=original;
