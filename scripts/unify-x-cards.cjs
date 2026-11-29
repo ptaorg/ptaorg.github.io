@@ -5,14 +5,13 @@ const host='https://ptaorg.com', image=host+'/assets/og-image.png';
 const files=cp.execFileSync('git',['ls-files','-z','--','*.html'],{encoding:'utf8'}).split('\0').filter(Boolean);
 const attr=(tag,key)=>{const m=tag.match(new RegExp('\\b'+key+'\\s*=\\s*(["\\x27])([^"\\x27]*)\\1','i'));return m?m[2]:''};
 const meta=(head,kind,name)=>{const tags=head.match(/<meta\b[^>]*>/gi)||[];return (tags.map(t=>({key:attr(t,kind),content:attr(t,'content')})).find(x=>x.key===name)||{}).content||''};
-const enc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const enc=s=>s.replace(/&(?!(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]+);)/gi,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 let updated=0,skipped=0;const errors=[];
 for(const file of files){
  if(/^(tools|tests|test|fixtures|vendor|node_modules)\//.test(file)){skipped++;continue}
  const src=fs.readFileSync(file,'utf8'), match=src.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i);
  if(!match){skipped++;continue}
  const head=match[1];
- if(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head)){skipped++;continue}
  const title=meta(head,'property','og:title')||meta(head,'name','twitter:title')||(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'PTA適正化推進委員会';
  const desc=meta(head,'name','description')||meta(head,'property','og:description')||'学校とPTAの関係を一次資料に基づいて検証します。';
  const canon=(head.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)||[])[0];
