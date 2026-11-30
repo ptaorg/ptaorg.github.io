@@ -70,16 +70,23 @@ jobs:
                       if phrase == "学校別の個別評価は掲載していません。":
                           continue
                       out = re.sub(r'<p(?:\s[^>]*)?>\s*' + re.escape(phrase) + r'\s*</p>', '', out)
-                  out = re.sub(r'<p(?:\s[^>]*)?>\s*</p>', '', out)
                   # An empty assessment-premise section adds nothing. Preserve its heading ID as an anchor.
+                  removed_ids = []
                   def clean_empty_premise(m):
                       part = m.group(0)
                       if not re.fullmatch(r'<section class="archive-section">\s*<h2(?:\s[^>]*)?>評価の前提</h2>\s*<div class="archive-assessment-note">\s*(?:<p>学校別の個別評価は掲載していません。</p>\s*)?</div>\s*</section>', part):
                           return part
                       id_match = re.search(r'<h2\s+id="([^"]+)"', part)
+                      if id_match:
+                          removed_ids.append(id_match.group(1))
                       return '<span id="' + id_match.group(1) + '"></span>' if id_match else ''
                   out = re.sub(r'<section class="archive-section">\s*<h2(?:\s[^>]*)?>評価の前提</h2>[\s\S]*?</section>', clean_empty_premise, out)
-                  out = re.sub(r'<li>\s*<a href="#[^"]+">評価の前提</a>\s*</li>', '', out)
+                  if '<span id="sec-4"></span>' in out and not re.search(r'<h2[^>]*>評価の前提</h2>', out):
+                      removed_ids.append('sec-4')
+                  for anchor in set(removed_ids):
+                      out = re.sub(r'<li>\s*<a href="#' + re.escape(anchor) + r'">(?:<span class="toc-no">\d+</span><span>)?評価の前提(?:</span>)?</a>\s*</li>', '', out)
+                  if removed_ids:
+                      out = out.replace('このページの目次（10項目）', 'このページの目次（9項目）')
               else:
                   out = out.replace("　既存研究に基づく記述です。追加審査の対象は、制度原本、適用校、制定決裁、指示経路及び公法上の授権です。", "")
                   out = re.sub(r'<p>確認状況：既存公開ページの本文・出典リンクを確認。今回の統合では外部原本の独立再照合は未実施。[^<]*</p>', '', out)
