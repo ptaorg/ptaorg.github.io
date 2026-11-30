@@ -173,7 +173,7 @@ const links = (a) =>
 function schoolList(m) {
   return m.schools.length
     ? `<ul>${m.schools.map((s) => `<li data-school-url="${e(s.url)}" data-school-type="${e(s.type)}"><a href="${e(s.url)}">${e(s.name)}</a>（${e(s.type)}）</li>`).join("")}</ul>`
-    : "<p>既存mainの学校別アーカイブに、この設置主体に一致する登録はありません。資料不存在を意味しません。</p>";
+    : "<p>学校別資料の公開索引：0校</p>";
 }
 function renderRegion(m, index) {
   return page(
