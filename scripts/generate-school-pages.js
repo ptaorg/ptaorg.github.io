@@ -207,16 +207,8 @@ ${checkItems.map(([label, value]) => `        <li><strong>${escapeHtml(label)}</
       </ol>`;
 }
 
-function renderAssessmentPremise(record) {
-  const pendingNote = displayStatus(record.status) === "未評価"
-    ? "学校別の個別評価は掲載していません。"
-    : "評価状況は、掲載資料から確認できる運用上の疑義の強さを示すものです。特定の学校・PTAについて法令違反を断定するものではありません。";
-  return `<p>${escapeHtml(pendingNote)}</p>
-      <p>表示内容は、資料に書かれている事実、資料だけでは確認できない点、当委員会の評価を分けています。未掲載資料、口頭説明、後日是正済みの運用までは反映できていない場合があります。</p>`;
-}
-
 function renderSummary(record) {
-  const summary = record.summary || "PTA関連資料の確認状況を整理しています。";
+  const summary = record.summary || "PTA関連資料";
   if (!sourceImages(record).length && !pdfLinks(record).length && !meaningfulDocuments(record).length) {
     return "この学校について、根拠となる資料と個別評価は掲載していません。";
   }
@@ -232,7 +224,7 @@ function renderSchoolPage(record) {
   const statusClass = statusClassFor(record.status, record.statusClass);
   const ogImage = record.ogImage && publicPathExists(record.ogImage) ? record.ogImage : "/assets/ogp/atsugi/default.png";
   const title = `${record.schoolName} PTA関連資料・評価 | PTA適正化推進委員会`;
-  const fallbackDescription = `${record.schoolName}のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。`;
+  const fallbackDescription = `${record.schoolName}のPTA関連資料・学校別評価。`;
   const description = record.ogDescription || record.description || renderSummary(record) || fallbackDescription;
   const ogDescription = record.ogDescription || description;
   const documentName = meaningfulDocuments(record).join("、") || "確認資料なし";
@@ -309,20 +301,12 @@ ${renderResearchNoteLink(record) ? `    ${renderResearchNoteLink(record)}\n` : "
 
     <section class="archive-section">
       <h2>確認対象と根拠資料</h2>
-      <p class="archive-section-lead">掲載資料と学校別データに記録した確認事項に基づき、PTA入会意思確認、会費徴収、個人情報、学校関与の観点から整理しています。</p>
       ${renderSourceEvidence(record)}
     </section>
 
     <section class="archive-section">
       <h2>確認範囲</h2>
       ${renderReviewScope(record)}
-    </section>
-
-    <section class="archive-section">
-      <h2>評価の前提</h2>
-      <div class="archive-assessment-note">
-        ${renderAssessmentPremise(record)}
-      </div>
     </section>
 
     <section class="archive-section">
