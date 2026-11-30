@@ -316,8 +316,8 @@
       <div class="detail-layout">
         <div class="detail-main">
           <section class="detail-section" id="overview"><h2>${icon('list')}調査の概要</h2>
-            ${(m.summary||[]).map(t=>`<p>${esc(t)}</p>`).join('')||'<p>この地域は学校別資料の索引のみを登録しています。教育委員会の回答や研究ノートが登録された時点で、ここに概要を掲載します。</p>'}
-            <div class="municipality-overview"><section><h3>行政回答の登録状況</h3><p>${resp.length?`公開索引に${resp.length}件を登録しています。`:'公開済み回答の登録は0件です。'} <a href="#responses">回答・原資料を確認する</a></p></section><section><h3>未確認事項</h3>${(m.unknowns||[]).length?`<ul>${m.unknowns.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:'<p>未確認事項の記録は未登録です。</p>'}</section></div>
+            ${(m.summary||[]).map(t=>`<p>${esc(t)}</p>`).join('')||'<p>学校別資料の索引を掲載。</p>'}
+            <div class="municipality-overview"><section><h3>行政回答の登録状況</h3><p>${resp.length?`公開索引に${resp.length}件を登録しています。`:'公開済み回答の登録は0件です。'} <a href="#responses">回答・原資料を確認する</a></p></section>${(m.unknowns||[]).length?`<section><h3>行政への確認事項</h3><ul>${m.unknowns.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></section>`:''}</div>
             
             ${(m.themes||[]).length?`<div class="theme-row"><span>主な論点</span>${m.themes.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
             ${(m.system||[]).length?`<h3>制度の整理</h3>${m.system.map(t=>`<p>${esc(t)}</p>`).join('')}`:''}
@@ -333,7 +333,6 @@
           </section>
           <section class="detail-section" id="analysis"><h2>${icon('scale')}関連する法的分析</h2>
             ${legal.length?`<ol class="analysis-list">${legal.map(l=>`<li><strong>${esc(l.title)}</strong><p>${esc(l.text)}</p></li>`).join('')}</ol>`:''}
-            ${(m.unknowns||[]).length?`<div class="notice notice-unknown"><strong>未確認の事項</strong><ul>${m.unknowns.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></div>`:''}
             ${writings.length?`<h3>関連する論考</h3><ul class="plain-links">${writings.map(a=>`<li><a href="${esc(localLink(a.url))}">${esc(a.title)}</a></li>`).join('')}</ul>`:''}
             <article class="feature feature-wide"><div><span class="label">基本的な検討方法</span><h3><a href="framework.html">学校と外部団体の境界をどう確認するか</a></h3><p>主体・事務の帰属・学校の公法上の権限・個人情報・教職員の関与を順に検討する。</p><a class="text-link" href="framework.html">論考を見る${icon('chevron')}</a></div><div class="paper-ornament feature-ornament" aria-hidden="true"></div></article>
           </section>
