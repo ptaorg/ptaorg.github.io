@@ -27,7 +27,9 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           pages = sorted(Path("archive").rglob("*.html"))
+          research = sorted(Path("research").rglob("*.html"))
           replacements = {
             "資料画像は未掲載です。資料画像を掲載する場合は、個人情報・印影・口座情報・QRコード等を確認し、必要な伏せ処理を行います。": "この学校の資料画像は掲載されていません。",
             "学校別の個別評価は未実施です。現時点では、掲載資料の有無と確認すべき項目だけを示します。": "学校別の個別評価は掲載していません。",
@@ -37,21 +39,50 @@ jobs:
             "確認済み資料に基づき順次更新します。": "",
             "資料画像は、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。": "資料画像は掲載していません。",
             "画像とPDFは、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。": "資料画像とPDFは掲載していません。",
-            "未掲載資料、口頭説明、後日是正済みの運用までは反映できていない場合があります。": "掲載資料にない運用や、その後の是正措置の有無は、当該資料のみからは判断できません。",
+            "未掲載資料、口頭説明、後日是正済みの運用までは反映できていない場合があります。": "",
+            "掲載資料にない運用や、その後の是正措置の有無は、当該資料のみからは判断できません。": "",
             "掲載準備中です。": "資料一覧は掲載していません。",
             "公開前確認中": "資料へのリンクは掲載していません。",
             "PDF・画像は、個人情報、印影、口座情報、QRコード等の公開可否を確認したものから順次掲載します。": "",
           }
           updated = 0
           affected = {}
-          for file in pages:
+          boilerplate = [
+              "評価状況は、掲載資料から確認できる運用上の疑義の強さを示すものです。特定の学校・PTAについて法令違反を断定するものではありません。",
+              "表示内容は、資料に書かれている事実、資料だけでは確認できない点、当委員会の評価を分けています。",
+              "学校別の個別評価は掲載していません。",
+              "この指摘は過去の決算資料からの暫定的な検討です。法令違反の確定や2026年度の実態認定ではありません。",
+              "最初に学校・教育委員会とPTAの主体を区別し、PTA固有の事務であるか、学校に公法上の権限があるかを確認します。その後、個人情報の利用目的、利用・提供、教職員の従事、資金保管を個別に検証します。",
+              "条文への該当性は各要件と事実を照合して判断します。条文名の列挙自体は法律違反の認定ではありません。",
+              "PTAは学校とは別の任意加入団体です。会員資格、会費の請求、学校による徴収・会計を同一視せず検証する必要があります。",
+          ]
+          for file in pages + research:
               src = file.read_text(encoding="utf-8")
               out = src
-              for before, after in replacements.items():
+              for before, after in (replacements.items() if file in pages else []):
                   count = out.count(before)
                   if count:
                       out = out.replace(before, after)
                       affected[before] = affected.get(before, 0) + count
+              if file in pages:
+                  for phrase in boilerplate:
+                      # Remove whole boilerplate-only paragraphs, never quoted source text or mixed findings.
+                      if phrase == "学校別の個別評価は掲載していません。":
+                          continue
+                      out = re.sub(r'<p(?:\s[^>]*)?>\s*' + re.escape(phrase) + r'\s*</p>', '', out)
+                  out = re.sub(r'<p(?:\s[^>]*)?>\s*</p>', '', out)
+                  # An empty assessment-premise section adds nothing. Preserve its heading ID as an anchor.
+                  def clean_empty_premise(m):
+                      part = m.group(0)
+                      if not re.fullmatch(r'<section class="archive-section">\s*<h2(?:\s[^>]*)?>評価の前提</h2>\s*<div class="archive-assessment-note">\s*(?:<p>学校別の個別評価は掲載していません。</p>\s*)?</div>\s*</section>', part):
+                          return part
+                      id_match = re.search(r'<h2\s+id="([^"]+)"', part)
+                      return '<span id="' + id_match.group(1) + '"></span>' if id_match else ''
+                  out = re.sub(r'<section class="archive-section">\s*<h2(?:\s[^>]*)?>評価の前提</h2>[\s\S]*?</section>', clean_empty_premise, out)
+                  out = re.sub(r'<li>\s*<a href="#[^"]+">評価の前提</a>\s*</li>', '', out)
+              else:
+                  out = out.replace("　既存研究に基づく記述です。追加審査の対象は、制度原本、適用校、制定決裁、指示経路及び公法上の授権です。", "")
+                  out = re.sub(r'<p>確認状況：既存公開ページの本文・出典リンクを確認。今回の統合では外部原本の独立再照合は未実施。[^<]*</p>', '', out)
               if out != src:
                   file.write_text(out, encoding="utf-8")
                   updated += 1
@@ -78,12 +109,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- archive/)" ]; then
+          if [ -z "$(git status --porcelain -- archive/ research/)" ]; then
             echo "No archive changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add archive/
-          git commit -m "Remove editorial production messages from school archive pages"
+          git add archive/ research/
+          git commit -m "Remove repetitive editorial notes from archive and research pages"
           git push origin HEAD:main
