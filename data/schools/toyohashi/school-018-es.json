@@ -8,84 +8,142 @@
   "basePath": "/archive/toyohashi/school-018-es/",
   "canonical": "https://ptaorg.com/archive/toyohashi/school-018-es/",
   "ogImage": "/assets/og-image-popc-en.png",
-  "summary": "豊橋市の開示資料・保存資料を学校別に整理した一次資料アーカイブです。",
-  "description": "老津小学校のPTA関連一次資料を、保存されているファイル単位で整理した学校別アーカイブです。",
-  "sourceSummary": "Google Driveの「豊橋市_学校別整理版」に保存された学校別整理資料を基礎にしています。元PDF・画像は公開可否確認後に順次掲載します。",
+  "summary": "2024・2025年10月の新入学保護者向け通知は学校提出情報のPTA活動利用について在校中継続して同意した扱いとする。PTA会計名義の納入通知は年額2,400円を給食費と同じ方法・同日にJA豊橋大津支店の各会員口座から引き落とすと説明。2024年度の校長への業務委任契約も確認した。",
+  "description": "老津小学校のPTA入会、個人情報、役員、業務委任及び会費徴収について開示資料を検証する。",
+  "sourceSummary": "学校別PDF5点・5頁を精査。豊南小フォルダに混入した2024年度事業計画案の3頁を補足資料として再照合した。2025年度以降の委任契約、引落依頼書、収納口座、実際の加入・情報提供・徴収記録は未取得。",
   "documents": [
     {
       "year": "R7",
-      "category": "学校徴収金",
-      "title": "(3)　R7学校が保護者に発出した学校徴収金の案内、引落承諾書、同意書等.pdf",
+      "category": "入会・個人情報",
+      "date": "2025年10月16日",
+      "title": "PTAに関する確認事項と個人情報の活用について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1gjTbsOE8xEFmuEWQFlHeyEYGXCn1q91c/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "学校提出情報を資源回収・交通立ち番表・役員選出等に活用し、通知をもって在校中継続して同意扱い。不同意は教頭へ連絡。"
+    },
+    {
+      "year": "R6",
+      "category": "入会・個人情報",
+      "date": "2024年10月14日",
+      "title": "PTAに関する確認事項と個人情報の活用について（お願い）",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1UAhAEWKvUEJ7r4211UsymtjIKjcAB_s3/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "翌年度と同じ加入協力と情報活用の通知方式。"
+    },
+    {
+      "year": "R6",
+      "category": "業務委任",
+      "date": "2024年4月22日",
+      "title": "業務委任契約書（様式第10号）",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1chGchsDrey47Nw98MVW9l2F7kRm4D83p/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "集金・督促・経理、印鑑・出納簿・通帳の管理、文書配布等を校長へ無報酬で委任。2025年3月31日満了。"
     },
     {
       "year": "R7",
-      "category": "学校徴収金",
-      "title": "(3)　R7学校が保護者に発出した学校徴収金の案内、引落承諾書、同意書等-1.png",
+      "category": "PTA会費",
+      "date": "2025年4月18日",
+      "title": "令和7年度PTA会費納入について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1By4V5ERK2jbZMu_kcyvBTbUSMDkBIz5O/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "PTA会計予定者名義。年2,400円、6月・11月各1,200円。JA豊橋大津支店の会員口座、給食費と同じ方法・同日。"
     },
     {
       "year": "R6",
-      "category": "学校徴収金",
-      "title": "(3)　R6学校が保護者に発出した学校徴収金の案内、引落承諾書、同意書等.pdf",
+      "category": "PTA会費",
+      "date": "2024年4月19日",
+      "title": "令和6年度PTA会費納入について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1xVI5D8dOrZ-Xau0AadFu_HNH_xnoxKm3/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "PTA会計名義。翌年度と同じ年額・徴収方法。"
     },
     {
       "year": "R6",
-      "category": "学校徴収金",
-      "title": "(3)　R6学校が保護者に発出した学校徴収金の案内、引落承諾書、同意書等-1.png",
+      "category": "活動・会議",
+      "date": "2024年度",
+      "title": "令和6年度PTA事業計画（案）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R6PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（小学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R6PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（小学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1jWsEMWt4dcCBabDfdqMKctKpAcx6tqJU/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 3,
+      "detail": "豊南小フォルダ混入PDFの3頁。学校体育館での総会、図工室での委員会、学校図書館ボランティア、農園支援等。1・2頁は豊南小資料。"
     }
   ],
-  "lastReviewed": "2026-10-02",
+  "lastReviewed": "2026-12-02",
   "nationalArchive": {
     "order": 1018,
     "group": "豊橋市・小学校"
+  },
+  "assessment": {
+    "sections": [
+      {
+        "heading": "在校中の継続同意扱い",
+        "paragraphs": [
+          "資料1・2は入学前の保護者に加入協力を求め、学校提出情報のPTA利用を通知し、在校中継続して同意した扱いとする。明示的な申込欄はなく、不同意者は教頭へ連絡する。民法521条・522条に照らし、入会と個人情報の承諾を別個の意思表示として扱い、実際の加入記録を調査する。"
+        ]
+      },
+      {
+        "heading": "校長への業務委任と施設利用",
+        "paragraphs": [
+          "2024年度契約（資料3）はPTA会費集金・督促・経理、通帳管理、文書配布を校長へ委ねる。PTA固有の事務であり、私法上の委任と学校の法令上の所掌事務は区別する。様式第10号の根拠、地方公務員法35条との関係、職員の実際の勤務を調査する。資料6には体育館での総会、図工室での委員会がある。学校施設の使用許可・費用負担とPTA内部事務の代行は別の法的問題であり、施設使用の根拠や条件を確認する。"
+        ]
+      },
+      {
+        "heading": "学校提出情報の利用と個人情報保護法",
+        "paragraphs": [
+          "役員選出等のPTA内部事務に学校提出情報を用いる場合、学校側の法令上の所掌事務と必要性を先に問う。個人情報保護法61条・69条に照らし、在校中の包括的な同意扱いと毎年度の情報利用の仕組みを見直す。個人情報保護委員会2026年3月資料が示す本人同意による臨時的例外は定例的な処理の根拠にはならない。PTA自身が加入者から必要な情報を取得し、過去の提供記録を確認する。"
+        ]
+      },
+      {
+        "heading": "PTA会計名義の納入通知と給食費の引落",
+        "paragraphs": [
+          "資料4・5はPTA会員宛てにPTA会計名義で発出され、年額2,400円を前後期各1,200円としてJA豊橋大津支店の会員預金口座から給食費と同じ方法・同日に引き落とすとする。校長名義の学年集金案内とは異なる形式である。同日・同方法という文言から同一収納口座や一括処理を認定することはできない。2024年度には校長への集金委任が存在するため、引落データ作成者、収納口座名義、資金経路、地方自治法235条の4第2項との関係を調査する。"
+        ]
+      },
+      {
+        "heading": "是正措置",
+        "paragraphs": [
+          "PTA会計名義の通知を生かしつつ、徴収実務をPTA自身が行う体制に移行する。教育委員会には入会記録と徴収対象、現行委任契約、引落依頼書、金融機関との契約、給食費との処理区分、学校保有情報の提供記録を求める。学校教育上の協力とPTA内部事務を分離する。"
+        ]
+      }
+    ],
+    "legalSources": [
+      {
+        "label": "民法（第521条・第522条）",
+        "url": "https://laws.e-gov.go.jp/law/129AC0000000089"
+      },
+      {
+        "label": "個人情報保護法（第61条・第69条）",
+        "url": "https://laws.e-gov.go.jp/law/415AC0000000057"
+      },
+      {
+        "label": "個人情報保護委員会・2026年3月資料",
+        "url": "https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf"
+      },
+      {
+        "label": "地方公務員法（第35条）",
+        "url": "https://laws.e-gov.go.jp/law/325AC0000000261"
+      },
+      {
+        "label": "地方自治法（第235条の4）",
+        "url": "https://laws.e-gov.go.jp/law/322AC0000000067"
+      }
+    ]
   }
 }
