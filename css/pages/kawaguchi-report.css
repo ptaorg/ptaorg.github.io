@@ -1,0 +1,37 @@
+/* 川口市調査報告書 — 共通トークンを使用し、本文のみに適用 */
+.report-page{background:var(--paper,#fff);color:var(--ink,#1a2433)}
+.report-wrap{width:min(100% - 48px,900px);margin-inline:auto;padding:26px 0 84px;min-width:0;overflow-wrap:anywhere}
+.report-breadcrumb{font:400 .82rem/1.7 var(--sans,sans-serif);color:var(--ink-sub,#4a5568);margin:0 0 28px}
+.report-breadcrumb span{margin-inline:4px}
+.report-page article{font-family:var(--serif,"Yu Mincho",serif);font-size:1.0625rem;line-height:2;min-width:0}
+.report-page .report-hero{padding:20px 0 30px;border-bottom:1px solid var(--line-strong,#b9c3cf)}
+.report-page .eyebrow,.report-page .byline,.report-page .deck{font:400 .85rem/1.8 var(--sans,sans-serif);color:var(--ink-sub,#4a5568);letter-spacing:.04em}
+.report-page h1{font:700 clamp(2rem,4.6vw,3.6rem)/1.38 var(--serif,serif);color:var(--navy-deep,#0f2742);margin:18px 0;letter-spacing:.01em}
+.report-page .subtitle{font:700 clamp(1.2rem,2.4vw,1.65rem)/1.65 var(--serif,serif);color:var(--navy,#1a365d);margin:0 0 12px}
+.report-page .deck{font-size:1rem}
+.report-page .byline{margin:0}
+.report-page .report-actions{display:flex;justify-content:flex-end;margin:16px 0 24px}
+.report-page .download{font:600 .875rem/1.5 var(--sans,sans-serif);padding:9px 16px;border:1px solid var(--navy,#1a365d);border-radius:4px;background:var(--paper,#fff);color:var(--navy,#1a365d);cursor:pointer}
+.report-page .download:hover{background:var(--tint,#eef2f5)}
+.report-page p{margin:0 0 1.25em}
+.report-page .intro{padding:10px 0 0}
+.report-page .intro p:first-child{font-size:1.08em}
+.report-page .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px;border-block:1px solid var(--line-strong,#b9c3cf);padding:20px 0;margin:36px 0 48px;font:400 .9rem/1.8 var(--sans,sans-serif)}
+.report-page .toc h2{grid-column:1/-1;border:0;padding:0;margin:0 0 8px;font-size:1.05rem}
+.report-page .toc a{color:var(--link,#1a4e86);padding:3px 0}
+.report-page section[id]{margin:50px 0 0;scroll-margin-top:100px}
+.report-page h2{font:700 clamp(1.25rem,2.5vw,1.65rem)/1.55 var(--serif,serif);color:var(--navy-deep,#0f2742);border-top:2px solid var(--navy,#1a365d);padding-top:18px;margin:0 0 22px}
+.report-page h3{font:700 1.27rem/1.6 var(--serif,serif);color:var(--navy-deep,#0f2742);margin:30px 0 13px}
+.report-page h4{font:700 1.08rem/1.6 var(--serif,serif);color:var(--navy-deep,#0f2742);margin:25px 0 8px}
+.report-page .ref{font:400 .78em var(--sans,sans-serif);text-decoration:none;white-space:nowrap}
+.report-page .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:22px 0 28px;border-top:1px solid var(--line-strong,#b9c3cf)}
+.report-page table{width:100%;min-width:540px;border-collapse:collapse;font:400 .875rem/1.75 var(--sans,sans-serif)}
+.report-page th,.report-page td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line,#d9dee5)}
+.report-page th{font-weight:700;background:var(--tint,#eef2f5);color:var(--navy-deep,#0f2742)}
+.report-page td:first-child{min-width:110px}
+.report-page .source{scroll-margin-top:100px;padding:14px 0;border-bottom:1px solid var(--line,#d9dee5);font:400 .875rem/1.8 var(--sans,sans-serif)}
+.report-page .source p{margin:4px 0;color:var(--ink-sub,#4a5568)}
+.report-page .source a{font-size:.82rem;overflow-wrap:anywhere}
+.report-page .check{margin:8px 0;font:400 .95rem/1.8 var(--sans,sans-serif)}
+@media(max-width:640px){.report-wrap{width:calc(100% - 36px);padding:18px 0 48px}.report-page article{font-size:1rem;line-height:1.95}.report-page .report-hero{padding-top:6px}.report-page .toc{grid-template-columns:1fr}.report-page section[id]{margin-top:40px}.report-page h3{font-size:1.13rem}.report-page .report-actions{justify-content:flex-start}.report-breadcrumb{font-size:.75rem}}
+@media print{.site-header,.site-footer,.skip-link,.report-breadcrumb,.report-page .toc,.report-page .download{display:none!important}.report-wrap{width:100%;padding:0}.report-page article{font-size:10.5pt;line-height:1.7}.report-page h1{font-size:24pt}.report-page h2,.report-page h3,.report-page h4{break-after:avoid}.report-page table{min-width:0;font-size:9pt}.report-page tr{break-inside:avoid}.report-page .table-scroll{overflow:visible}.report-page a{color:inherit;text-decoration:none}}
