@@ -236,6 +236,27 @@ body[data-page="home"] .hero-search-shell .search-panel .search-filters{display:
 @media(max-width:420px){body[data-page="home"] .home-resource-nav,body[data-page="home"] .home-issues .hc-issue-list{grid-template-columns:1fr}}
 </style>
 
+<style id="home-municipality-spotlight-20261201">
+/* Homepage only: editorial spotlight, not an emergency warning. */
+body[data-page="home"] .muni-alerts{padding:clamp(26px,3vw,42px) 0 28px}
+body[data-page="home"] .muni-alert-eyebrow{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#7b302b;font-size:.82rem;font-weight:700;letter-spacing:.065em;line-height:1.5}
+body[data-page="home"] .muni-alert-eyebrow>span{display:inline-block;background:#b3262e;color:#fff;padding:4px 13px;border-radius:2px;letter-spacing:.12em}
+body[data-page="home"] .muni-alerts-heading{border-bottom:2px solid var(--home-navy);padding-bottom:14px;margin-bottom:22px}
+body[data-page="home"] .muni-alert-card{gap:9px;align-self:start}
+body[data-page="home"] .muni-alert-topic{color:#a3262e;font-size:.76rem;font-weight:700;letter-spacing:.045em;margin:0;line-height:1.5;border-inline-start:3px solid #b3262e;padding-inline-start:8px}
+body[data-page="home"] .muni-alert-copy{flex:0 0 auto}
+body[data-page="home"] .muni-alert-card .muni-alert-primary{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:min(100%,260px);min-height:44px;margin-top:8px;padding:9px 13px;border:1px solid #a3262e;border-radius:2px;background:#fff;color:#a3262e!important;text-decoration:none;transition:background-color .15s ease,color .15s ease}
+body[data-page="home"] .muni-alert-card .muni-alert-primary:hover,body[data-page="home"] .muni-alert-card .muni-alert-primary:focus-visible{background:#a3262e;color:#fff!important}
+body[data-page="home"] .muni-alert-card .muni-alert-primary:focus-visible{outline:2px solid #17324f;outline-offset:3px}
+body[data-page="home"] .muni-alert-card .muni-alert-link:not(.muni-alert-primary){min-height:28px;font-size:.83rem;margin:0}
+@media(max-width:760px){
+body[data-page="home"] .muni-alerts{padding:24px 0 22px}
+body[data-page="home"] .muni-alerts-heading{margin-bottom:0}
+body[data-page="home"] .muni-alert-card{padding:17px 0;gap:8px}
+body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width:280px}
+}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .muni-alert-card .muni-alert-primary{transition:none}}
+</style>
 </head>
 <body data-page="home" data-section="">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -333,21 +354,25 @@ body[data-page="home"] .hero-search-shell .search-panel .search-filters{display:
 
 <section class="muni-alerts" aria-label="重要な自治体行政回答">
 <div class="container muni-alerts-inner">
+<div class="muni-alert-eyebrow"><span>注目</span> 教育委員会の重要回答</div>
 <h2 class="muni-alerts-heading">行政の判断と制度の転換</h2>
 <article class="muni-alert-card" aria-labelledby="muni-yokohama-title">
+<p class="muni-alert-topic">学校徴収からの転換</p>
 <h3 class="muni-alert-place" id="muni-yokohama-title">横浜市</h3>
 <div class="muni-alert-copy"><p class="muni-alert-kicker">教育委員会｜2026年11月2日回答</p><p class="muni-alert-head">PTA自身による会費徴収への移行を通知</p><p class="muni-alert-desc">準公金規程は学校の徴収権限を創設しない</p></div>
-<a class="muni-alert-link" href="yokohama-pta-fee-20261102.html#y-record" aria-label="横浜市教育委員会の11月2日回答全文を読む">回答全文を見る <span aria-hidden="true">→</span></a>
+<a class="muni-alert-link muni-alert-primary" href="yokohama-pta-fee-20261102.html#y-record" aria-label="横浜市教育委員会の11月2日回答全文を読む">回答全文を見る <span aria-hidden="true">→</span></a>
 </article>
 <article class="muni-alert-card" aria-labelledby="muni-shimosuwa-title">
+<p class="muni-alert-topic">学校保有情報の利用・提供</p>
 <h3 class="muni-alert-place" id="muni-shimosuwa-title">下諏訪町</h3>
 <div class="muni-alert-copy"><p class="muni-alert-kicker">教育委員会｜2026年11月18日最終回答</p><p class="muni-alert-head">本人同意と学校の事務権限は別問題</p><p class="muni-alert-desc">町教育委員会は、学校保有の個人情報をPTAの会員管理、候補者抽出、抽選、辞退審査に利用・提供しないと回答。</p></div>
-<a class="muni-alert-link" href="shimosuwa-pta-20261118.html#s-full" aria-label="下諏訪町教育委員会の暫定回答と最終回答を読む">回答全文を見る <span aria-hidden="true">→</span></a>
+<a class="muni-alert-link muni-alert-primary" href="shimosuwa-pta-20261118.html#s-full" aria-label="下諏訪町教育委員会の暫定回答と最終回答を読む">回答全文を見る <span aria-hidden="true">→</span></a>
 </article>
 <article class="muni-alert-card" aria-labelledby="muni-nishinomiya-title">
+<p class="muni-alert-topic">任意加入と個人情報保護</p>
 <h3 class="muni-alert-place" id="muni-nishinomiya-title">西宮市</h3>
 <div class="muni-alert-copy"><p class="muni-alert-kicker">教育委員会｜PTA運営指針・個人情報保護</p><p class="muni-alert-head">入会届による意思確認とPTA自身による情報取得</p><p class="muni-alert-desc">学校からPTAへの個人情報の目的外提供は、臨時的でない場合には認めない。</p></div>
-<a class="muni-alert-link" href="nishinomiya-pta-privacy-20261119.html" aria-label="西宮市教育委員会のPTA運営指針と個人情報提供の分析を読む">指針と分析を見る <span aria-hidden="true">→</span></a><a class="muni-alert-link" href="board-responses/nishinomiya-20261019.html">正式回答32ページ</a><a class="muni-alert-link" href="board-responses/nishinomiya-20261020-materials.html">関連資料5点・12ページ</a>
+<a class="muni-alert-link muni-alert-primary" href="nishinomiya-pta-privacy-20261119.html" aria-label="西宮市教育委員会のPTA運営指針と個人情報提供の分析を読む">指針と分析を見る <span aria-hidden="true">→</span></a><a class="muni-alert-link" href="board-responses/nishinomiya-20261019.html">正式回答32ページ</a><a class="muni-alert-link" href="board-responses/nishinomiya-20261020-materials.html">関連資料5点・12ページ</a>
 </article>
 </div></section>
 <div class="container hero-search-shell"><div class="home-search"><form class="search-panel" action="explore.html" method="get" role="search" data-search-panel>
