@@ -8,140 +8,166 @@
   "basePath": "/archive/toyohashi/school-020-es/",
   "canonical": "https://ptaorg.com/archive/toyohashi/school-020-es/",
   "ogImage": "/assets/og-image-popc-en.png",
-  "summary": "豊橋市の開示資料・保存資料を学校別に整理した一次資料アーカイブです。",
-  "description": "羽根井小学校のPTA関連一次資料を、保存されているファイル単位で整理した学校別アーカイブです。",
-  "sourceSummary": "Google Driveの「豊橋市_学校別整理版」に保存された学校別整理資料を基礎にしています。元PDF・画像は公開可否確認後に順次掲載します。",
+  "summary": "2024・2025年度のPTA会長名義通知は加入協力と個人情報活用を通知で確認した扱いとし、支障のある家庭は学校へ申し出る。両年度の校長への業務委任契約及び6か月分のPTA会費2,400円を学年集金に計上する案内を確認した。就学援助認定者の会費は半額1,200円と明記される。",
+  "description": "羽根井小学校のPTA入会、個人情報、役員、業務委任及び会費徴収について開示資料を検証する。",
+  "sourceSummary": "学校別フォルダのPDF8点・10頁を全頁確認。事業計画PDFの各2頁は羽根井小の名称・帰属が確認できないため評価対象外。入会申込記録、就学援助認定情報の照合記録、実際の収納口座・引落、2026年度以降の運用は未取得。",
   "documents": [
     {
       "year": "R7",
-      "category": "学校徴収金",
-      "title": "(3)　R7学校が保護者に発出した学校徴収金の案内（小学校）.pdf",
+      "category": "入会・個人情報",
+      "date": "2025年4月8日",
+      "title": "PTAに関する確認事項と個人情報の活用について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1BKUlYV2sjEZClJOHEV7vKqRJ5O5KPa-k/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "PTA会長名義。氏名・電話番号・住所・児童氏名・学級等の資源回収、交通立ち番表、役員選出等への利用。支障は4月14日まで学校へ。通知で加入等を確認した扱い。"
+    },
+    {
+      "year": "R6",
+      "category": "入会・個人情報",
+      "date": "2024年4月4日",
+      "title": "PTAに関する確認事項と個人情報の活用について（お願い）",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1P53ZZg5Kwvji1UkaPRjVRGEVBQpkpBJl/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "翌年度と同様の通知。情報活用に支障があれば4月8日まで学校へ申出。"
+    },
+    {
+      "year": "R7",
+      "category": "業務委任",
+      "date": "2025年4月1日",
+      "title": "業務委任契約書（改訂版・様式第10号）",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1DPuMSRGPTvSR7M3jKCmO0St5s2dRkLuB/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "校長への集金・督促・経理、通帳等管理、文書配布の無報酬委任。2026年3月31日満了。"
+    },
+    {
+      "year": "R6",
+      "category": "業務委任",
+      "date": "2024年4月1日",
+      "title": "業務委任契約書（改訂版・様式第10号）",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/10L5AS4zT3LNzJ2MMAW-LjB524TWTKOUC/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "同じ委任事項。2025年3月31日満了。"
     },
     {
       "year": "R7",
       "category": "学校徴収金",
-      "title": "(3)　R7学校が保護者に発出した学校徴収金の案内（小学校）-1.png",
+      "date": "2025年5月20日",
+      "title": "6学年 5月分学年集金について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA活動",
-      "title": "(3)　R7PTA活動説明書・活動事業案内（小学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA活動",
-      "title": "(3)　R7PTA活動説明書・活動事業案内（小学校）-2.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA活動",
-      "title": "(3)　R7PTA活動説明書・活動事業案内（小学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1mmSJOOHjXICEW8hLZl5sDOS49VtHe7ON/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "月400円×6か月＝2,400円を世帯単位で徴収。就学援助認定者は月200円×6か月＝1,200円。総額8,640円。"
     },
     {
       "year": "R6",
       "category": "学校徴収金",
-      "title": "(3)　R6学校が保護者に発出した学校徴収金の案内（小学校）.pdf",
+      "date": "2024年5月21日",
+      "title": "6学年 5月分学年集金について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校徴収金",
-      "title": "(3)　R6学校が保護者に発出した学校徴収金の案内（小学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA活動",
-      "title": "(3)　R6PTA活動説明書・活動事業案内（小学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA活動",
-      "title": "(3)　R6PTA活動説明書・活動事業案内（小学校）-2.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA活動",
-      "title": "(3)　R6PTA活動説明書・活動事業案内（小学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1ZWkAxkvHBStUpgZ_BV8AJNT4Gi_kS3Aj/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "同額の6か月分会費と認定者半額を明記。総額14,365円。"
     },
     {
       "year": "R7",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R7PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（小学校）.pdf",
+      "category": "活動・組織",
+      "date": "2025年度",
+      "title": "第4号議案 令和7年度事業計画（案）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R7PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（小学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R6PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（小学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1YCyGnpagkhvRJrvdYi-vEK9dRc7oE9gY/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 2,
+      "detail": "1頁に羽根井夏まつり・広報紙はねい等。運動会補助、資源回収、地区・町別集会。2頁は帰属保留。"
     },
     {
       "year": "R6",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R6PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（小学校）-1.png",
+      "category": "活動・組織",
+      "date": "2024年度",
+      "title": "令和6年度事業計画（案）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1Q8IqnsLkuszd9sQE_CJuPM2TGUA1AgGP/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 2,
+      "detail": "1頁に羽根井夏まつり・広報紙はねい等。2頁は帰属保留。"
     }
   ],
-  "lastReviewed": "2026-10-02",
+  "lastReviewed": "2026-12-02",
   "nationalArchive": {
     "order": 1020,
     "group": "豊橋市・小学校"
+  },
+  "assessment": {
+    "sections": [
+      {
+        "heading": "通知による確認扱いと本人の加入意思",
+        "paragraphs": [
+          "資料1・2はPTA会長名義で全保護者宛てに加入協力を求め、通知をもって確認した扱いとする。個人情報活用に支障があれば学校へ申し出る方式であり、文書には明示的な入会申込欄がない。民法521条・522条に沿い、加入意思と情報活用への意思表示を分け、実際の入会記録と会費徴収対象を照合する必要がある。PTA会長名義であることと、学校が申出管理を行う権限は別の問題である。"
+        ]
+      },
+      {
+        "heading": "校長への二年度の委任",
+        "paragraphs": [
+          "資料3・4はいずれもPTA会費集金・督促・経理、印鑑・出納簿・通帳管理、関係文書配布等を校長へ委任する。私的団体であるPTAの内部事務を、公立学校が公務として実施する法令上の所掌根拠を個別に示す必要がある。委任契約や規程の書式はそれ自体で権限を創設しない。様式第10号の根拠規程、勤務実態、地方公務員法35条との関係、2026年度の契約を調査する。"
+        ]
+      },
+      {
+        "heading": "学校を窓口とする情報利用管理",
+        "paragraphs": [
+          "資料1・2は住所・電話番号・児童氏名・学級等のPTA活動への利用を予定し、拒否申出先を学校とする。役員選出や会員管理はPTA固有の事務である。学校保有情報が使用されている場合は、学校の所掌事務と必要性を先に検討し、個人情報保護法61条・69条の根拠を確認する。通知による確認扱いを同意書に置き換えるだけでは恒常的な情報処理の根拠にはならない。情報の取得元、提供先、提供・申出記録を確認する。"
+        ]
+      },
+      {
+        "heading": "就学援助認定者の会費半額と徴収事務",
+        "paragraphs": [
+          "資料5・6は月額400円の6か月分2,400円を学年集金に組み込み、就学援助認定者は月額200円の6か月分1,200円と明記する。減額そのものと、行政の認定情報を私的会費の計算に利用する権限は別である。会費減免の決定主体、学校・PTAの照合手順、認定情報をPTAが知り得る仕組みか、本人への説明、利用目的及び実際の徴収記録を調査する。収納口座の名義、資金経路、地方自治法235条の4第2項との関係を明らかにする。"
+        ]
+      },
+      {
+        "heading": "学校行事への協力と是正",
+        "paragraphs": [
+          "事業計画案（資料7・8の各1頁）は運動会・持久走大会補助、危険箇所調査、地域行事等を掲げる。学校の安全管理や任意の活動協力をPTA内部事務とは区別し、入会受付・役員選出・会員管理・徴収をPTA自身の手続に移す。教育委員会には就学援助情報の利用根拠、現行契約と学校の公務根拠、過去の提供・徴収記録の提示を求める。"
+        ]
+      }
+    ],
+    "legalSources": [
+      {
+        "label": "民法（第521条・第522条）",
+        "url": "https://laws.e-gov.go.jp/law/129AC0000000089"
+      },
+      {
+        "label": "個人情報保護法（第61条・第69条）",
+        "url": "https://laws.e-gov.go.jp/law/415AC0000000057"
+      },
+      {
+        "label": "個人情報保護委員会・2026年3月資料",
+        "url": "https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf"
+      },
+      {
+        "label": "地方公務員法（第35条）",
+        "url": "https://laws.e-gov.go.jp/law/325AC0000000261"
+      },
+      {
+        "label": "地方自治法（第235条の4）",
+        "url": "https://laws.e-gov.go.jp/law/322AC0000000067"
+      }
+    ]
   }
 }

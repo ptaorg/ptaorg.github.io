@@ -8,140 +8,166 @@
   "basePath": "/archive/toyohashi/school-019-jhs/",
   "canonical": "https://ptaorg.com/archive/toyohashi/school-019-jhs/",
   "ogImage": "/assets/og-image-popc-en.png",
-  "summary": "豊橋市の開示資料・保存資料を学校別に整理した一次資料アーカイブです。",
-  "description": "羽田中学校のPTA関連一次資料を、保存されているファイル単位で整理した学校別アーカイブです。",
-  "sourceSummary": "Google Driveの「豊橋市_学校別整理版」に保存された学校別整理資料を基礎にしています。元PDF・画像は公開可否確認後に順次掲載します。",
+  "summary": "2025・2026年1月の新入生保護者向け通知は別紙提出をもって卒業年度まで加入する方式を示し、個人情報をPTA活動と育友会の会員募集に活用する旨を記載。2024・2025年度の校長への業務委任契約と、各年度2回の学年集金にPTA会費1,320円を計上する案内を確認した。2025年10月分は就学援助認定者のPTA会費半額を明記する。",
+  "description": "羽田中学校のPTA入会、個人情報、役員、業務委任及び会費徴収について開示資料を検証する。",
+  "sourceSummary": "学校別フォルダのPDF8点・10頁を全頁確認。ファイルのR6・R7は発出年度を基準とする場合があるため、通知の実日付を明記した。令和6年・7年の同意書様式は取得したが、令和8年の同意書様式と提出済み記録、2026年度委任契約・収納記録は今回の資料群にない。",
   "documents": [
     {
       "year": "R7",
-      "category": "学校徴収金",
-      "title": "(3)　R7学校が保護者に発出した学校徴収金の案内（中学校）.pdf",
+      "category": "入会・個人情報・役員",
+      "date": "2026年1月21日",
+      "title": "PTAに関する確認事項と個人情報の活用について（お願い）／PTA学年理事の募集について",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1iRTueL9ZtiyippCRGW-6zC_-I8CI0gVs/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "別紙提出により卒業年度まで加入。保護者氏名・住所・電話番号、生徒氏名・学級等をPTA活動及び育友会（生徒の活動を助成する会）の会員募集等に活用。2月10日までに教頭へ支障を申出。理事4～5名募集、立候補がない場合は4月に推薦投票。"
+    },
+    {
+      "year": "R6",
+      "category": "入会・個人情報・役員",
+      "date": "2025年1月22日",
+      "title": "PTAに関する確認事項と個人情報の活用について（お願い）／PTA学年理事の募集について",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1euqF4TayI1DB3pvFgRTSZPUiZDjj8hPV/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "別紙提出による卒業年度までの加入、育友会会員募集等への情報活用、立候補がない場合の推薦投票を記載。"
+    },
+    {
+      "year": "R7",
+      "category": "同意書・役員立候補",
+      "date": "2025年様式",
+      "title": "PTAに関する確認事項と個人情報の活用同意書",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1aC3X6vSxRZTWl-KsQ_GtDlIC8KvmlAeb/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "生徒名・保護者名欄、学年理事立候補欄、電話番号欄。2月10日までに小学校担任へ提出、持参又は郵送可。"
+    },
+    {
+      "year": "R6",
+      "category": "同意書・役員立候補",
+      "date": "2024年様式",
+      "title": "PTAに関する確認事項と個人情報の活用同意書",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1ewXG0ZEkV5bSj6aqO3lZhIHVKehOS-hX/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "令和6年様式。2月16日までに小学校担任への提出、持参又は郵送。"
+    },
+    {
+      "year": "R7",
+      "category": "業務委任",
+      "date": "2025年4月1日",
+      "title": "業務委任契約書（様式第10号）",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1JCKwkLgHh0vd-hxafeNbIH21Lg3SXWZv/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "校長へ集金・督促・経理、印鑑・出納簿・預金通帳管理、文書配布等を無報酬で委任。2026年3月31日満了。"
+    },
+    {
+      "year": "R6",
+      "category": "業務委任",
+      "date": "2024年4月1日",
+      "title": "業務委任契約書（様式第10号）",
+      "source": "豊橋市開示資料・学校別整理版",
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/1Me882QeX1MSR_PqIMb4RCBN-Jq7MqIox/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 1,
+      "detail": "同じ委任事項。2025年3月31日満了。"
     },
     {
       "year": "R7",
       "category": "学校徴収金",
-      "title": "(3)　R7学校が保護者に発出した学校徴収金の案内（中学校）-2.png",
+      "date": "2025年5月23日・10月24日",
+      "title": "3学年 5月分・10月分学年集金について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "学校徴収金",
-      "title": "(3)　R7学校が保護者に発出した学校徴収金の案内（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校徴収金",
-      "title": "(3)　R6学校が保護者に発出した学校徴収金の案内（中学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/19biakPM0hhZB4LBterZnvTeRZ2bQ8flU/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 2,
+      "detail": "各回PTA会費1,320円、振替予定総額8,435円・6,525円。10月分は就学援助認定者のPTA会費が半額と明記。"
     },
     {
       "year": "R6",
       "category": "学校徴収金",
-      "title": "(3)　R6学校が保護者に発出した学校徴収金の案内（中学校）-2.png",
+      "date": "2024年5月24日・9月24日",
+      "title": "3学年 5月分・9月分学年集金について（お願い）",
       "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校徴収金",
-      "title": "(3)　R6学校が保護者に発出した学校徴収金の案内（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R7PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（中学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R7PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R6PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（中学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "学校とPTAの関係",
-      "title": "(3)(7)　R6PTAと学校との間の契約書、委任状、覚書　PTAとの間で活動分担や責任範囲を定めた業務委託契約書、協定書、覚書、または連携協定文書（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)-4　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内書・説明書（中学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)-4　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内書・説明書（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)-3　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内書・説明書（中学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)-3　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内書・説明書（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)-2　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書（中学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R6",
-      "category": "PTA入会",
-      "title": "(1)-2　R6PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)-1　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書（中学校）.pdf",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
-    },
-    {
-      "year": "R7",
-      "category": "PTA入会",
-      "title": "(1)-1　R7PTAが新入生保護者に対し、学校を通じて配布した入会案内・説明書（中学校）-1.png",
-      "source": "豊橋市開示資料・学校別整理版",
-      "publicationStatus": "公開前確認中"
+      "publicationStatus": "原本確認済み",
+      "href": "https://drive.google.com/file/d/18t8gubRwpLk7z_4VbvYX4cq4e5dZ_CPW/view",
+      "linkLabel": "PDF原本を読む",
+      "pages": 2,
+      "detail": "各回PTA会費1,320円、振替予定総額8,135円・5,745円。世帯単位、就学援助認定者は金額が異なると記載。"
     }
   ],
-  "lastReviewed": "2026-10-02",
+  "lastReviewed": "2026-12-02",
   "nationalArchive": {
     "order": 1019,
     "group": "豊橋市・中学校"
+  },
+  "assessment": {
+    "sections": [
+      {
+        "heading": "別紙提出による加入と推薦投票",
+        "paragraphs": [
+          "2025年1月22日及び2026年1月21日付通知（資料1・2）は、別紙提出をもって卒業年度まで加入すると記載する。2024・2025年様式の同意書（資料3・4）には生徒名・保護者名と立候補欄があり、通知だけで加入確認とする学校とは異なる。書面の表題は確認事項・個人情報活用への同意であるため、加入の意思が明確に伝わる様式とし、未提出者の扱い、提出された記録、退会手続を確認する必要がある。立候補がない場合は推薦投票とするが、加入済み会員の就任承諾を確保し、非会員を候補としない手続が求められる。"
+        ]
+      },
+      {
+        "heading": "校長への委任と小学校担任を通じた回収",
+        "paragraphs": [
+          "2024・2025年度の契約（資料5・6）は会費集金・督促、経理、通帳管理、文書配布を校長に委任している。これらはPTA固有の内部事務であり、様式第10号の根拠規程と公務として処理する法令上の所掌事務は別に検証する。さらに同意書の提出先には小学校担任が含まれる。中学校PTAの入会・役員募集書面を小学校が回収・転送する根拠、保管方法、実務担当者、地方公務員法35条との関係を設置者に求める。持参・郵送の代替手段が存在する点も踏まえ、PTA自身への直接提出へ移行する。"
+        ]
+      },
+      {
+        "heading": "育友会会員募集への情報活用",
+        "paragraphs": [
+          "通知は保護者の氏名・住所・電話番号、生徒の氏名・学級等をPTA活動だけでなく育友会の会員募集等にも活用する旨を明記する。育友会への加入とPTAへの加入は別の問題であり、育友会の団体性、会則、情報取得・管理主体を確認する。学校が保有する情報を用いるなら、学校の法令上の所掌事務と必要性を先に検証した後、個人情報保護法61条・69条の適合性を判断する。本人同意による目的外提供の臨時的例外は年度ごとの会員募集を維持するための代用根拠ではない。情報の出所、実際の提供先、提供・同意記録を調べ、各団体の直接取得に移行する。"
+        ]
+      },
+      {
+        "heading": "PTA会費と就学援助認定情報",
+        "paragraphs": [
+          "両年度の学校集金案内（資料7・8）はPTA会費各1,320円を学年費等と合わせた振替予定に組み込む。確認した2回分は各年度2,640円で、年額は会則等と照合する。2025年10月分は就学援助認定者のPTA会費半額を明記し、2024年度の案内も認定者は金額が異なると説明する。私的団体の会費減免に行政の認定情報が使われる場合の権限・利用目的、照合主体、PTA側からの認定情報の推知可能性を調査する。収納口座名義、資金経路、非会員への引落の有無、地方自治法235条の4第2項との関係も調べる。"
+        ]
+      },
+      {
+        "heading": "具体的な是正",
+        "paragraphs": [
+          "PTAと育友会の入会受付・名簿・会計をそれぞれの団体自身で管理し、学校による定例的な回収・転送・情報処理を見直す。教育委員会は2026年度の同意書、入会記録、委任契約、育友会への提供記録、会費減免の決定・照合手順及び収納記録を提示し、学校の事務と私的団体の内部事務を分離する。"
+        ]
+      }
+    ],
+    "legalSources": [
+      {
+        "label": "民法（第521条・第522条）",
+        "url": "https://laws.e-gov.go.jp/law/129AC0000000089"
+      },
+      {
+        "label": "個人情報保護法（第61条・第69条）",
+        "url": "https://laws.e-gov.go.jp/law/415AC0000000057"
+      },
+      {
+        "label": "個人情報保護委員会・2026年3月資料",
+        "url": "https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf"
+      },
+      {
+        "label": "地方公務員法（第35条）",
+        "url": "https://laws.e-gov.go.jp/law/325AC0000000261"
+      },
+      {
+        "label": "地方自治法（第235条の4）",
+        "url": "https://laws.e-gov.go.jp/law/322AC0000000067"
+      }
+    ]
   }
 }
