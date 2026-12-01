@@ -18,7 +18,7 @@
   const ROOT = (typeof document!=='undefined'&&document.body&&document.body.dataset.root)||'';
   // same-site paths stay inside this site (relative to the page)
   const localLink = p => {if(typeof p!=='string'||!p.trim())return '/';const q=p.trim().replace(/^https?:\/\/(?:www\.)?ptaorg\.(?:com|github\.io)(?=\/|$)/i,'');const m=q.match(/^\/?((?:[\w.%~-]+\/)*(?:[\w.%~-]+\.(?:html|pdf)|)?)(\?[^#\s]*)?(#[^\s]*)?$/i);if(!m||q.startsWith('//')||/%(?:2f|5c|00|2e)/i.test(m[1])||m[1].split('/').some(v=>v==='.'||v==='..'))return '/';return (!m[1]||m[1]==='index.html'?'/':ROOT+m[1])+(m[2]||'')+(m[3]||'');};
-  const schoolLink = p => `school.html?url=${encodeURIComponent(p)}`;
+  const schoolLink = p => allSchools().some(s=>s.url===p&&s.assessmentPublished===true) ? localLink(p) : `school.html?url=${encodeURIComponent(p)}`;
   const regionLink = id => {const m=data.map.municipalities.find(region=>region.id===id);return m?.status==='published-research'&&m.url?localLink(m.url):`municipality.html?id=${encodeURIComponent(id)}`;};
   function safeSourceLink(url){try{const x=new URL(url,SITE);return x.origin===SITE?(x.pathname==='/'||x.pathname==='/index.html'?'/':ROOT+x.pathname.slice(1))+x.search+x.hash:ROOT+'board-responses.html';}catch{return ROOT+'board-responses.html';}}
   const fmtDate = d => {const s=String(d||'').trim();const m=s.match(/^(\d{4})[\/.-](\d{1,2})(?:[\/.-](\d{1,2}))?$/);if(m)return [m[1],m[2].padStart(2,'0'),m[3]&&m[3].padStart(2,'0')].filter(Boolean).join('-');return s.replace(/\s+/g,'');};
@@ -39,8 +39,8 @@
   }
   const allSchools = () => data.map.municipalities.flatMap(m=>(m.schools||[]).map(s=>({...s,regionId:m.id,regionName:m.name,regionPrefecture:m.prefecture})));
   const prefsWithData = () => [...new Set([...data.map.municipalities.map(m=>m.prefecture),...(data.responses.responses||[]).map(r=>r.prefecture),...sitePages().map(p=>p.prefecture).filter(Boolean)])];
-  const status = doc => String(doc?.status||'確認状況未記載');
-  const schoolStatus = s => {const st=(s.documents||[]).map(status);return st.includes('公開前確認中')?'公開前確認中':st[0]||'未確認';};
+  const status = doc => String(doc?.status==='公開前確認中'?'原本未掲載':doc?.status||'確認状況未記載');
+  const schoolStatus = s => {const st=(s.documents||[]).map(status);return st.includes('原本未掲載')?'原本未掲載':st[0]||'未確認';};
   const topicById = id => TOPICS.find(t=>t.id===id);
   const respBase = r => String(r.municipality||'').replace(/（[^）]*）$/,'').replace(/(教育委員会|教育庁)$/,'');
   const respTitle = r => String(r.no||'').startsWith('new-')?`${respBase(r)}教育委員会・${r.typeLabel}（${r.date}）`:/教育庁$/.test(r.municipality||'')?`${r.municipality}の回答`:`${respBase(r)}教育委員会の回答`;
@@ -232,7 +232,7 @@
   }
   function rowSchool(s){
     const st=schoolStatus(s);
-    return `<article class="result-row"><span class="row-icon">${icon('folder')}</span><div class="row-body">${label('学校の資料','school')}<h3><a href="${schoolLink(s.url)}">${esc(s.name)}</a></h3><div class="meta"><span>${icon('pin')}${esc(s.regionPrefecture)} ${esc(s.regionName)}</span><span>${esc(s.type||'学校種別未記載')}</span><span>文書 ${(s.documents||[]).length}件</span>${label(st,st==='公開前確認中'?'caution':'')}</div></div><a class="row-go" href="${schoolLink(s.url)}" aria-label="${esc(s.name)}の資料">${icon('chevron')}</a></article>`;
+    return `<article class="result-row"><span class="row-icon">${icon('folder')}</span><div class="row-body">${label('学校の資料','school')}<h3><a href="${schoolLink(s.url)}">${esc(s.name)}</a></h3><div class="meta"><span>${icon('pin')}${esc(s.regionPrefecture)} ${esc(s.regionName)}</span><span>${esc(s.type||'学校種別未記載')}</span><span>文書 ${(s.documents||[]).length}件</span>${label(st,st==='原本未掲載'?'caution':'')}</div></div><a class="row-go" href="${schoolLink(s.url)}" aria-label="${esc(s.name)}の資料">${icon('chevron')}</a></article>`;
   }
   function rowResponse(r){
     const href=esc(safeSourceLink(r.url));
@@ -299,7 +299,7 @@
     const respRows=resp.map(r=>srcRow({title:respTitle(r),url:r.url,date:r.date,publisher:respBase(r)+'教育委員会',topics:r.topics},'response')).join('');
     const primRows=primary.map(s=>srcRow(s,'primary')).join('');
     const SHOW=12;
-    const schoolRows=schools.map((s,i)=>{const st=schoolStatus(s);return `<tr${i>=SHOW?' class="is-extra" hidden':''}><th scope="row"><a href="${schoolLink(s.url)}">${esc(s.name)}</a></th><td>${esc(s.type||'—')}</td><td>${(s.documents||[]).length}件</td><td>${label(st,st==='公開前確認中'?'caution':'')}</td></tr>`;}).join('');
+    const schoolRows=schools.map((s,i)=>{const st=schoolStatus(s);return `<tr${i>=SHOW?' class="is-extra" hidden':''}><th scope="row"><a href="${schoolLink(s.url)}">${esc(s.name)}</a></th><td>${esc(s.type||'—')}</td><td>${(s.documents||[]).length}件</td><td>${label(st,st==='原本未掲載'?'caution':'')}</td></tr>`;}).join('');
     root.innerHTML=`
     <section class="page-hero">
       <div class="page-hero-map" aria-hidden="true" data-map data-map-pref="${esc(m.prefecture)}" data-map-label="${esc(m.name)}"></div>
@@ -365,6 +365,7 @@
   function renderSchool(){
     const url=new URL(location.href).searchParams.get('url')||'';const root=document.getElementById('school-root');const s=allSchools().find(x=>x.url===url);
     if(!s){root.innerHTML=`<div class="container"><div class="empty-state"><h1>学校が見つかりません</h1><p>全国の資料検索から学校名を探してください。</p><a class="button button-primary" href="explore.html?tab=school">学校の一覧へ</a></div></div>`;return;}
+    if(s.assessmentPublished===true){const target=localLink(s.url);if(target!=="/"){location.replace(target);return;}}
     document.title=`${s.name}｜学校別資料｜PTA適正化推進委員会`;
     const docs=s.documents||[];const peers=allSchools().filter(x=>x.regionId===s.regionId&&x.url!==s.url).slice(0,6);
     root.innerHTML=`
@@ -376,8 +377,8 @@
     <div class="container"><div class="detail-layout">
       <div class="detail-main">
         <section class="detail-section"><h2>${icon('folder')}登録文書（${docs.length}件）</h2>
-          <ul class="doc-list">${docs.map(d=>{const st=status(d);return `<li class="doc-row"><span class="doc-kind">${label(/\.pdf$/i.test(d.title||'')?'PDF':/\.(m4a|mp3|wav)$/i.test(d.title||'')?'音声':'文書','primary')}</span><div class="doc-main"><strong>${esc(d.title||'資料名未確認')}</strong></div>${label(st,st==='公開前確認中'?'caution':'')}</li>`;}).join('')||'<li class="empty-line">登録文書はありません。</li>'}</ul>
-          <div class="notice notice-caution"><strong>状況表示の意味</strong><p>この一覧は文書の登録状況を示します。原本・内容の確認結果と当委員会の法的評価は学校別資料ページに掲載します。「公開前確認中」の原本へのリンクは掲載していません。</p></div>
+          <ul class="doc-list">${docs.map(d=>{const st=status(d);return `<li class="doc-row"><span class="doc-kind">${label(/\.pdf$/i.test(d.title||'')?'PDF':/\.(m4a|mp3|wav)$/i.test(d.title||'')?'音声':'文書','primary')}</span><div class="doc-main"><strong>${esc(d.title||'資料名未確認')}</strong></div>${label(st,st==='原本未掲載'?'caution':'')}</li>`;}).join('')||'<li class="empty-line">登録文書はありません。</li>'}</ul>
+          <div class="notice notice-caution"><strong>状況表示の意味</strong><p>この一覧は文書の登録状況を示します。原本・内容の確認結果と当委員会の法的評価は学校別資料ページに掲載します。資料名のみの項目は原本未掲載です。</p></div>
         </section>
       </div>
       <aside class="detail-side">

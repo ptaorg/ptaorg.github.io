@@ -88,6 +88,7 @@ function buildIndex(data = load(), schools = listSchoolData(), legacy = []) {
       name: s.schoolName,
       type: s.schoolType,
       url: s.basePath,
+      ...(s.assessment?.sections?.length ? { assessmentPublished: true } : {}),
       documents:
         s.pageMode === "materials"
           ? (s.documents || []).map((d) => ({
