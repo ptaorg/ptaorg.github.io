@@ -19,12 +19,17 @@ function commonChrome() {
   return { header, mobile, footer };
 }
 
+function renderAssessment(record) {
+  const a=record.assessment;
+  if (!Array.isArray(a?.sections) || !a.sections.length) return "";
+  return '<section class="archive-section"><h2>学校別評価</h2>'+a.sections.map(s=>'<h3>'+escapeHtml(s.heading)+'</h3>'+s.paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join("")).join("")+'<h3>関係法令・行政資料</h3><ul>'+(a.legalSources||[]).map(s=>'<li><a href="'+escapeHtml(s.url)+'">'+escapeHtml(s.label)+'</a></li>').join("")+'</ul></section>';
+}
 function renderDocuments(record) {
   const docs = Array.isArray(record.documents) ? record.documents : [];
   if (!docs.length) return '<p class="archive-muted">この学校の資料一覧は掲載していません。</p>';
   return `<div class="archive-material-list">
 ${docs.map((doc) => {
-    const meta = [doc.year, doc.category].filter(Boolean).map(escapeHtml).join(" ／ ");
+    const meta = [doc.date || doc.year, doc.category, doc.pages ? `${doc.pages}頁` : ""].filter(Boolean).map(escapeHtml).join(" ／ ");
     const status = "資料へのリンクは掲載していません。";
     const link = doc.href
       ? `<a class="archive-download" href="${escapeHtml(doc.href)}">${escapeHtml(doc.linkLabel || "資料を開く")}</a>`
@@ -33,6 +38,7 @@ ${docs.map((doc) => {
       <p class="archive-label">${meta}</p>
       <h3>${escapeHtml(doc.title)}</h3>
       ${doc.source ? `<p>出典：${escapeHtml(doc.source)}</p>` : ""}
+      ${doc.detail ? `<p>${escapeHtml(doc.detail)}</p>` : ""}
       <p>${link}</p>
     </article>`;
   }).join("\n")}
@@ -83,6 +89,7 @@ ${chrome.mobile}<nav class="breadcrumb" aria-label="現在地"><div class="wrap"
     <p>${escapeHtml(record.summary || "学校別に確認できるPTA関連資料を、そのまま探せる形で整理しています。")}</p>
   </header>
 ${renderResearchNoteLink(record) ? `    ${renderResearchNoteLink(record)}\n` : ""}
+  ${renderAssessment(record)}
   <section class="archive-section">
     <h2>資料一覧</h2>
     ${renderDocuments(record)}
