@@ -10,10 +10,10 @@ const legacy=read('support.html');
 const ids=[...unified.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 
 test('the unified page has both contact and donation components',()=>{
-  for(const value of ['info@ptaorg.com','メールで送る','XのDMで送る','資料の取扱いについて','ことら送金','PayPay','通常の銀行振込']){
+  for(const value of ['info@ptaorg.com','メールで送る','XのDMで送る','資料の取扱いについて','PayPay','通常の銀行振込']){
     assert.ok(unified.includes(value),value);
   }
-  for(const value of ['information','sec-1','sec-2','sec-3','sec-4','support-payment','cotra-transfer','paypay-transfer','bank-transfer']){
+  for(const value of ['information','sec-1','sec-2','sec-3','sec-4','support-payment','paypay-transfer','bank-transfer']){
     assert.ok(ids.includes(value),value);
   }
   assert.equal(new Set(ids).size,ids.length,'duplicate HTML IDs');
@@ -34,7 +34,13 @@ test('legacy support deep links redirect and retain query parameters',()=>{
 
 test('payment copy controls are not lost',()=>{
   const values=[...unified.matchAll(/data-copy-value="([^"]+)"/g)].map(m=>m[1]);
-  assert.ok(values.length>=9,'nine or more bank and payment copy buttons');
+  assert.ok(values.length>=6,'six or more bank and payment copy buttons');
+  for(const html of [unified,legacy]){
+    assert.doesNotMatch(html,/ことら送金|cotra-transfer|6978317/);
+    assert.match(html,/神奈川銀行/);
+    assert.match(html,/5028630/);
+    assert.match(html,/PTA調査支援/);
+  }
   assert.match(unified,/data-copy-status/);
   assert.match(unified,/data-copy-value/);
 });
