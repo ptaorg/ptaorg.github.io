@@ -7,40 +7,73 @@
   "basePath": "/archive/atsugi/nanmori-jhs/",
   "canonical": "https://ptaorg.com/archive/atsugi/nanmori-jhs/",
   "ogImage": "/assets/ogp/atsugi/nanmori-jhs.png",
-  "status": "評価準備中",
+  "status": "掲載資料に基づく評価",
   "statusClass": "eval-pending",
-  "summary": "このページでは、PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等の確認状況を整理します。画像とPDFは、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。",
+  "summary": "2023年4月1日付の市の登録簿では、南毛利中のPTA事務の根拠法令欄は「無し」。PTA役員名簿の目的はPTA活動時の確認で、役員・運営委員・地区委員の氏名、住所、電話番号が記録項目に挙げられている。 神奈川県教育委員会の2025年度表彰資料は、南毛利中のPTAが花壇を管理し、卒業式や合唱コンクールで受付・誘導を担い、合唱コンクールのDVDも販売したと紹介する。",
   "description": "南毛利中学校のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。",
-  "ogDescription": "南毛利中学校のPTA関連資料について、資料確認状況と評価を整理しています。確認済み資料に基づき順次更新します。",
+  "ogDescription": "PTA役員名簿の住所・電話番号と、学校行事の受付・販売",
   "materials": {
-    "documentName": "未確認",
+    "documentName": "南毛利中学校の個人情報取扱事務登録簿",
     "confirmedDocuments": [
-      "未確認"
+      "南毛利中学校の個人情報取扱事務登録簿",
+      "神奈川県教育委員会「令和7年度優良PTAの取組」2ページ"
     ],
     "hasMembershipNotice": "未確認",
     "hasApplicationForm": "未確認",
     "applicationFormStatus": "未確認",
     "hasSchoolCollectionNotice": "未確認",
-    "sourceImages": [],
-    "pdfStatus": "準備中",
-    "pdf": null
+    "sourceImages": [
+      {
+        "src": "/assets/research/evidence/atsugi-nanmori-jhs-pta-registry.png",
+        "caption": "役員・運営委員・地区委員の氏名・住所・電話番号を記録項目とする欄"
+      }
+    ],
+    "pdfStatus": "発行元で公開",
+    "pdf": "https://www.city.atsugi.kanagawa.jp/material/files/group/9/780030zimu2.pdf#page=16"
   },
   "confirmedFacts": [
-    "資料確認後に記載します。"
+    "2023年4月1日付の市の登録簿では、南毛利中のPTA事務の根拠法令欄は「無し」。PTA役員名簿の目的はPTA活動時の確認で、役員・運営委員・地区委員の氏名、住所、電話番号が記録項目に挙げられている。",
+    "神奈川県教育委員会の2025年度表彰資料は、南毛利中のPTAが花壇を管理し、卒業式や合唱コンクールで受付・誘導を担い、合唱コンクールのDVDも販売したと紹介する。"
   ],
   "unconfirmedPoints": [
-    "PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等を確認後に記載します。"
+    "現行の入会・退会書式、会費の請求・受領記録、DVDの販売主体と売上の管理記録、役員名簿の入手元・保管先を確認する。"
   ],
   "riskFlags": [
-    "未評価"
+    "利用目的と記録項目の必要性"
   ],
   "evaluation": [
-    "評価準備中"
+    "受付・誘導の当日連絡には、連絡担当者と連絡先を登録すれば足りる場合がある。市は、全役員・運営委員・地区委員の住所まで学校が持つ必要があるかを、具体的な学校事務と照合する。本人からの取得か既存の校内情報の転用かを追い、学校の利用目的を個人情報保護法第61条に沿って特定する。学校からPTAに渡していた場合は、第69条に照らして提供の根拠も確認する。",
+    "学校行事での受付・誘導の協力とDVDの販売は、責任者と費用を区別する。DVDの注文者・決済・売上を誰が管理したか、教職員が勤務時間中に販売に関与したか、校内で販売する際の施設利用条件と経費の負担を確認する。PTA会費を請求する場合は、PTAの入会・退会記録から対象を確定する。"
   ],
   "humanReviewRequired": true,
-  "lastReviewed": "2026-06-02",
+  "lastReviewed": "2026-12-08",
   "nationalArchive": {
     "order": 30,
     "group": "中学校"
+  },
+  "assessment": {
+    "sections": [
+      {
+        "heading": "PTA役員名簿の住所・電話番号と、学校行事の受付・販売",
+        "paragraphs": [
+          "受付・誘導の当日連絡には、連絡担当者と連絡先を登録すれば足りる場合がある。市は、全役員・運営委員・地区委員の住所まで学校が持つ必要があるかを、具体的な学校事務と照合する。本人からの取得か既存の校内情報の転用かを追い、学校の利用目的を個人情報保護法第61条に沿って特定する。学校からPTAに渡していた場合は、第69条に照らして提供の根拠も確認する。",
+          "学校行事での受付・誘導の協力とDVDの販売は、責任者と費用を区別する。DVDの注文者・決済・売上を誰が管理したか、教職員が勤務時間中に販売に関与したか、校内で販売する際の施設利用条件と経費の負担を確認する。PTA会費を請求する場合は、PTAの入会・退会記録から対象を確定する。"
+        ]
+      }
+    ],
+    "legalSources": [
+      {
+        "label": "南毛利中学校の個人情報取扱事務登録簿",
+        "url": "https://www.city.atsugi.kanagawa.jp/material/files/group/9/780030zimu2.pdf#page=16"
+      },
+      {
+        "label": "神奈川県教育委員会「令和7年度優良PTAの取組」2ページ",
+        "url": "https://www.pref.kanagawa.jp/documents/113601/r7torikumi.pdf#page=2"
+      },
+      {
+        "label": "個人情報保護法",
+        "url": "https://laws.e-gov.go.jp/law/415AC0000000057"
+      }
+    ]
   }
 }
