@@ -63,6 +63,9 @@
     '/docs.html': '/documents.html',
     '/materials': '/documents.html',
     '/materials.html': '/documents.html',
+    '/docs/archive-imports/atsugi-materials-normalized/common/notice-03/source-pdfs/通知_03.pdf': '/assets/docs/atsugi-pta-notice-2026.pdf',
+    '/docs/archive-imports/atsugi-materials-normalized/unmapped/mugita-es/source-pdfs/麦田小学校_12.pdf': '/archive/atsugi/tsumada-es/',
+    '/docs/legacy-originals/guidebook-v4-original-before-notice.pdf': '/guideline.html',
 
     '/membership-guide': '/membership.html',
     '/membership-guide.html': '/membership.html',
