@@ -29,13 +29,20 @@ test('published sitemap paths resolve to matching production canonicals', () => 
 
 test('legacy aliases retain query and fragment under either hosting path', () => {
   for (const basePath of ['/', '/ptaorg-site-next/']) {
-    for (const [from, to] of [['parents', 'guide-parent.html'], ['fee-collection', 'fee-collection.html'], ['no/such/page', null]]) {
+    for (const [from, to] of [
+      ['parents', 'guide-parent.html'],
+      ['fee-collection', 'fee-collection.html'],
+      ['docs/archive-imports/atsugi-materials-normalized/COMMON/notice-03/source-pdfs/通知_03.pdf', 'assets/docs/atsugi-pta-notice-2026.pdf'],
+      ['docs/archive-imports/atsugi-materials-normalized/UNMAPPED/mugita-es/source-pdfs/麦田小学校_12.pdf', 'archive/atsugi/tsumada-es/'],
+      ['docs/legacy-originals/guidebook-v4-original-before-notice.pdf', 'guideline.html'],
+      ['no/such/page', null],
+    ]) {
       let destination;
       runInNewContext(read('assets/legacy-redirects.js'), {
         URL,
         document: { baseURI: 'https://ptaorg.com' + basePath },
         location: {
-          pathname: basePath + from,
+          pathname: basePath + encodeURI(from),
           search: '?source=test',
           hash: '#main',
           replace(url) { destination = url; }
