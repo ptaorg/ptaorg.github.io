@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-16",
+  "updated": "2026-12-09",
   "municipalities": [
     {
       "id": "osaka",
@@ -1793,6 +1793,123 @@
         "source": "/research/ichinomiya.html",
         "summary": "自治体がPTA会費徴収・会計を制度化した事実は、この公開資料から未立証。",
         "rightsReview": "権利への影響を審査する段階。個々の権利侵害・責任は未認定。"
+      }
+    },
+    {
+      "id": "kakamigahara",
+      "name": "各務原市",
+      "prefecture": "岐阜県",
+      "prefectureCode": "21",
+      "type": "市",
+      "aliases": [
+        "岐阜県各務原市",
+        "各務原市教育委員会",
+        "各務原市立学校"
+      ],
+      "coordinates": [
+        35.39555555555555,
+        136.8513888888889
+      ],
+      "coordinateNote": "各務原市公式公表の市役所所在地に基づく概略代表位置。学校の所在地ではない。",
+      "url": "/research/kakamigahara.html",
+      "schoolMunicipality": "各務原市",
+      "themes": [
+        "PTA任意加入",
+        "入会申込書・加入意思確認",
+        "PTA会費の学校徴収",
+        "学校保有個人情報の利用・提供",
+        "委任契約による公務化",
+        "教職員のPTA事務従事",
+        "地方自治法235条の4",
+        "情報公開・審査請求"
+      ],
+      "status": "published-research",
+      "updated": "2026-12-09",
+      "preservePublishedReport": true,
+      "schoolReportCount": 25,
+      "summary": [
+        "令和6・7年度の行政開示資料206ページを基に、全25校の資料提出状況、加入・役員免除・学校徴収金・個人情報・教職員関与を横断的に調査。独立した学校別報告書は17校で、残る8校は統合報告に収録。",
+        "所定条件外の免除に出席者8割以上の同意を求める制度、診断書・障害者手帳の写しの要求、学級編成への申し入れ、学校経由のPTAカード引継ぎなどを確認。文書記載と実施実績、法的評価を区別する。"
+      ],
+      "system": [
+        "提出一覧表では業務委任契約等21校、R7徴収案内18校、入会申込等1校。別区分に加入意思確認資料等が収録された例もあり、一覧表の分類を実態と混同しない。",
+        "八木山小学校の提出契約は令和5年3月31日満了。各校の学校事務の権限を契約の有無とは別に検証する。"
+      ],
+      "sources": [
+        {
+          "id": "municipal-assessment",
+          "title": "各務原市立小中学校25校 PTA総合調査",
+          "url": "/research/kakamigahara.html",
+          "date": "2026-12-09",
+          "publisher": "PTA適正化推進委員会",
+          "kind": "article",
+          "verification": "第2次統合報告を基にした公開用本文と全25校の評価。PDFの公開とは区別。"
+        },
+        {
+          "id": "official-duties",
+          "title": "各務原市立小中学校事務職員の標準的な職務に関する要綱",
+          "url": "https://www.city.kakamigahara.lg.jp/shisei/jorei/1008815/1008862/1008865.html",
+          "date": "2024-07-11",
+          "publisher": "各務原市",
+          "kind": "primary",
+          "verification": "学校事務職員の標準職務要綱の掲載ページ。"
+        },
+        {
+          "id": "official-location",
+          "title": "各務原市の位置",
+          "url": "https://www.city.kakamigahara.lg.jp/shisei/aramashi/1006013.html",
+          "publisher": "各務原市",
+          "kind": "primary",
+          "verification": "地図の概略代表位置の出典。"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-09",
+          "title": "全25校の第2次統合調査",
+          "text": "役員選出、業務委任、徴収、加入意思及び学校関与を横断分析。",
+          "sourceId": "municipal-assessment"
+        }
+      ],
+      "legal": [
+        {
+          "title": "主体と事務の分離",
+          "text": "PTAは学校とは独立した私的団体。会員管理・徴収・役員選出等は原則PTA内部事務。"
+        },
+        {
+          "title": "学校の所掌事務",
+          "text": "業務委任契約や本人同意のみで公法上の事務権限は生じない。学校事務職員標準職務要綱との対照が必要。"
+        },
+        {
+          "title": "個人情報・服務・資金保管",
+          "text": "個人情報保護法第61条・第69条、地方公務員法第35条、地方自治法第235条の4第2項の要件に照らし、学校の関与を評価する。"
+        }
+      ],
+      "unknowns": [
+        "個々の実施記録、契約更新の有無、令和8年度の制度変更、個人情報・資金の処理実態。",
+        "一覧表でPTAなしと記載された4校の基準時点・団体存続状況。"
+      ],
+      "articles": [
+        {
+          "title": "各務原市全25校の総合調査・学校別評価",
+          "url": "/research/kakamigahara.html"
+        }
+      ],
+      "flags": {
+        "administrativeResponse": "unconfirmed",
+        "audit": "unconfirmed",
+        "improvement": "unconfirmed"
+      },
+      "comparisons": [
+        "osaki",
+        "ichinomiya"
+      ],
+      "institutionalReview": {
+        "frameworkVersion": "2.0.0",
+        "status": "reviewed_source",
+        "source": "/research/kakamigahara.html#municipal-accountability-rights",
+        "summary": "学校事務職員標準職務要綱と行政開示の業務委任契約等を対照。学校固有の事務権限とPTA内部事務の区別を審査する。市の包括的な授権や個別行為の適法性は未立証。",
+        "rightsReview": "個人の尊重、結社の自由、財産権、個人情報保護への影響を具体的な資料に即して審査する。個々の違法行為の認定とは区別する。"
       }
     }
   ]
