@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
+from PIL import Image, PngImagePlugin
 
 SCRIPT = Path(__file__).resolve().parents[1] / "ai-system/report-standards/scripts/evidence-tools.py"
 spec = importlib.util.spec_from_file_location("pta_evidence", SCRIPT)
@@ -71,6 +72,88 @@ class EvidenceToolTest(unittest.TestCase):
             self.assertFalse(record["reviewedAgainstOriginal"])
             with self.assertRaises(ValueError):
                 evidence.crop_file(source,base/"out.png",1,[10,10,90,80])
+
+class PublicImageTest(unittest.TestCase):
+    def setUp(self):
+        staging = tempfile.TemporaryDirectory()
+        self.addCleanup(staging.cleanup)
+        self.base = Path(staging.name)
+        self.image = self.base / "レビュー済み.png"
+        self.manifest = self.base / "handoff.json"
+        self.output = self.base / "ready"
+        self.make_image()
+        self.record = {
+            "id": "example-school-r7-fees",
+            "file": self.image.name,
+            "sha256": evidence.digest(self.image),
+            "approvedForPublic": True,
+            "reviewedAgainstOriginal": True,
+            "privacyReviewed": True,
+            "page": 2,
+            "source": "令和7年度「会計資料」",
+            "alt": '会費の欄 "<確認>"',
+            "caption": "一人あたりの会費を記載した行",
+        }
+
+    def make_image(self, size=(720, 180)):
+        image = Image.new("RGBA", size, (200, 10, 10, 0))
+        image.putpixel((20, 20), (0, 0, 0, 255))
+        metadata = PngImagePlugin.PngInfo()
+        metadata.add_text("Comment", "private fixture metadata")
+        image.save(self.image, pnginfo=metadata)
+
+    def stage(self, output=None):
+        self.manifest.write_text(json.dumps(self.record), encoding="utf-8")
+        return evidence.stage_public_image(self.manifest, output or self.output)
+
+    def test_stages_only_an_opaque_png_and_escaped_figure(self):
+        figure = self.stage().read_text(encoding="utf-8")
+        asset = "assets/research/evidence/example-school-r7-fees.png"
+        self.assertEqual(
+            {p.relative_to(self.output).as_posix() for p in self.output.rglob("*") if p.is_file()},
+            {asset, "figure.html"},
+        )
+        with Image.open(self.output / asset) as image:
+            self.assertEqual(image.size, (720, 180))
+            self.assertEqual(image.format, "PNG")
+            self.assertEqual(image.mode, "RGB")
+            self.assertEqual(image.getpixel((0, 0)), (255, 255, 255))
+            self.assertEqual(image.getpixel((20, 20)), (0, 0, 0))
+            self.assertEqual(image.info, {})
+        self.assertIn(f'href="/{asset}"', figure)
+        self.assertIn(f'src="/{asset}"', figure)
+        self.assertIn('alt="会費の欄 &quot;&lt;確認&gt;&quot;"', figure)
+        self.assertIn('width="720" height="180"', figure)
+        self.assertIn("令和7年度「会計資料」（2ページ）", figure)
+        self.assertNotIn(self.image.name, figure)
+        with self.assertRaises(FileExistsError):
+            self.stage()
+
+    def test_requires_review_and_the_exact_approved_file(self):
+        for key, value in (
+            ("approvedForPublic", False),
+            ("privacyReviewed", False),
+            ("reviewedAgainstOriginal", "true"),
+            ("sha256", "0" * 64),
+            ("file", "../outside.png"),
+            ("file", "original.pdf"),
+        ):
+            with self.subTest(key=key):
+                valid = self.record[key]
+                self.record[key] = value
+                with self.assertRaises(ValueError):
+                    self.stage()
+                self.record[key] = valid
+                self.assertFalse(self.output.exists())
+
+    def test_rejects_small_images_and_repository_output(self):
+        with self.assertRaisesRegex(ValueError, "outside the site repository"):
+            self.stage(evidence.SITE_ROOT / "test-evidence-output")
+        self.make_image((300, 80))
+        self.record["sha256"] = evidence.digest(self.image)
+        with self.assertRaisesRegex(ValueError, "600×120"):
+            self.stage()
+        self.assertFalse(self.output.exists())
 
 if __name__=="__main__":
     unittest.main()

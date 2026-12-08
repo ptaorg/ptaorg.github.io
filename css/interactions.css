@@ -12,9 +12,7 @@
 
   .legacy {
     font-size: var(--fs-body);
-  }
-  .legacy {
-    min-width: 320px;
+    min-width: 0;
   }
   .legacy .legacy-main {
     min-width: 0;

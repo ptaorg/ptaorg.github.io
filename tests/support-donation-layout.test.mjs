@@ -38,7 +38,16 @@ test('unified page preserves payment destinations, reference material and free c
   assert.ok(main.includes('名義：サトウ ダイ'));
   assert.ok(main.includes('info@ptaorg.com'));
   assert.match(main,/相談や資料の提供に寄付は必要ありません/);
-  assert.ok((page.match(/data-copy-value="/g)||[]).length>=9);
+  const bank=main.match(/<section\b[^>]*id="bank-transfer"[^>]*>[\s\S]*?<\/section>/)?.[0]??'';
+  const fields=[...bank.matchAll(/<dt>([^<]+)<\/dt><dd><span\b[^>]*>([^<]+)<\/span><button\b[^>]*data-copy-value="([^"]+)"/g)];
+  assert.deepEqual(fields.map(([,label])=>label),['銀行名','銀行コード','支店名','支店コード','口座種別','口座番号']);
+  const copyAll=bank.match(/class="support-copy-all" data-copy-value="([^"]+)"/)?.[1];
+  assert.ok(copyAll,'missing bulk copy');
+  for(const [,label,display,copy] of fields){
+    assert.equal(copy,display,label);
+    assert.ok(copyAll.includes(copy),label);
+  }
+  assert.doesNotMatch(main,/cotra-transfer|ことら送金/);
   assert.match(legacy,/window\.location\.replace/);
 });
 
