@@ -5,7 +5,7 @@
   "description": "Next design of the PTA research site (independent prototype; no production deploy)",
   "type": "module",
   "scripts": {
-    "test": "node scripts/render-chrome.mjs --check && node --test tests/*.test.mjs",
+    "test": "node scripts/render-chrome.mjs --check && node scripts/audit-evidence-coverage.mjs && node --test tests/*.test.mjs",
     "serve": "python3 -m http.server 8765",
     "chrome": "node scripts/render-chrome.mjs",
     "sync": "node scripts/sync-public-data.mjs"
