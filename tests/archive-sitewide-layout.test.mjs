@@ -20,4 +20,5 @@ test('archive school hero and controls stay inside the document column',()=>{
  assert.match(atsugi,/assets\/legacy-theme\.css/);
  const toyohashi=read('archive/toyohashi/school-009-es/index.html');
  assert.match(toyohashi,/assets\/legacy-theme\.css/);
+ assert.match(read('css/interactions.css'),/\.legacy\s*\{[^}]*min-width:\s*0\s*;/);
 });
