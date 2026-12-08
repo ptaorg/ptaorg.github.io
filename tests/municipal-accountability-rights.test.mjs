@@ -60,12 +60,19 @@ test("every municipality carries a separate institutional assessment status with
 });
 
 test("all researched municipality articles expose institutional responsibility and rights without automatic violations",()=>{
+ const method=read("pta-evaluation-method.html");
  for(const m of all){
   const html=read("research/"+m.id+".html");
   assert.match(html,/id="municipal-accountability-rights"/,m.id);
-  assert.match(html,/13条|個人の尊重/,m.id);
-  assert.match(html,/21条|結社の自由/,m.id);
-  assert.match(html,/29条|財産権/,m.id);
   assert.match(html,/授権|権限/,m.id);
+  if(m.id==="ichinomiya"){
+   assert.match(html,/入会・非加入・退会の自由と会員記録/,m.id);
+   assert.match(html,/支出を区分し、学校による会費徴収・会計処理の根拠/,m.id);
+   assert.match(html,/href="\/pta-evaluation-method\.html#three-layers"/,m.id);
+  }
+  const rights=m.id==="ichinomiya"?method:html;
+  assert.match(rights,/13条|個人の尊重/,m.id);
+  assert.match(rights,/21条|結社の自由/,m.id);
+  assert.match(rights,/29条|財産権/,m.id);
  }
 });

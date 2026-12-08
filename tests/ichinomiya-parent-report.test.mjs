@@ -30,7 +30,8 @@ test('all 21 school reports feature the school name as h1 and link to published 
    const html=root('.'+s.url+'index.html');
    assert.ok(html.includes('<h1>'+s.name+'</h1>'),s.name);
    assert.ok(html.includes('href="/research/ichinomiya.html#schools"'),s.name);
-   assert.ok(html.includes('PTAの加入・退会意思'),s.name);
+   assert.match(html, /<h2\b[^>]*>入会・退会の自由と会費請求<\/h2>/, s.name);
+   assert.ok(html.indexOf('入会・退会の自由と会費請求') < html.indexOf('<h2>確認されたこと</h2>'), s.name);
    assert.ok(html.includes('https://drive.google.com/file/d/'),s.name);
    if(s.firstEvidenceImage){
      assert.ok(html.includes('src="'+s.firstEvidenceImage+'"'),s.name);
@@ -38,12 +39,14 @@ test('all 21 school reports feature the school name as h1 and link to published 
    }
  }
 });
-test('mobile styling and source limitations are visible',()=>{
+test('mobile styling and the documented scope of the published materials are visible',()=>{
  const css=root('assets/ichinomiya-parent-report.css');
  const cityHtml=root('research/ichinomiya.html');
  assert.match(css,/@media\(max-width:750px\)/);
  assert.match(css,/\.hero h1\{font-size:clamp\(3\.1rem/);
- assert.match(cityHtml,/違法認定済みとするものではありません/);
+ assert.match(cityHtml, /原資料と調査の範囲<\/h2>\s*<p>令和5・6年度の決算書を中心とする21校42件の公開資料/);
+ assert.match(cityHtml, /href="\/journal\/ichinomiya-pta-settlements-20261108\.html"/);
+ assert.doesNotMatch(cityHtml, /違法認定済みとするものではありません/);
  const osaki=root('assets/osaki-evidence-report.js');
  assert.ok(osaki.includes("\'<h1>\'+esc(s.schoolName)+\'</h1>"));
 });
