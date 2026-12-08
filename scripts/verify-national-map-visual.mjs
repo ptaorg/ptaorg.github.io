@@ -43,7 +43,7 @@ try {
       else assert.ok(result.card.y >= result.map.bottom,"On mobile the summary must follow, not cover, the map: "+JSON.stringify(result));
       assert.match(await page.locator("#research-feature-title").textContent(),/地域を選んで/);
       const expectedLinks = JSON.parse(fs.readFileSync("data/research-map-index.json","utf8")).municipalities.filter(m=>m.url&&m.schoolReportCount).map(m=>({href:m.url,label:m.name+String(m.schoolReportCount)+"校"}));
-      const actualLinks = await page.locator("#research-feature-quicklinks a").evaluateAll(links=>links.map(a=>({href:a.getAttribute("href"),label:a.textContent.trim()})));
+      const actualLinks = await page.locator("#research-feature-quicklinks a").evaluateAll(links=>links.map(a=>({href:new URL(a.href).pathname,label:a.textContent.trim()})));
       assert.deepEqual(actualLinks,expectedLinks,"Every municipality with school reports must have its own direct link");
       const quickColors = await page.evaluate(() => {
         const root = document.querySelector("#research-feature-quicklinks");
