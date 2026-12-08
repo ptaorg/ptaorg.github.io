@@ -82,8 +82,11 @@ test('ported pages: every local link and asset resolves inside this site',()=>{
     assert.match(html,/class="site-header"/,rel);assert.match(html,/class="site-footer"/,rel);
     for(const m of html.matchAll(/\s(?:href|src)="([^"#?][^"]*)"/g)){
       const u=m[1];if(/^(?:[a-z]+:|\/\/|\$\{|'\+)/i.test(u)||u.includes('${')||u.includes("'+"))continue;
-      const p=decodeURIComponent(u.split(/[?#]/)[0]);const t=path.join(path.dirname(file),p);
-      if(!(fs.existsSync(t)&&(fs.statSync(t).isFile()||fs.existsSync(path.join(t,'index.html')))))broken.push(rel+' -> '+u);
+      const p=decodeURIComponent(u.split(/[?#]/)[0]);
+      const t=p.startsWith('/')?path.resolve(root,'.'+p):path.resolve(path.dirname(file),p);
+      const inside=path.relative(root,t);
+      if(inside==='..'||inside.startsWith('..'+path.sep)||path.isAbsolute(inside)||
+        !(fs.existsSync(t)&&(fs.statSync(t).isFile()||fs.existsSync(path.join(t,'index.html')))))broken.push(rel+' -> '+u);
     }
   }
   assert.deepEqual(broken.slice(0,20),[]);
