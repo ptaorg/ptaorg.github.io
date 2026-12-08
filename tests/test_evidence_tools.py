@@ -146,6 +146,14 @@ class PublicImageTest(unittest.TestCase):
                 self.record[key] = valid
                 self.assertFalse(self.output.exists())
 
+    def test_source_locator_supports_email_without_a_fictitious_page(self):
+        self.record["locator"] = "受信メール本文 <抜粋>"
+        with self.assertRaises(ValueError):
+            self.stage()
+        self.record.pop("page")
+        figure = self.stage().read_text(encoding="utf-8")
+        self.assertIn("（受信メール本文 &lt;抜粋&gt;）", figure)
+
     def test_rejects_small_images_and_repository_output(self):
         with self.assertRaisesRegex(ValueError, "outside the site repository"):
             self.stage(evidence.SITE_ROOT / "test-evidence-output")
