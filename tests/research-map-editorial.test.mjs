@@ -75,7 +75,7 @@ test("Japan-first map uses visible pins, zoom and right-panel contrast", () => {
 test("national summary not single-city feature, aligned heading and larger municipality names",()=>{
  const html=text("research-map.html"),js=text("js/research-map.js"),css=text("css/research-map-redesign.css");
  assert.ok(html.indexOf('class="research-map-heading"')<html.indexOf('class="research-map-layout"'));
- assert.match(html,/31自治体・地域の資料を掲載/);
+ assert.ok(html.includes(`${index.municipalities.length}自治体・地域の資料を掲載`));
  assert.match(html,/一宮市<span>21校/);
  assert.match(html,/大崎市<span>25校/);
  assert.match(html,/id="research-feature-reset"/);
