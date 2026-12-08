@@ -167,3 +167,5 @@ python ai-system/report-standards/scripts/evidence-tools.py stage-public-image .
 
 Git に追加するのは掲載先の更新と、確認済みの公開用 PNG。ページが生成される場合は図を生成元に組み込む。原本、Drive の内部URL、元の書き出し、`handoff.json`、検収メモは Git の外で保管する。処理の回帰検査は `python -m unittest discover -s tests -p test_evidence_tools.py -v` を使う。
 
+自治体総評・行政回答・学校別評価など、掲載先にかかわらず新規の公開用証拠画像は共通の `assets/research/evidence/` に置く。全頁と拡大を用意する場合は本文の根拠箇所に拡大画像を置き、マスキング済みの全頁へのリンクを添える。公開前に既存の統合調査台帳へ原本ID・頁・公開承認を記録する。`npm test` はこのディレクトリをサイト横断で照合し、未掲載の画像、参照切れ、付加情報付きのPNGを検出する。
+
