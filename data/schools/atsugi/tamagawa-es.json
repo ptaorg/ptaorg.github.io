@@ -7,40 +7,67 @@
   "basePath": "/archive/atsugi/tamagawa-es/",
   "canonical": "https://ptaorg.com/archive/atsugi/tamagawa-es/",
   "ogImage": "/assets/ogp/atsugi/tamagawa-es.png",
-  "status": "評価準備中",
+  "status": "掲載資料に基づく評価",
   "statusClass": "eval-pending",
-  "summary": "このページでは、PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等の確認状況を整理します。画像とPDFは、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。",
+  "summary": "2023年4月1日付の市の登録簿では、玉川小のPTA事務の根拠法令欄は「無し」。PTA役員名簿の把握を目的とし、記録項目に児童の氏名・生年月日・住所と保護者の氏名を挙げている。",
   "description": "玉川小学校のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。",
-  "ogDescription": "玉川小学校のPTA関連資料について、資料確認状況と評価を整理しています。確認済み資料に基づき順次更新します。",
+  "ogDescription": "PTA役員名簿に登録された児童の生年月日と住所",
   "materials": {
-    "documentName": "未確認",
+    "documentName": "玉川小学校の個人情報取扱事務登録簿",
     "confirmedDocuments": [
-      "未確認"
+      "玉川小学校の個人情報取扱事務登録簿"
     ],
     "hasMembershipNotice": "未確認",
     "hasApplicationForm": "未確認",
     "applicationFormStatus": "未確認",
     "hasSchoolCollectionNotice": "未確認",
-    "sourceImages": [],
-    "pdfStatus": "準備中",
-    "pdf": null
+    "sourceImages": [
+      {
+        "src": "/assets/research/evidence/atsugi-tamagawa-es-pta-registry.png",
+        "caption": "児童の氏名・生年月日・住所と保護者氏名を記録項目とする欄"
+      }
+    ],
+    "pdfStatus": "発行元で公開",
+    "pdf": "https://www.city.atsugi.kanagawa.jp/material/files/group/9/78008zimu2.pdf#page=15"
   },
   "confirmedFacts": [
-    "資料確認後に記載します。"
+    "2023年4月1日付の市の登録簿では、玉川小のPTA事務の根拠法令欄は「無し」。PTA役員名簿の把握を目的とし、記録項目に児童の氏名・生年月日・住所と保護者の氏名を挙げている。"
   ],
   "unconfirmedPoints": [
-    "PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等を確認後に記載します。"
+    "児童の生年月日と住所の取得元、役員選出への利用、学校外への提供、保管期限を記録で確認する。現行の入退会・会費の扱いは、PTAの案内と請求・入金記録で照合する。"
   ],
   "riskFlags": [
-    "未評価"
+    "利用目的と記録項目の必要性"
   ],
   "evaluation": [
-    "評価準備中"
+    "保護者の役員名簿を管理するために児童の生年月日が必要とされる場面を、市は説明する必要がある。学籍管理のために取得した生年月日や住所を役員候補の把握に使う場合は、当初の利用目的、学校の具体的な所掌事務、個人情報保護法第61条・第69条に照らした取扱いの根拠を確認する。PTAが会員から候補者を募り、必要な連絡先を直接取得できるなら、学校の学籍情報をその手続に用いる必要はない。",
+    "市と学校は、記録項目の見直しとあわせ、児童情報が校内の一覧やPTA側の選出資料に残っていないかを確認する。加入や役員就任の意思を確認できない家庭を選出対象に含めない手順とし、辞退によって児童の学校生活に不利益が生じないようにする。"
   ],
   "humanReviewRequired": true,
-  "lastReviewed": "2026-06-02",
+  "lastReviewed": "2026-12-08",
   "nationalArchive": {
     "order": 8,
     "group": "小学校"
+  },
+  "assessment": {
+    "sections": [
+      {
+        "heading": "PTA役員名簿に登録された児童の生年月日と住所",
+        "paragraphs": [
+          "保護者の役員名簿を管理するために児童の生年月日が必要とされる場面を、市は説明する必要がある。学籍管理のために取得した生年月日や住所を役員候補の把握に使う場合は、当初の利用目的、学校の具体的な所掌事務、個人情報保護法第61条・第69条に照らした取扱いの根拠を確認する。PTAが会員から候補者を募り、必要な連絡先を直接取得できるなら、学校の学籍情報をその手続に用いる必要はない。",
+          "市と学校は、記録項目の見直しとあわせ、児童情報が校内の一覧やPTA側の選出資料に残っていないかを確認する。加入や役員就任の意思を確認できない家庭を選出対象に含めない手順とし、辞退によって児童の学校生活に不利益が生じないようにする。"
+        ]
+      }
+    ],
+    "legalSources": [
+      {
+        "label": "玉川小学校の個人情報取扱事務登録簿",
+        "url": "https://www.city.atsugi.kanagawa.jp/material/files/group/9/78008zimu2.pdf#page=15"
+      },
+      {
+        "label": "個人情報保護法",
+        "url": "https://laws.e-gov.go.jp/law/415AC0000000057"
+      }
+    ]
   }
 }
