@@ -136,3 +136,34 @@ node ai-system/report-standards/scripts/render-draft.mjs path/to/municipality.js
 - 機械ゲート：`municipal-v3-gates.json` および `scripts/validate-municipal-v3.mjs`。入力JSONは非公開保管とし、Gmail/Drive本文等をこのリポジトリへ保存しない。調査完了・法的レビュー・公開後検証を独立判定する。
 - テスト：`node --test tests/municipal-assessment-v3.test.mjs`。既存の `npm test` によって他の回帰テストも動かす。機械判定は一次資料の真偽や法律上の結論を確定しない。
 
+## Work からの公開用証拠画像の受け渡し
+
+Work は原本と作業データを非公開の Google Drive に保管する。学校名・資料名・年度・ページ・引用箇所を原本と照合し、氏名・連絡先・口座・QRコード・印影などの非公開部分を除いた静止 PNG または JPEG を公開用に書き出す。伏字は透過レイヤーや注釈のまま残さず、公開用画像の画素に焼き込む。公開可否は、公開用画像を原寸で確認したうえで記録する。
+
+Git の外に作業フォルダーを用意し、Drive から受け取った公開用画像と次の形式の `handoff.json` を置く。以下は架空の例。`sha256` は確認済みの画像ファイルから計算した小文字の SHA-256 に置き換える。画像を再書き出しした場合は、画像の確認とハッシュの記録をやり直す。`source`・`alt`・`caption` は公開本文に掲載できる文言にする。
+
+```json
+{
+  "id": "example-school-r7-fees",
+  "file": "reviewed.png",
+  "sha256": "<確認した公開用画像のSHA-256>",
+  "approvedForPublic": true,
+  "reviewedAgainstOriginal": true,
+  "privacyReviewed": true,
+  "source": "例示小学校 令和7年度 PTA会費案内",
+  "page": 2,
+  "alt": "PTA会費の額が記載された欄",
+  "caption": "令和7年度のPTA会費の記載"
+}
+```
+
+Pillow をインストールした Python で、リポジトリから実行する。第2引数の出力先は、Git の外にある作成前のフォルダーを指定する。
+
+```sh
+python ai-system/report-standards/scripts/evidence-tools.py stage-public-image ../work-handoff/handoff.json ../evidence-ready
+```
+
+出力は `assets/research/evidence/<id>.png` と `figure.html`。プログラムは承認フラグとハッシュを確認し、解像度を保ったままメタデータを除き、白背景の不透明な PNG に変換する。入力は20 MB・2400万画素まで、画像の寸法は最低600×120画素、出力は10 MBまで。公開用画像の文字・罫線・伏字・切り出し範囲を原寸で確認し、図を掲載先の本文に組み込み、PC・スマートフォンの幅で読めることと画像をクリックして原寸を開けることを確かめる。
+
+Git に追加するのは掲載先の更新と、確認済みの公開用 PNG。ページが生成される場合は図を生成元に組み込む。原本、Drive の内部URL、元の書き出し、`handoff.json`、検収メモは Git の外で保管する。処理の回帰検査は `python -m unittest discover -s tests -p test_evidence_tools.py -v` を使う。
+
