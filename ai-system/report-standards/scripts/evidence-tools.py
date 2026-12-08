@@ -175,9 +175,13 @@ def stage_public_image(manifest, output_dir):
     if image_path.parent != manifest.parent or image_path.is_relative_to(SITE_ROOT):
         raise ValueError("The reviewed image must be in the external handoff folder")
     expected = required_text("sha256", 64)
-    page = record.get("page")
-    if type(page) is not int or page < 1:
-        raise ValueError("Source page must be a positive integer")
+    if "page" in record:
+        page = record["page"]
+        if type(page) is not int or page < 1 or "locator" in record:
+            raise ValueError("Use a positive source page or a locator, not both")
+        locator = f"{page}ページ"
+    else:
+        locator = required_text("locator", 120)
     alt = required_text("alt", 250)
     caption = required_text("caption", 500)
     source = required_text("source", 200)
@@ -209,7 +213,7 @@ def stage_public_image(manifest, output_dir):
         flattened = Image.alpha_composite(Image.new("RGBA", rgba.size, "white"), rgba)
         flattened.convert("RGB").save(raster, format="PNG", optimize=True)
     if raster.getbuffer().nbytes > MAX_PUBLIC_BYTES:
-        raise ValueError("Publication PNG exceeds 10 MB. Ask Work for a tighter reviewed crop.")
+        raise ValueError("Publication PNG exceeds 10 MB. Use a tighter reviewed crop.")
 
     asset = PUBLIC_IMAGE_DIR / f"{image_id}.png"
     url = "/" + asset.as_posix()
@@ -218,7 +222,7 @@ def stage_public_image(manifest, output_dir):
         f'  <a href="{url}"><img src="{url}" alt="{html.escape(alt)}" '
         f'width="{width}" height="{height}" loading="lazy" decoding="async" '
         f'style="max-width:100%;height:auto"></a>\n'
-        f'  <figcaption>{html.escape(caption)}<br>出典　{html.escape(source)}（{page}ページ）</figcaption>\n'
+        f'  <figcaption>{html.escape(caption)}<br>出典　{html.escape(source)}（{html.escape(locator)}）</figcaption>\n'
         '</figure>\n'
     )
     public_image = output_dir / asset
