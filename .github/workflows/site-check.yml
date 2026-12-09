@@ -16,3 +16,10 @@ jobs:
           node-version: '20'
       - name: Validate all generated pages, navigation and migration
         run: npm test
+      - name: Build GitHub Pages output
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify X cards on every deployed HTML page
+        run: node scripts/unify-x-cards.cjs --site _site

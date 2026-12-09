@@ -202,7 +202,9 @@ TOPIC_PAGES = [('任意加入・退会', 'membership.html'), ('会費徴収', 'f
 ROLE_PAGES = [('保護者の方へ', 'guide-parent.html'), ('PTA役員の方へ', 'guide-pta.html'), ('学校・教育委員会の方へ', 'guide-board.html'), ('研究者・記者の方へ', 'guide-research.html'), ('教育委員会へ提出する資料', 'submit-to-board.html')]
 INDEX_DATE = json.loads((ROOT / 'data/research-map-index.json').read_text(encoding='utf-8')).get('updated', '')
 
-def page_shell(*, rel, title, desc, canonical, og_image, jsonld, css_links, inline_styles, body_cls, body_attrs, content, scripts, crumbs, section, label, tb, map_info, toc, pairs, related, wide, date, pager):
+SOCIAL_CARD = json.loads((ROOT / '_data/social_card.json').read_text(encoding='utf-8'))
+
+def page_shell(*, rel, title, desc, canonical, jsonld, css_links, inline_styles, body_cls, body_attrs, content, scripts, crumbs, section, label, tb, map_info, toc, pairs, related, wide, date, pager):
     p = rel_prefix(rel)
     e = htmllib.escape
     head = [
@@ -213,7 +215,9 @@ def page_shell(*, rel, title, desc, canonical, og_image, jsonld, css_links, inli
         f'  <link rel="canonical" href="{e(canonical)}">' if canonical else '',
         f'  <meta property="og:title" content="{e(title)}"><meta property="og:type" content="article"><meta property="og:site_name" content="PTA適正化推進委員会">',
         f'  <meta property="og:description" content="{e(desc)}">' if desc else '',
-        f'  <meta property="og:image" content="{e(og_image)}">' if og_image else '',
+        f'  <meta property="og:image" content="{e(SOCIAL_CARD["image"])}">',
+        '  <meta name="twitter:card" content="summary_large_image">',
+        f'  <meta name="twitter:image" content="{e(SOCIAL_CARD["image"])}">',
         *[f'  <script type="application/ld+json">{j}</script>' for j in jsonld],
         f'  <script async src="https://www.googletagmanager.com/gtag/js?id={GTAG}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GTAG}");</script>',
         f'  <script>window.__ROOT={json.dumps(p)};</script>',
@@ -440,9 +444,7 @@ def main():
             toc = []
         content = str(soup)
         canonical = d.get('canonical') or ('https://ptaorg.com/' + rel.replace('index.html', ''))
-        og = d.get('ogImage') or ''
         pages_out.append(dict(rel=rel, title=title, desc=d.get('description', ''), canonical=canonical if canonical.startswith('http') else 'https://ptaorg.com' + canonical,
-                              og_image=og if og.startswith('http') else ('https://ptaorg.com' + og if og.startswith('/') else og),
                               jsonld=d.get('jsonld') or [], css_links=css_links, inline_styles=inline_styles,
                               body_cls=d.get('bodyClass', ''), body_attrs=d.get('bodyAttrs') or [], content=content,
                               scripts=scripts, crumbs=crumbs, section=key, label=label, tb=tb, map_info=map_info,
@@ -468,7 +470,7 @@ def main():
                 if hsh not in prefixed_cache:
                     prefixed_cache[hsh] = prefix_css(inline_css[hsh][0])
                 styles.append(prefixed_cache[hsh])
-        html_out = page_shell(rel=pg['rel'], title=pg['title'], desc=pg['desc'], canonical=pg['canonical'], og_image=pg['og_image'],
+        html_out = page_shell(rel=pg['rel'], title=pg['title'], desc=pg['desc'], canonical=pg['canonical'],
                               jsonld=pg['jsonld'], css_links=links, inline_styles=styles, body_cls=pg['body_cls'], body_attrs=pg['body_attrs'],
                               content=pg['content'], scripts=pg['scripts'], crumbs=pg['crumbs'], section=pg['section'],
                               label=pg['label'], tb=pg['tb'], map_info=pg['map_info'], toc=pg['toc'], pairs=pg['pairs'], related=pg['related'], wide=pg['wide'],
