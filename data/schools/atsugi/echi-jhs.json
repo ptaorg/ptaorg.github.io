@@ -7,15 +7,15 @@
   "basePath": "/archive/atsugi/echi-jhs/",
   "canonical": "https://ptaorg.com/archive/atsugi/echi-jhs/",
   "ogImage": "/assets/ogp/atsugi/echi-jhs.png",
-  "status": "評価準備中",
-  "statusClass": "eval-pending",
-  "summary": "このページでは、PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等の確認状況を整理します。画像とPDFは、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。",
-  "description": "依知中学校のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。",
-  "ogDescription": "依知中学校のPTA関連資料について、資料確認状況と評価を整理しています。確認済み資料に基づき順次更新します。",
+  "status": "要確認",
+  "statusClass": "eval-warning",
+  "summary": "別日の入金144,000円・12,000円の合計と同額の払出し156,000円が記録されている。",
+  "description": "依知中学校の学校別入出金明細を照合。別日の入金144,000円・12,000円の合計と同額の払出し156,000円が記録されている。摘要にPTA会費の科目名はない。",
+  "ogDescription": "依知中学校の学校別入出金明細を照合。別日の入金144,000円・12,000円の合計と同額の払出し156,000円が記録されている。摘要にPTA会費の科目名はない。",
   "materials": {
-    "documentName": "未確認",
+    "documentName": "学校別入出金明細",
     "confirmedDocuments": [
-      "未確認"
+      "学校別入出金明細 1・3頁"
     ],
     "hasMembershipNotice": "未確認",
     "hasApplicationForm": "未確認",
@@ -26,19 +26,19 @@
     "pdf": null
   },
   "confirmedFacts": [
-    "資料確認後に記載します。"
+    "別日の入金144,000円・12,000円の合計と同額の払出し156,000円が記録されている。"
   ],
   "unconfirmedPoints": [
-    "PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等を確認後に記載します。"
+    "会費科目、加入の意思表示、払出先。"
   ],
   "riskFlags": [
-    "未評価"
+    "入金科目と請求対象の区分"
   ],
   "evaluation": [
-    "評価準備中"
+    "入金の費目別内訳、払出し決裁、受領側の帳簿を照合する。"
   ],
   "humanReviewRequired": true,
-  "lastReviewed": "2026-06-02",
+  "lastReviewed": "2026-12-10",
   "nationalArchive": {
     "order": 25,
     "group": "中学校"
