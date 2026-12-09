@@ -11,6 +11,7 @@ const STATUS_CLASS = {
   "要確認": "eval-warning",
   "資料不足": "eval-insufficient",
   "適正化モデル": "eval-good",
+  "掲載資料に基づく評価": "eval-warning",
   "未評価": "eval-pending",
   "評価準備中": "eval-pending"
 };
@@ -21,6 +22,7 @@ const STATUS_ORDER = [
   "要確認",
   "資料不足",
   "適正化モデル",
+  "掲載資料に基づく評価",
   "未評価"
 ];
 
