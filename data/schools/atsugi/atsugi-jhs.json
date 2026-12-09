@@ -7,15 +7,15 @@
   "basePath": "/archive/atsugi/atsugi-jhs/",
   "canonical": "https://ptaorg.com/archive/atsugi/atsugi-jhs/",
   "ogImage": "/assets/ogp/atsugi/atsugi-jhs.png",
-  "status": "評価準備中",
-  "statusClass": "eval-pending",
-  "summary": "このページでは、PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等の確認状況を整理します。画像とPDFは、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。",
-  "description": "厚木中学校のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。",
-  "ogDescription": "厚木中学校のPTA関連資料について、資料確認状況と評価を整理しています。確認済み資料に基づき順次更新します。",
+  "status": "要確認",
+  "statusClass": "eval-warning",
+  "summary": "2025年6月・10月に各226口・113万円、2026年6月に222口・111万円の自動払込がある。",
+  "description": "厚木中学校の学校別入出金明細を照合。2025年6月・10月に各226口・113万円、2026年6月に222口・111万円の自動払込がある。摘要にPTA会費の科目名はない。",
+  "ogDescription": "厚木中学校の学校別入出金明細を照合。2025年6月・10月に各226口・113万円、2026年6月に222口・111万円の自動払込がある。摘要にPTA会費の科目名はない。",
   "materials": {
-    "documentName": "未確認",
+    "documentName": "学校別入出金明細",
     "confirmedDocuments": [
-      "未確認"
+      "学校別入出金明細 1・2頁"
     ],
     "hasMembershipNotice": "未確認",
     "hasApplicationForm": "未確認",
@@ -26,19 +26,19 @@
     "pdf": null
   },
   "confirmedFacts": [
-    "資料確認後に記載します。"
+    "2025年6月・10月に各226口・113万円、2026年6月に222口・111万円の自動払込がある。"
   ],
   "unconfirmedPoints": [
-    "PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等を確認後に記載します。"
+    "会費科目、加入の意思表示、払出先。"
   ],
   "riskFlags": [
-    "未評価"
+    "入金科目と請求対象の区分"
   ],
   "evaluation": [
-    "評価準備中"
+    "徴収案内と費目別の引落しデータ、受入口座、払出先を照合する。"
   ],
   "humanReviewRequired": true,
-  "lastReviewed": "2026-06-02",
+  "lastReviewed": "2026-12-10",
   "nationalArchive": {
     "order": 24,
     "group": "中学校"
