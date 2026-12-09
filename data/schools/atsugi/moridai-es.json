@@ -7,38 +7,49 @@
   "basePath": "/archive/atsugi/moridai-es/",
   "canonical": "https://ptaorg.com/archive/atsugi/moridai-es/",
   "ogImage": "/assets/ogp/atsugi/moridai-es.png",
-  "status": "評価準備中",
-  "statusClass": "eval-pending",
-  "summary": "このページでは、PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等の確認状況を整理します。画像とPDFは、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。",
-  "description": "毛利台小学校のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。",
-  "ogDescription": "毛利台小学校のPTA関連資料について、資料確認状況と評価を整理しています。確認済み資料に基づき順次更新します。",
+  "status": "要確認",
+  "statusClass": "eval-warning",
+  "summary": "役員名簿に児童氏名・保護者氏名・地区名等を記録する。",
+  "description": "毛利台小学校の個人情報取扱事務登録簿を照合。役員名簿に児童氏名・保護者氏名・地区名等を記録する。",
+  "ogDescription": "毛利台小学校の個人情報取扱事務登録簿を照合。役員名簿に児童氏名・保護者氏名・地区名等を記録する。",
   "materials": {
-    "documentName": "未確認",
+    "documentName": "個人情報取扱事務登録簿",
     "confirmedDocuments": [
-      "未確認"
+      "個人情報取扱事務登録簿"
     ],
     "hasMembershipNotice": "未確認",
     "hasApplicationForm": "未確認",
     "applicationFormStatus": "未確認",
     "hasSchoolCollectionNotice": "未確認",
-    "sourceImages": [],
-    "pdfStatus": "準備中",
-    "pdf": null
+    "sourceImages": [
+      {
+        "src": "/assets/research/evidence/atsugi-moridai-pta-register.png",
+        "caption": "毛利台小学校の市公表PTA事務登録簿"
+      }
+    ],
+    "pdfStatus": "公開原資料あり",
+    "pdf": null,
+    "sourceLinks": [
+      {
+        "label": "一次資料",
+        "url": "https://www.city.atsugi.kanagawa.jp/material/files/group/9/780017zimu2.pdf#page=18"
+      }
+    ]
   },
   "confirmedFacts": [
-    "資料確認後に記載します。"
+    "役員名簿に児童氏名・保護者氏名・地区名等を記録する。"
   ],
   "unconfirmedPoints": [
-    "PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等を確認後に記載します。"
+    "加入書式、役員選出手続、名簿の取得経路と利用先を確認する。"
   ],
   "riskFlags": [
-    "未評価"
+    "PTA役員名簿の保有根拠"
   ],
   "evaluation": [
-    "評価準備中"
+    "児童氏名と地区名まで保有する必要性を、役員把握の具体的な事務に照らして確認する。"
   ],
   "humanReviewRequired": true,
-  "lastReviewed": "2026-06-02",
+  "lastReviewed": "2026-12-10",
   "nationalArchive": {
     "order": 17,
     "group": "小学校"

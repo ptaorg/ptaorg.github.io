@@ -7,38 +7,50 @@
   "basePath": "/archive/atsugi/morinosato-jhs/",
   "canonical": "https://ptaorg.com/archive/atsugi/morinosato-jhs/",
   "ogImage": "/assets/ogp/atsugi/morinosato-jhs.png",
-  "status": "評価準備中",
-  "statusClass": "eval-pending",
-  "summary": "このページでは、PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等の確認状況を整理します。画像とPDFは、個人情報・印影・口座情報・QRコード等の確認が完了するまで掲載しません。",
-  "description": "森の里中学校のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。",
-  "ogDescription": "森の里中学校のPTA関連資料について、資料確認状況と評価を整理しています。確認済み資料に基づき順次更新します。",
+  "status": "要確認",
+  "statusClass": "eval-warning",
+  "summary": "役員名簿は氏名と役職を記録する。入出金明細の摘要にPTA会費の科目名はない。",
+  "description": "森の里中学校の個人情報取扱事務登録簿・入出金明細を照合。役員名簿は氏名と役職を記録する。入出金明細の摘要にPTA会費の科目名はない。",
+  "ogDescription": "森の里中学校の個人情報取扱事務登録簿・入出金明細を照合。役員名簿は氏名と役職を記録する。入出金明細の摘要にPTA会費の科目名はない。",
   "materials": {
-    "documentName": "未確認",
+    "documentName": "個人情報取扱事務登録簿・入出金明細",
     "confirmedDocuments": [
-      "未確認"
+      "個人情報取扱事務登録簿",
+      "入出金明細"
     ],
     "hasMembershipNotice": "未確認",
     "hasApplicationForm": "未確認",
     "applicationFormStatus": "未確認",
     "hasSchoolCollectionNotice": "未確認",
-    "sourceImages": [],
-    "pdfStatus": "準備中",
-    "pdf": null
+    "sourceImages": [
+      {
+        "src": "/assets/research/evidence/atsugi-morinosato-jhs-pta-register.png",
+        "caption": "森の里中学校の市公表PTA事務登録簿"
+      }
+    ],
+    "pdfStatus": "公開原資料あり",
+    "pdf": null,
+    "sourceLinks": [
+      {
+        "label": "一次資料",
+        "url": "https://www.city.atsugi.kanagawa.jp/material/files/group/9/780034zimu.pdf#page=43"
+      }
+    ]
   },
   "confirmedFacts": [
-    "資料確認後に記載します。"
+    "役員名簿は氏名と役職を記録する。入出金明細の摘要にPTA会費の科目名はない。"
   ],
   "unconfirmedPoints": [
-    "PTA入会案内、PTA入会申込書、学校納入金・会費徴収資料等を確認後に記載します。"
+    "加入書式、役員選出手続、名簿の取得経路と利用先を確認する。"
   ],
   "riskFlags": [
-    "未評価"
+    "PTA役員名簿の保有根拠"
   ],
   "evaluation": [
-    "評価準備中"
+    "役員との連絡に必要な情報と、候補者抽出に用いる学校保有情報を区別し、所掌事務と取得経路を確認する。"
   ],
   "humanReviewRequired": true,
-  "lastReviewed": "2026-06-02",
+  "lastReviewed": "2026-12-10",
   "nationalArchive": {
     "order": 34,
     "group": "中学校"

@@ -7,17 +7,17 @@
   "basePath": "/archive/atsugi/midorigaoka-es/",
   "canonical": "https://ptaorg.com/archive/atsugi/midorigaoka-es/",
   "ogImage": "/assets/ogp/atsugi/midorigaoka-es.png",
-  "status": "掲載資料に基づく評価",
-  "statusClass": "eval-pending",
-  "summary": "2025年4月21日実施のPTA規約は、保護者・校長・教職員等を会員資格の対象とし、転出時の退会・返金を定める。",
-  "description": "緑ケ丘小学校のPTA関連資料について、確認できる事実、資料上確認できない点、当委員会の評価を整理したページです。",
-  "ogDescription": "規約・総会議案・抽選記録から、緑ケ丘小PTAの加入、役員選出、会費を検証。",
+  "status": "要確認",
+  "statusClass": "eval-warning",
+  "summary": "役員抽選に校長が関与し、規約添付表は年会費2,000円を示す。",
+  "description": "緑ケ丘小学校の令和7年度PTA規約・総会議案・活動記録を照合。役員抽選に校長が関与し、規約添付表は年会費2,000円を示す。",
+  "ogDescription": "緑ケ丘小学校の令和7年度PTA規約・総会議案・活動記録を照合。役員抽選に校長が関与し、規約添付表は年会費2,000円を示す。",
   "materials": {
-    "documentName": "令和7年度改定PTA規約・第4・5号議案・公式PTA活動記録",
+    "documentName": "令和7年度PTA規約・総会議案・活動記録",
     "confirmedDocuments": [
-      "令和7年度改定PTA規約",
-      "PTA総会第4・5号議案",
-      "令和7年度公式PTA活動記録"
+      "令和7年度PTA規約",
+      "総会議案",
+      "活動記録"
     ],
     "hasMembershipNotice": "未確認",
     "hasApplicationForm": "未確認",
@@ -37,8 +37,14 @@
         "caption": "緑ケ丘小学校PTA規約添付 p.6。令和7年度の会費年額と月別集金・返金額"
       }
     ],
-    "pdfStatus": "学校公式サイトで公開",
-    "pdf": null
+    "pdfStatus": "公開原資料あり",
+    "pdf": null,
+    "sourceLinks": [
+      {
+        "label": "一次資料",
+        "url": "https://www.midorigaoka-es.atsugi.ed.jp/pta"
+      }
+    ]
   },
   "confirmedFacts": [
     "2025年4月21日実施のPTA規約は、保護者・校長・教職員等を会員資格の対象とし、転出時の退会・返金を定める。",
