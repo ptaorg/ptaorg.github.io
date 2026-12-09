@@ -1,6 +1,7 @@
 const { renderResearchNoteLink } = require("./research-note-link");
 const fs = require("fs");
 const path = require("path");
+const socialCard = require("../_data/social_card.json");
 const {
   ROOT,
   absoluteUrl,
@@ -51,7 +52,7 @@ ${docs.map((doc) => {
   const chrome = commonChrome();
   const title = `${record.schoolName} PTA関連資料 | PTA適正化推進委員会`;
   const description = record.description || `${record.schoolName}のPTA関連一次資料を年度・資料種別ごとに整理した学校別アーカイブです。`;
-  const ogImage = "/assets/og-image.png";
+  const ogImage = socialCard.image;
   const docs = Array.isArray(record.documents) ? record.documents : [];
 
   return `<!DOCTYPE html>

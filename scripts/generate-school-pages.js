@@ -2,6 +2,7 @@ const { renderResearchNoteLink } = require("./research-note-link");
 const fs = require("fs");
 const path = require("path");
 const { renderMaterialSchoolPage } = require("./render-material-school-page");
+const socialCard = require("../_data/social_card.json");
 const {
   ROOT,
   absoluteUrl,
@@ -222,7 +223,7 @@ function renderSchoolPage(record) {
   if (record.pageMode === "materials") return renderMaterialSchoolPage(record);
   validateSchoolRecord(record);
   const statusClass = statusClassFor(record.status, record.statusClass);
-  const ogImage = record.ogImage && publicPathExists(record.ogImage) ? record.ogImage : "/assets/ogp/atsugi/default.png";
+  const ogImage = socialCard.image;
   const title = `${record.schoolName} PTA関連資料・評価 | PTA適正化推進委員会`;
   const fallbackDescription = `${record.schoolName}のPTA関連資料・学校別評価。`;
   const description = record.ogDescription || record.description || renderSummary(record) || fallbackDescription;
@@ -250,7 +251,7 @@ function renderSchoolPage(record) {
   <meta property="og:image:secure_url" content="${escapeHtml(absoluteUrl(ogImage))}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeHtml(`${record.schoolName} PTA関連資料・評価`)}">
+  <meta property="og:image:alt" content="${escapeHtml(socialCard.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(`${record.schoolName} PTA関連資料・評価`)}">
   <meta name="twitter:description" content="${escapeHtml(ogDescription)}">

@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 from pathlib import Path
 
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_DIR = ROOT / "archive" / "atsugi"
 OGP_DIR = ROOT / "assets" / "ogp" / "atsugi"
 SITE = "https://ptaorg.com"
+SOCIAL_CARD = json.loads((ROOT / "_data/social_card.json").read_text(encoding="utf-8"))
 
 WIDTH = 1200
 HEIGHT = 630
@@ -291,7 +293,7 @@ def meta_block(data: dict[str, str], image_url: str) -> str:
     title = f"{data['schoolName']} PTA関連資料・評価"
     url = f"{SITE}/archive/atsugi/{data['schoolSlug']}/"
     desc = data["description"]
-    alt = title
+    alt = SOCIAL_CARD['alt']
 
     def esc(value: str) -> str:
         return html.escape(value, quote=True)
@@ -315,14 +317,14 @@ def meta_block(data: dict[str, str], image_url: str) -> str:
     )
 
 
-def update_meta(file_path: Path, data: dict[str, str], image_path: Path) -> None:
+def update_meta(file_path: Path, data: dict[str, str]) -> None:
     page = file_path.read_text(encoding="utf-8")
     page = re.sub(
         r'(?im)^[ \t]*<meta\s+(?:property|name)=["\'](?:og:[^"\']+|twitter:[^"\']+)["\'][^>]*>[ \t]*\r?\n?',
         "",
         page,
     )
-    image_url = f"{SITE}/assets/og-image.png"  # Unified site-wide X/Open Graph card
+    image_url = SOCIAL_CARD['image']
     block = meta_block(data, image_url)
     if re.search(r'  <meta name="description" content="[^"]*">\n', page):
         page = re.sub(r'(  <meta name="description" content="[^"]*">\n)', r"\1" + block + "\n", page, count=1)
@@ -354,7 +356,7 @@ def main() -> None:
         data = page_data(file_path)
         image_path = OGP_DIR / f"{data['schoolSlug']}.png"
         generate_card(data, image_path)
-        update_meta(file_path, data, image_path)
+        update_meta(file_path, data)
     print(f"Generated {len(pages)} OGP cards plus default.")
 
 
