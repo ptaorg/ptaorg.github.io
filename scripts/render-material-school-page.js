@@ -23,7 +23,13 @@ function commonChrome() {
 function renderAssessment(record) {
   const a=record.assessment;
   if (!Array.isArray(a?.sections) || !a.sections.length) return "";
-  return '<section class="archive-section"><h2>学校別評価</h2>'+a.sections.map(s=>'<h3>'+escapeHtml(s.heading)+'</h3>'+s.paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join("")).join("")+'<h3>関係法令・行政資料</h3><ul>'+(a.legalSources||[]).map(s=>'<li><a href="'+escapeHtml(s.url)+'">'+escapeHtml(s.label)+'</a></li>').join("")+'</ul></section>';
+  const sections = a.sections.map(({ heading, paragraphs, evidence }) => {
+    const body = paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
+    const figure = evidence ? `<figure class="document"><a href="${escapeHtml(evidence.src)}"><img src="${escapeHtml(evidence.src)}" alt="${escapeHtml(evidence.alt)}" width="${escapeHtml(evidence.width)}" height="${escapeHtml(evidence.height)}" style="display:block;max-width:100%;height:auto" loading="lazy"></a><figcaption>${escapeHtml(evidence.caption)}</figcaption></figure>` : "";
+    return `<h3>${escapeHtml(heading)}</h3>${body}${figure}`;
+  }).join("");
+  const sources = (a.legalSources || []).map(({ url, label }) => `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join("");
+  return `<section class="archive-section"><h2>学校別評価</h2>${sections}<h3>関係法令・行政資料</h3><ul>${sources}</ul></section>`;
 }
 function renderDocuments(record) {
   const docs = Array.isArray(record.documents) ? record.documents : [];
@@ -109,4 +115,4 @@ ${chrome.footer}
 </html>`;
 }
 
-module.exports = { renderMaterialSchoolPage };
+module.exports = { renderAssessment, renderMaterialSchoolPage };
