@@ -4,20 +4,24 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const card = require('../_data/social_card.json');
 
+function settings(html) {
+const selected = /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\/ptaorg\.com\/links\/["'][^>]*>/i.test(html) ? { image: 'https://ptaorg.com/links/assets/x-card.jpg', alt: 'PTA適正化推進委員会の刊行書籍2冊と公式サイト、note、YouTubeの案内', width: 1599, height: 900 } : card;
 const required = new Map([
-  ['og:image', ['property', card.image]],
-  ['twitter:image', ['name', card.image]],
+  ['og:image', ['property', selected.image]],
+  ['twitter:image', ['name', selected.image]],
   ['twitter:card', ['name', 'summary_large_image']],
 ]);
 const optional = new Map([
-  ['og:image:secure_url', ['property', card.image]],
-  ['og:image:url', ['property', card.image]],
-  ['og:image:alt', ['property', card.alt]],
-  ['twitter:image:alt', ['name', card.alt]],
-  ['og:image:width', ['property', String(card.width)]],
-  ['og:image:height', ['property', String(card.height)]],
+  ['og:image:secure_url', ['property', selected.image]],
+  ['og:image:url', ['property', selected.image]],
+  ['og:image:alt', ['property', selected.alt]],
+  ['twitter:image:alt', ['name', selected.alt]],
+  ['og:image:width', ['property', String(selected.width)]],
+  ['og:image:height', ['property', String(selected.height)]],
   ['og:image:type', ['property', 'image/jpeg']],
 ]);
+return { required, optional };
+}
 const headPattern = /(<head\b[^>]*>)([\s\S]*?)(<\/head\s*>)/i;
 const tagPattern = /<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
 const attributePattern = /([^\s=<>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
@@ -50,6 +54,7 @@ function builtFiles(dir) {
 }
 
 function replaceCard(html) {
+  const { required, optional } = settings(html);
   if (!headPattern.test(html)) throw new Error('missing HTML head');
   const newline = html.includes('\r\n') ? '\r\n' : '\n';
   return html.replace(headPattern, (_, open, body, close) => {
@@ -71,6 +76,7 @@ function replaceCard(html) {
 }
 
 function checkCard(html) {
+  const { required, optional } = settings(html);
   const body = html.match(headPattern)?.[2];
   if (!body) return ['missing HTML head'];
   const tags = [...body.matchAll(tagPattern)].map(([tag]) => attributes(tag));
