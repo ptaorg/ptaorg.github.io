@@ -48,3 +48,14 @@ test('The existing navy JPEG is 1200 × 630 and the public URL has a fixed cache
   }
   assert.fail('JPEG does not contain a supported frame header');
 });
+
+
+test('The pinned-post landing page keeps its dedicated X card', () => {
+  const html = fs.readFileSync('links/index.html', 'utf8');
+  assert.deepEqual(checkCard(html), []);
+  assert.equal(replaceCard(html), html);
+  assert.match(html, /https:\/\/ptaorg\.com\/links\/assets\/x-card\.jpg/);
+  const bytes = fs.readFileSync('links/assets/x-card.jpg');
+  assert.equal(bytes.readUInt16BE(0), 0xffd8);
+  assert.ok(bytes.length < 5_000_000);
+});
