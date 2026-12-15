@@ -14,7 +14,7 @@ test("explore page presents its map immediately after the heading, before search
   const related=html.indexOf('class="explore-related"');
   const headerEnd=html.indexOf('</header>',html.indexOf('class="page-head"'));
   assert.ok(headerEnd>=0 && headerEnd<map && map<form && form<results && results<related);
-  assert.match(html.slice(headerEnd,map),/^<\/header>\s*$/);
+  assert.match(html.slice(headerEnd,map),/^<\/header>\s*<section class="list-map-block map-index-map explore-results-map" /);
   assert.equal((html.match(/data-explore-map/g)||[]).length,1);
   assert.equal((html.match(/data-map-count/g)||[]).length,1);
   assert.match(html,/css\/components\/editorial-map\.css\?v=20261215-explore/);
