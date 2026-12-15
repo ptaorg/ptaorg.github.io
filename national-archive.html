@@ -58,8 +58,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
   <link rel="stylesheet" href="assets/style.css?v=20261114-readable">
   <link rel="stylesheet" href="css/site.css?v=20261113-phase4b">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/pages/national-archive.css?v=20261113-phase4b">
+<link rel="stylesheet" href="css/pages/national-archive.css?v=20261113-phase4b">
   <link rel="stylesheet" href="css/research-pathways.css?v=20261113-phase4c">
   <link rel="stylesheet" href="css/interactions.css?v=20261113-phase4c">
   <link rel="stylesheet" href="css/inline-utilities.css">
@@ -82,6 +81,7 @@
 <meta name="twitter:description" content="自治体・学校ごとのPTA入会案内、申込書、会費徴収、個人情報、役員選出等の実物文書を、資料画像・元PDF・原本URLとともに確認できます。未掲載・不存在・未評価を区別して読むための基準も掲載しています。">
 <meta name="twitter:image" content="https://ptaorg.com/assets/ptaorg-x-card-20261129.jpg?v=20261210">
 <meta name="twitter:image:alt" content="濃紺の背景にPTA適正化推進委員会の名称とPOPCロゴ">
+  <link rel="stylesheet" href="css/components/editorial-map.css?v=20261215">
 </head>
 <body data-page="legacy" data-section="regions" data-root="">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -170,7 +170,7 @@
 </div>
 
 </div></div></section>
-<div class="container"><section class="list-map-block"><h2><svg aria-hidden="true"><use href="#i-pin"/></svg>学校別資料のある自治体を地図で見る<span class="map-count" data-map-count></span></h2><div class="list-map" data-list-map="schools" role="img" aria-label="学校別資料のある自治体の所在地を示した日本地図"></div><p class="map-note">ピンの数字はその自治体で登録している学校の数です。押すと学校の一覧へ移動します。 位置は自治体の概略位置です。</p></section></div>
+
 <div class="legacy-wide"><div class="legacy archive-editorial" data-content-mode="prose" data-reviewed="2026-08-14" data-page-revision="national-archive-20260814-3"><div class="legacy-body archive-editorial">
 
 <div class="legacy-main" id="main-content">
@@ -223,7 +223,23 @@
 </ol>
 <p class="archive-caution"><strong>表示上の注意：</strong>「資料未掲載」は当サイトに資料がない状態であり、「文書不存在」ではありません。「未評価」は分析未実施であり、「問題なし」を意味しません。「重大リスク」「問題あり」等は掲載資料に基づく当委員会の分析で、行政機関や裁判所による法的判断ではありません。</p>
 </div></div></section>
-<section class="section" id="archive-map"><div class="wrap"><p class="archive-section-number">02 / 掲載地域</p><h2 class="title">資料取得・掲載自治体マップ</h2><p class="lead">地図は資料の掲載地域を示しています。自治体を選択すると、学校別資料、原本、研究ノートへ進むことができます。</p><p><a href="research-map.html">全国PTA制度・運用研究マップで、自治体研究と学校別資料を検索する</a></p><div aria-label="PTA資料を掲載している自治体の地図" class="map" data-research-map="" id="archiveJapanMap"></div></div></section>
+<section class="section" id="archive-map"><div class="wrap"><p class="archive-section-number">02 / 掲載地域</p><section class="list-map-block map-index-map" aria-label="資料取得・掲載自治体マップ">
+  <div class="map-index-heading">
+    <div><p class="map-index-kicker">SCHOOL DOCUMENTS / 全国資料館</p><h2>資料取得・掲載自治体マップ</h2></div>
+    <span class="map-count" data-map-count aria-live="polite">掲載地点を集計中</span>
+  </div>
+  <div class="map-index-layout">
+    <div class="list-map" data-list-map="schools" role="group" aria-label="資料取得・掲載自治体マップ：選択できる自治体の地図">
+      <p class="map-index-fallback">地図を読み込んでいます。<a href="research-map.html">全国研究マップの自治体一覧</a>からも探せます。</p>
+    </div>
+    <div class="map-index-guide">
+      <h3>学校の資料を、地域から。</h3>
+      <p>数字入りの印は、その自治体で索引に登録された学校数です。学校名・申込書・会費徴収・個人情報などの実物資料をたどれます。</p>
+      <nav class="map-index-links" aria-label="資料取得・掲載自治体マップの関連資料"><a href="research-map.html">自治体・学校名で詳しく検索する</a><a href="#atsugi-schools">厚木市の学校別資料を見る</a></nav>
+    </div>
+  </div>
+  <p class="map-note">位置は自治体の概略位置です。登録校数は資料の全数や違法・適法の評価を意味しません。原本と学校別ページを照合してください。</p>
+</section></div></section>
 <!-- ATSUGI_ARCHIVE_START -->
 <!-- 厚木市 学校一覧 -->
 <section class="atsugi-schools-section" id="atsugi-schools">
@@ -770,7 +786,6 @@
   </div>
   <div class="container footer-bottom"><span>© PTA適正化推進委員会</span><span>地図：<a href="https://github.com/geolonia/japanese-prefectures">Geolonia</a>（GFDL）</span></div>
 </footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const cities=[{type:'atsugi',name:'神奈川県厚木市',label:'ATSUGI CITY',summary:'厚木市内36校の学校別ページと、確認できた資料画像・元PDF・一次資料URLの掲載状況を整理しています。資料未掲載と文書不存在は区別して表示します。',folder:'#atsugi-schools'},{name:'広島県広島市',label:'HIROSHIMA CITY',summary:'学校別PDF40件を確認。O系学校資料を含め、学校別の原本確認を進める対象です。',folder:'https://drive.google.com/drive/folders/1TEpOD7gEgPev3v55lnpgk_2Wb2As5fLG',materials:[['江波小学校','PTA案内・Q&A','PTAの愛称、完全ボランティア制、授業サポーター、会費、交通当番を説明する資料。','https://drive.google.com/file/d/1dC1W7D0P7hwnlASH6DPZvJmL6TWhpMVG'],['舟入小学校','学校別PTA資料','役員・会費・学校関与の確認対象。','https://drive.google.com/file/d/15GER30H72pOdVyAiC4ochmb3HMocffdV'],['祇園小学校','学校別PTA資料','入会手続・役員選出・保護者負担の確認対象。','https://drive.google.com/file/d/1Unjl4NPAGx4JSiwpW0TljXyzGlVgK1sa'],['O系学校資料','学校別PDF・内規確認対象','役員免除、個人情報、学校関与の観点から整理予定。','https://drive.google.com/drive/folders/1TEpOD7gEgPev3v55lnpgk_2Wb2As5fLG']]},{name:'愛知県長久手市',label:'NAGAKUTE CITY',summary:'PDF1件を確認。開くと確認済み資料を表示します。',folder:'https://drive.google.com/drive/folders/1fsUM9ft7T5L4Q8F_Dbcqz6Gtz-yEBknq',materials:[['長久手市','複数校・PTA資料','PTA組織、委員定数、学年委員選出、任意加入説明等を含む資料。','https://drive.google.com/file/d/1ZmO8Ga4W5E16xDJnqJqrSItfOFyJOqjE']]},{name:'福島県いわき市',label:'IWAKI CITY',summary:'自治体別フォルダを確認。学校別整理を進める対象です。',folder:'https://drive.google.com/drive/folders/1h_RDXwmAAcbIdMOEXapT68yzYPCyFGbv'},{name:'大阪府茨木市',label:'IBARAKI CITY',summary:'自治体別フォルダを確認。入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1-SkbJV8EJrZfYjujquYi54XFQ8yjIur7'},{name:'京都府亀岡市',label:'KAMEOKA CITY',summary:'自治体別フォルダを確認。入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/11Yzp9-Yzl930evcg7KxOHuw_jt0H-G8v'},{name:'埼玉県久喜市',label:'KUKI CITY',summary:'自治体別フォルダを確認。入会手続・役員当番の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1CIrU8d-VVss8D-A7J-Gz6a7R-Losxs9R'},{name:'滋賀県甲賀市',label:'KOKA CITY',summary:'自治体別フォルダを確認。会費徴収・入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1sq0od02Bf0OcWXxY-oOEdcDGVwmsOXXx'},{name:'鹿児島県鹿児島市',label:'KAGOSHIMA CITY',summary:'自治体別フォルダを確認。入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1GU8Vrc-JadTr-5M-xlU6OIDZaow51IDc'},{name:'富山県射水市',label:'IMIZU CITY',summary:'自治体別フォルダを確認。入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1wgrV4z-Kl09hylYoR74ymz1ZwL48XlGZ'},{name:'宮城県仙台市',label:'SENDAI CITY',summary:'自治体別フォルダを確認。入会手続・個人情報・学校関与の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1C_XUl1swUoyv6DIM1tedy7GhWkBwKKnS'},{name:'埼玉県川口市',label:'KAWAGUCHI CITY',summary:'自治体別フォルダを確認。入会手続・個人情報の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/17SAZUYX6HqDBVmUmOplBWha1nbjNf1sq'},{name:'神奈川県相模原市',label:'SAGAMIHARA CITY',summary:'自治体別フォルダを確認。入会手続・学校関与の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1S5IgDlxkZOdzN4GMclSYxBHIjV18vORF'},{name:'東京都大田区',label:'OTA CITY',summary:'自治体別フォルダを確認。入会手続・学校関与の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1NAR9WS0eVSUpVa9VVRYz-rRRyWq-Coyh'},{name:'大阪府大東市',label:'DAITO CITY',summary:'自治体別フォルダを確認。入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/14wFrcz-V4IzyNAlXmDvZQ3TKo5MH68bU'},{name:'滋賀県彦根市',label:'HIKONE CITY',summary:'自治体別フォルダを確認。入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/14reYe8MzLudXIiNRTRDD8q3BD08GWt4q'},{name:'愛知県扶桑町',label:'FUSO TOWN',summary:'自治体別フォルダを確認。入会手続の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/10AxRiidAdSMyNQyUAcdZdNsE8VZ1lHoS'},{name:'愛知県豊橋市',label:'TOYOHASHI CITY',summary:'自治体別フォルダを確認。入会手続・会費徴収の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1t0BgWKwp6JzonMx5Yw8jizpNFgYRZPFw'},{name:'神奈川県',label:'KANAGAWA PREF.',summary:'県立高校別資料。入会案内・入会申込書・学校徴収金の関係を確認する対象です。',folder:'https://drive.google.com/drive/folders/1aySZ1Apku8NJni2zRX0R0Oh26ubmDowg',materials:[['平塚江南高等学校','入会案内・入会申込書','PTA会費と諸費用の口座引落し説明を含む資料。','https://docs.google.com/document/d/1g7zOuKdK8I1AhP8gSh6_DQqWhGPIcwhGrUZjH2J9-58']]},{name:'埼玉県',label:'SAITAMA PREF.',summary:'広域フォルダを確認。入会手続・会費徴収の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1tBkWaC4-cI4tNloXaT6TKCrTnebhs0re'},{name:'滋賀県全校',label:'SHIGA PREF.',summary:'広域フォルダを確認。会費徴収・学校関与の観点から整理対象です。',folder:'https://drive.google.com/drive/folders/1J60wUTVNy4Hx2iBV93e9wh9yhJ4eYo_Y'}];
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
@@ -779,6 +794,5 @@ function cityHtml(c){const materials=c.materials&&c.materials.length?c.materials
 function renderArchive(){document.getElementById('archiveList').innerHTML=cities.filter(c=>c.type!=='atsugi').map(cityHtml).join('');}
 window.addEventListener('DOMContentLoaded',renderArchive);
 </script>
-<script src="js/research-map.js"></script>
 </body>
 </html>
