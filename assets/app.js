@@ -169,7 +169,8 @@
       if(it.count>1){const tx=document.createElementNS(NS,'text');tx.setAttribute('x',it.xy[0]);tx.setAttribute('y',it.xy[1]-R*3+R*0.55);tx.setAttribute('font-size',String(R*1.45));tx.setAttribute('class','pin-count');tx.textContent=it.count>99?'99+':String(it.count);g.append(tx);g.querySelector('circle')?.remove();}
       if(it.onClick){g.style.cursor='pointer';g.addEventListener('click',e=>{e.preventDefault();it.onClick();});}
     }
-    const note=el.parentElement&&el.parentElement.querySelector('[data-map-count]');if(note)note.textContent=`地図上の地点：${items.length}`;
+    const note=el.closest('.map-index-map, .list-map-block, .map-card')?.querySelector('[data-map-count]') || el.parentElement?.querySelector('[data-map-count]');
+    if(note)note.textContent=`地図上の地点：${items.length}`;
   }
   function pinsForResults(r,pins,act){
     const out=[];const want=k=>act==='all'||act===k;

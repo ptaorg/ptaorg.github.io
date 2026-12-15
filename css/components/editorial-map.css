@@ -147,3 +147,39 @@
   .map-index-guide { gap: 11px; padding: 20px 22px; border-left: 0; border-top: 1px solid #e0e6e5; }
   .map-index-guide .map-index-links { flex-direction: row; flex-wrap: wrap; gap: 12px 22px; }
 }
+
+/* Explore: search results always precede the map, with restrained map height. */
+body[data-page="explore"] .explore-results-map {
+  margin-top: 34px;
+  margin-bottom: 32px;
+  position: static;
+}
+body[data-page="explore"] .explore-results-map .list-map {
+  height: clamp(275px, 32vw, 370px);
+}
+body[data-page="explore"] .explore-map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  font-size: .8rem;
+  line-height: 1.6;
+  color: #536875;
+}
+body[data-page="explore"] .explore-map-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+body[data-page="explore"] .explore-key-dot {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #a7773e;
+}
+body[data-page="explore"] .explore-key-response { background: #194b64; }
+@media (max-width: 760px) {
+  body[data-page="explore"] .explore-results-map { margin-top: 24px; }
+  body[data-page="explore"] .explore-results-map .list-map { height: min(315px, 72vw); min-height: 240px; }
+}
