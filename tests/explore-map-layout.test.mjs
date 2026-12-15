@@ -6,13 +6,15 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const read = name => fs.readFileSync(path.join(root,name),"utf8");
 
-test("explore page keeps search and results before its one map",()=>{
+test("explore page presents its map immediately after the heading, before search and results",()=>{
   const html=read("explore.html");
   const form=html.indexOf('id="explore-form"');
   const results=html.indexOf('id="results"');
   const map=html.indexOf('id="results-map"');
   const related=html.indexOf('class="explore-related"');
-  assert.ok(form>=0 && form<results && results<map && map<related);
+  const headerEnd=html.indexOf('</header>',html.indexOf('class="page-head"'));
+  assert.ok(headerEnd>=0 && headerEnd<map && map<form && form<results && results<related);
+  assert.match(html.slice(headerEnd,map),/^<\/header>\s*$/);
   assert.equal((html.match(/data-explore-map/g)||[]).length,1);
   assert.equal((html.match(/data-map-count/g)||[]).length,1);
   assert.match(html,/css\/components\/editorial-map\.css\?v=20261215-explore/);
