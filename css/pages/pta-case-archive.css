@@ -1,0 +1,22 @@
+/* National PTA case archive: scoped styles on the common site design system. */
+body[data-page="case-archive"] .case-hero{padding:16px 0 32px;border-bottom:1px solid var(--line);background:var(--paper-alt)}
+body[data-page="case-archive"] .case-hero .page-lead{max-width:58rem;line-height:1.9}
+body[data-page="case-archive"] .case-hero .case-note{max-width:58rem;margin:16px 0 0;color:var(--ink-sub);font-size:.875rem;line-height:1.8}
+.case-archive-content{max-width:1040px;padding-top:24px;padding-bottom:56px}
+.case-archive-content .toc{display:flex;flex-wrap:wrap;gap:8px 12px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.case-archive-content .toc a{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line-strong);border-radius:4px;font-size:.875rem;text-decoration:none;color:var(--navy);background:var(--paper)}
+.case-archive-content .toc a:hover{background:var(--tint)}
+.case-archive-content section{scroll-margin-top:90px}
+.case-archive-content h2{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.8rem);color:var(--navy-deep);margin:36px 0 0;padding:0 0 12px;border-bottom:2px solid var(--navy)}
+.case-archive-content .count{font-family:var(--sans);font-size:.78em;color:var(--ink-sub);font-weight:400;margin-left:.6em}
+.case-archive-content .case{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px;min-width:0}
+.case-archive-content .case .meta{font-size:.85rem;color:var(--ink-sub);margin:0 0 8px}
+.case-archive-content .case-id{font-size:.75rem;font-weight:700;letter-spacing:.07em;color:var(--ink-faint);margin-right:12px}
+.case-archive-content h3{font-family:var(--serif);font-size:clamp(1.12rem,2.2vw,1.35rem);line-height:1.6;color:var(--navy-deep);margin:0 0 16px}
+.case-archive-content .case p{margin:0 0 14px;line-height:1.85;overflow-wrap:anywhere}
+.case-archive-content .case p strong{display:block;font-size:.83rem;letter-spacing:.03em;color:var(--navy);margin-bottom:4px}
+.case-archive-content .case .source{margin:18px 0 0;padding:12px 16px;background:var(--paper-alt);border-left:2px solid var(--line-strong);font-size:.82rem}
+.case-archive-content .source a{display:block;overflow-wrap:anywhere;word-break:break-word}
+.case-archive-content .back{display:block;text-align:right;margin:18px 0;font-size:.875rem}
+.case-archive-content .note{margin-top:32px;color:var(--ink-sub);font-size:.875rem;line-height:1.8}
+@media(max-width:600px){body[data-page="case-archive"] .case-hero{padding-bottom:24px}.case-archive-content{padding-top:18px}.case-archive-content .toc{gap:8px}.case-archive-content .toc a{font-size:.8rem;padding:7px 10px}.case-archive-content .case{padding:22px 0}.case-archive-content .case .source{padding:10px 12px}}
