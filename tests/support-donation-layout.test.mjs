@@ -10,7 +10,7 @@ const legacy=read('support.html');
 const css=read('css/pages/support-donation.css');
 const layout=read('css/pages/contact-unified.css');
 const main=page.slice(page.indexOf('<main id="main"'),page.indexOf('</main>')+7);
-const paypay='https://qr.paypay.ne.jp/p2p01_CaF9SXzYMUBn5Dt3';
+const paypay='https://qr.paypay.ne.jp/p2p01_iAQikyrz6DtpP8Vx';
 
 test('unified contact layout keeps information provision first and payment alongside it',()=>{
   assert.match(main,/class="unified-grid"/);
@@ -29,6 +29,13 @@ test('unified contact layout keeps information provision first and payment along
 
 test('unified page preserves payment destinations, reference material and free consultation',()=>{
   assert.equal(page.split(paypay).length-1,2);
+  assert.equal(legacy.split(paypay).length-1,2);
+  for (const [filename, html] of [['contact.html',page],['support.html',legacy]]) {
+    const links=[...html.matchAll(/href="(https:\/\/qr\.paypay\.ne\.jp\/[^"]+)"/g)].map(m=>m[1]);
+    assert.equal(links.length,2,filename);
+    assert.ok(links.every(href=>href===paypay),filename+' has outdated PayPay link');
+    assert.doesNotMatch(html,/p2p01_CaF9SXzYMUBn5Dt3/);
+  }
   for(const id of ['support-payment','support-payment-title','bank-transfer','sec-2','sec-3','sec-4','sec-5','sec-6','sec-7']){
     assert.ok(page.includes('id="'+id+'"'),id);
   }
