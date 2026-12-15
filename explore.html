@@ -125,6 +125,29 @@
         <p class="data-note" id="data-note" role="status">データを読み込んでいます…</p>
       </header>
 
+      <section class="list-map-block map-index-map explore-results-map" id="results-map" aria-labelledby="results-map-title">
+        <div class="map-index-heading">
+          <div><p class="map-index-kicker">SEARCH RESULTS / 地域別の資料索引</p><h2 id="results-map-title">検索結果を地図で見る</h2></div>
+          <span class="map-count" data-map-count aria-live="polite">掲載地点を集計中</span>
+        </div>
+        <div class="map-index-layout">
+          <div class="list-map" data-explore-map role="group" aria-label="検索結果に該当する自治体の地図">
+            <p class="map-index-fallback">地図を読み込んでいます。下の検索結果一覧からも資料を開けます。</p>
+          </div>
+          <div class="map-index-guide">
+            <h3>資料の所在を、地図で確かめる。</h3>
+            <p>下の検索欄・資料の種類・絞り込み条件に応じて、地図上の地点も変わります。印を選択すると、該当する自治体・学校資料・教育委員会回答へ進めます。</p>
+            <p class="explore-map-key"><span><i class="explore-key-dot explore-key-region" aria-hidden="true"></i>自治体の調査</span><span><i class="explore-key-dot explore-key-school" aria-hidden="true"></i>学校の資料（数字は校数）</span><span><i class="explore-key-dot explore-key-response" aria-hidden="true"></i>教育委員会の回答</span></p>
+            <nav class="map-index-links" aria-label="地域別の資料索引">
+              <a href="research-map.html">全国PTA制度・運用研究マップ</a>
+              <a href="national-archive.html">全国資料館の実物文書</a>
+            </nav>
+          </div>
+        </div>
+        <p class="map-note">印は自治体・都道府県の概略位置であり、学校所在地ではありません。資料の有無と法的評価は区別して確認してください。</p>
+      </section>
+
+
       
 
       <form class="search-panel search-panel-compact" id="explore-form" role="search">
@@ -156,27 +179,6 @@
       </section>
       
       </div>
-      <section class="list-map-block map-index-map explore-results-map" id="results-map" aria-labelledby="results-map-title">
-        <div class="map-index-heading">
-          <div><p class="map-index-kicker">SEARCH RESULTS / 地域別の資料索引</p><h2 id="results-map-title">検索結果を地図で見る</h2></div>
-          <span class="map-count" data-map-count aria-live="polite">掲載地点を集計中</span>
-        </div>
-        <div class="map-index-layout">
-          <div class="list-map" data-explore-map role="group" aria-label="検索結果に該当する自治体の地図">
-            <p class="map-index-fallback">地図を読み込んでいます。上の検索結果一覧からも資料を開けます。</p>
-          </div>
-          <div class="map-index-guide">
-            <h3>資料の所在を、地図で確かめる。</h3>
-            <p>上の検索結果・資料の種類・絞り込み条件に応じて、地図上の地点も変わります。印を選択すると、該当する自治体・学校資料・教育委員会回答へ進めます。</p>
-            <p class="explore-map-key"><span><i class="explore-key-dot explore-key-region" aria-hidden="true"></i>自治体の調査</span><span><i class="explore-key-dot explore-key-school" aria-hidden="true"></i>学校の資料（数字は校数）</span><span><i class="explore-key-dot explore-key-response" aria-hidden="true"></i>教育委員会の回答</span></p>
-            <nav class="map-index-links" aria-label="地域別の資料索引">
-              <a href="research-map.html">全国PTA制度・運用研究マップ</a>
-              <a href="national-archive.html">全国資料館の実物文書</a>
-            </nav>
-          </div>
-        </div>
-        <p class="map-note">印は自治体・都道府県の概略位置であり、学校所在地ではありません。資料の有無と法的評価は区別して確認してください。</p>
-      </section>
       <aside class="explore-related" aria-label="関連調査"><h2>関連調査・資料</h2><p class="data-note"><strong>大崎市・全25校の評価書を公開：</strong><a href="research/osaki.html#schools">市内25校の学校別評価書一覧</a> ／ <a href="research/osaki-documents.html">入会・退会・同意書等250記録</a> ／ <a href="research/osaki-membership-causation.html">加入意思・会費請求の検証</a> ／ <a href="archive/osaki/tajiri-jhs/">田尻中学校</a>。学校徴収金、任意加入、役員選出、学校とPTAの事務分離を固定12軸で確認できます。</p>
 
       <p class="data-note">調査資料の読み方：<a href="pta-evaluation-method.html">全国PTA実態調査の固定12評価軸・権利と尊厳・責任主体の評価基準</a>を公開しています。</p></aside>
