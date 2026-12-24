@@ -49,10 +49,10 @@
 #main .article-hero .label{display:none}
 #main .article-hero h1{
   font:700 clamp(2rem,3.4vw,3.1rem)/1.4 var(--serif);
-  letter-spacing:.045em;margin:0 0 .36em;color:white;
+  letter-spacing:.045em;word-spacing:-.22em;margin:0 0 .36em;color:white;
 }
 #main .article-hero h1::before{content:"";display:block;width:3rem;height:3px;background:#e6bb72;margin-bottom:.44em}
-#main .article-hero .page-lead{max-width:37em;color:#eef7f8;line-height:1.9;font-size:clamp(1rem,1.28vw,1.1rem);text-wrap:pretty}
+#main .article-hero .page-lead{max-width:37em;color:#eef7f8;line-height:1.9;font-size:clamp(1rem,1.28vw,1.1rem);text-wrap:balance}
 #main .article-hero .article-meta{color:#c4e1e1;font-size:.875rem;gap:5px 18px}
 #main .article-hero .article-meta svg{color:#edc788}
 #main .article-hero a:focus-visible{outline-color:#ffe09b}
@@ -78,7 +78,7 @@
   background:var(--j-wash);color:var(--j-color);font-weight:700;
   padding:.24em .65em;border-radius:2px;line-height:1.6;
 }
-.journal-admin-entry h3{margin:0;font:700 clamp(1.18rem,1.75vw,1.45rem)/1.58 var(--serif);text-wrap:pretty}
+.journal-admin-entry h3{margin:0;font:700 clamp(1.18rem,1.75vw,1.45rem)/1.58 var(--serif);text-wrap:balance}
 .journal-admin-entry h3 a{color:var(--j-ink);text-decoration:none}
 .journal-admin-entry h3 a:is(:hover,:focus-visible){color:var(--j-color);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 .journal-admin-entry h3 a::after{content:"";display:inline-block;width:.38em;height:.38em;border:solid var(--j-color);border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 .2em .12em .45em}
@@ -195,7 +195,7 @@
   border:0!important;border-radius:0!important;background:transparent!important;
   box-shadow:none!important;color:var(--navy-deep)!important;
   font-family:var(--serif)!important;font-weight:700!important;
-  font-size:1.2rem!important;line-height:1.6!important;
+  font-size:1.2rem!important;line-height:1.6!important;text-wrap:balance;
 }
 #main .article-main .legacy-body.journal-page .journal-card--featured .journal-card__title{
   font-size:1.26rem!important;
