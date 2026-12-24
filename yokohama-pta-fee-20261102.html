@@ -55,7 +55,9 @@ html:has(:target){scroll-behavior:auto}
 .yf-page .yf-kicker{font-size:.875rem;font-weight:500;color:var(--sea);letter-spacing:.05em;margin-bottom:1rem}
 .yf-kicker::before{content:"";display:inline-block;vertical-align:middle;width:2.25rem;height:2px;background:#ad854d;margin-right:.8rem}
 .yf-page h1{font-size:clamp(1.6rem,4.35vw,2.375rem);line-height:1.5;margin-bottom:1.4rem}
-.yf-page h1 span{display:block}
+.yf-page h1>span{display:block}
+.yf-page h1 .yf-phrase{display:inline-block}
+.yf-page .yf-kicker,.yf-page p.yf-meta{text-wrap:balance}
 .yf-page h1 .yf-subtitle{font-size:.67em;font-weight:600;line-height:1.6;margin-top:.55em;color:var(--sea)}
 .yf-page p.yf-meta{border-block:1px solid var(--rule);padding-block:.85rem;margin-bottom:1.8rem}
 .yf-lead{font-size:clamp(1.0625rem,2vw,1.1875rem);color:var(--navy-deep)}
@@ -110,7 +112,8 @@ html:has(:target){scroll-behavior:auto}
   .yf-page{padding-top:.5rem}
   .yf-page nav.yf-meta{font-size:.8125rem;gap:0 .25em}
   .yf-kicker::before{display:none}
-  .yf-page .yf-kicker{font-size:.8125rem;letter-spacing:0}
+  .yf-page .yf-kicker{font-size:clamp(.75rem,3.4vw,.875rem);letter-spacing:0}
+  .yf-page h1{font-size:clamp(1.28rem,6.4vw,1.8rem)}
   .yf-page h1 .yf-subtitle{font-size:clamp(1rem,4.85vw,1.35rem)}
   .yf-gallery,.yf-implications>div{grid-template-columns:1fr}
   .yf-implications>div{gap:.35rem}
@@ -227,8 +230,8 @@ html:has(:target){scroll-behavior:auto}
 <nav class="yf-meta" aria-label="パンくず"><a href="index.html">トップ</a> ／ <a href="journal.html">論考・調査報告</a> ／ 横浜市の行政判断</nav>
 <div class="yf-article">
 <p class="yf-kicker">行政回答を読む｜2025年12月から2026年11月の制度転換</p>
-<h1><span>「PTAには自由に入れる」。</span><span>ならば、なぜ学校が会費を集めていたのか。</span><span class="yf-subtitle">横浜市教育委員会が示した二つの転換</span></h1>
-<p class="yf-meta">PTA適正化推進委員会｜2026年11月19日増補｜対象：横浜市教育委員会2025年12月1日通知・2026年1月回答・10月19日通知・11月2日回答</p>
+<h1><span>「PTAには自由に入れる」。</span><span><span class="yf-phrase">ならば、なぜ学校が</span><span class="yf-phrase">会費を集めていたのか。</span></span><span class="yf-subtitle">横浜市教育委員会が示した二つの転換</span></h1>
+<p class="yf-meta">PTA適正化推進委員会｜2026年11月19日増補｜対象：横浜市教育委員会<wbr>2025年12月1日通知・<wbr>2026年1月回答・<wbr>10月19日通知・<wbr>11月2日回答</p>
 <p class="yf-lead">入会しないことを選べる団体なのに、学校の集金表にはその団体の会費がある。学校が持っている保護者名簿と銀行口座情報が、任意団体の会員管理やお金の取扱いと結び付いている。自由な入退会を、制度の上で実際に保障するには何を変えなければならないのか。横浜市の一連の文書は、この問いへの行政側の対応を記録している。</p>
 <div class="yf-key"><span class="yf-pill">この調査で確認した行政判断</span><p><strong>2025年12月1日</strong>、横浜市はPTA入会に本人の意思確認が必要であると学校へ通知した。<strong>2026年10月19日</strong>にはPTA自身が会費を徴収する方式への見直しを通知したと、11月2日に正式回答した。さらに、<strong>「準公金取扱要領は学校に会費を扱う権限そのものを創設しない」</strong>と明言した。</p><p>この二つの転換を一体で読むことが重要である。加入の自由を認めても、学校の名簿・学校の口座・学校の事務処理が私的団体の徴収を支え続ければ、制度上の境界は曖昧なまま残る。</p></div>
 <nav aria-label="記事の目次"><strong>目次</strong><ol>
