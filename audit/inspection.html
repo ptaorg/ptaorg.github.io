@@ -1,7 +1,15 @@
-<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://ptaorg.com/audit/inspection.html"><title>学校とPTAの運営点検｜PTA適正化推進委員会</title>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://ptaorg.com/audit/inspection.html"><title>学校とPTAの運営点検｜PTA適正化推進委員会</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:850px;padding:26px clamp(16px,5vw,50px) 64px;background:#faf9f5;color:#182f37;font:16px/1.8 system-ui,sans-serif}header,footer{border-top:3px solid #16474b;padding:14px 0;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.9rem}footer{border-width:1px;margin-top:40px}h1,h2,h3{font-family:"Yu Mincho","Noto Serif CJK JP",serif;line-height:1.55}h1{font-size:clamp(26px,5vw,38px)}h2{font-size:1.36rem;margin:14px 0}h3{color:#175852}small,summary{color:#645231}button,label{font:inherit;cursor:pointer;display:block;border:1px solid #a8bab7;padding:12px 16px;border-radius:5px;background:white;color:inherit;margin:9px 0;text-align:left}label{display:flex;gap:12px;align-items:start}input{margin-top:7px;accent-color:#175852;flex:none}button:hover,label:hover,label:has(:checked){background:#e5f2ee;border-color:#14635b}button.primary{color:white;background:#145852}nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:20px}button:disabled{opacity:.4;cursor:default}progress{width:100%;accent-color:#156257}section,article{border-top:1px solid #bac6c2;margin:22px 0;padding-top:5px}summary{cursor:pointer}a{color:#155754}h2:focus{outline:0}@media print{button,nav,footer,summary{display:none}article{break-inside:avoid}}
-</style><header><a href="/">PTA適正化推進委員会</a><small>2026.12.29</small></header><h1>学校とPTAの運営点検</h1><main id="app"></main><noscript>診断にはJavaScriptを有効にしてください。</noscript>
+</style><meta property="og:image" content="https://ptaorg.com/assets/ptaorg-x-card-20261129.jpg?v=20261210">
+<meta property="og:image:secure_url" content="https://ptaorg.com/assets/ptaorg-x-card-20261129.jpg?v=20261210">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="濃紺の背景にPTA適正化推進委員会の名称とPOPCロゴ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ptaorg.com/assets/ptaorg-x-card-20261129.jpg?v=20261210">
+<meta name="twitter:image:alt" content="濃紺の背景にPTA適正化推進委員会の名称とPOPCロゴ">
+</head><body><header><a href="/">PTA適正化推進委員会</a><small>2026.12.29</small></header><h1>学校とPTAの運営点検</h1><main id="app"></main><noscript>診断にはJavaScriptを有効にしてください。</noscript>
 <section><h2>学校の仕事とPTAの仕事を分ける</h2>
 <h3>会費の引き落としを誰が決めるのか</h3>
 <p>たとえば、退会の連絡を受けた翌月も学校の口座振替でPTA会費が引かれたとする。引き落としを止めるには、誰が退会届を受け取り、誰が会員名簿を更新し、誰が銀行に渡す請求データを作ったのかをたどる必要がある。</p>
@@ -27,4 +35,4 @@ function advance(){if(ans[pos]===null)return;pos===6?result():go(pos+1)}
 function result(){let list=db.slice(role*7,role*7+7).map(([c,q,o,h],i)=>({c,q,h,i,t:o[ans[i]]?.[0]??'未確認',s:o[ans[i]]?.[1]??null}));let n=list.filter(x=>x.s===null).length;
 show('<h2>'+roles[role]+'の点検記録</h2><p>回答済み '+(7-n)+'件　／　未確認 '+n+'件</p><p>学校が公務として担当する事務と、PTAが会員のために担う事務を分けて、次の資料と照らし合わせてください。</p>'+list.map(x=>'<article><h3>'+(x.i+1)+'　'+x.c+'</h3><p>回答　'+x.t+'</p><b>照合する事項</b><p>'+x.h+'</p><button onclick="go('+x.i+')">回答を変更</button></article>').join('')+'<details><summary>旧版の配点による参考値</summary><p>'+(n?'未確認項目があるため算出しません。':score(list.map(x=>x.s))+'点 ／ 100点。旧版の各選択肢の減点を平均し、小数点以下を切り上げて100点から引いています。')+' 一部の選択肢は表現を改めました。加入率などでも点数が動くため、適法性の判定には使えません。</p></details><nav><button onclick="window.print()">印刷・PDF保存</button><button onclick="home()">回答を消して最初に戻る</button></nav>')}
 home()
-</script></html>
+</script></body></html>
