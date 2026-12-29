@@ -3613,6 +3613,18 @@ window.PTA_SITE_SEARCH_INDEX = [
     "source-archive"
   ],
   [
+    "学校とPTAの運営点検｜保護者・PTA役員・学校管理職の3コース",
+    (window.__ROOT||"")+"audit/inspection.html",
+    "各7問、全21問。入会手続、会費徴収、役員選出、教職員の関与、名簿の扱いを点検し、回答と照合事項を印刷・PDF保存できます。",
+    "current-canonical"
+  ],
+  [
+    "大和市と甲賀市の学校別資料｜全国資料館・55校の索引",
+    (window.__ROOT||"")+"school-records.html",
+    "神奈川県大和市28校の学校配付資料・口座関係資料と、滋賀県甲賀市27校の委任契約書・学校徴収金案内などの資料を学校名で検索できます。",
+    "current-canonical"
+  ],
+  [
     "PTA運営チェック",
     (window.__ROOT||"")+"audit/",
     "PTAの入会手続、会費徴収、個人情報、役員選出、学校関与について、立場別に確認できるセルフチェックツールです。",
