@@ -71,11 +71,20 @@
     const themeHit=m=>!t||(m.themes||[]).some(x=>t.themes.includes(x));
     const municipalities=data.map.municipalities.filter(m=>(!prefecture||m.prefecture===prefecture)&&!schoolType&&themeHit(m)&&(!q||has([m.name,m.prefecture,`${m.prefecture}${m.name}`,...(m.aliases||[]),...(m.themes||[])],q)));
     const regionById=Object.fromEntries(data.map.municipalities.map(m=>[m.id,m]));
-    const schools=allSchools().filter(s=>{
+    const linkRows=typeof window==='undefined'?[]:(window.PTA_SCHOOL_RECORD_LINKS||[]);
+    const candidates=allSchools();
+    const existing=new Map(candidates.map(s=>[s.regionPrefecture+s.regionName+s.name,s]));
+    for(const [regionPrefecture,regionName,name,recordUrl] of linkRows){
+      const hit=existing.get(regionPrefecture+regionName+name);
+      if(hit){hit.recordUrl=recordUrl;continue;}
+      candidates.push({regionPrefecture,regionName,name,recordUrl,recordOnly:true,
+        type:name.endsWith('小学校')?'小学校':'中学校',regionId:regionName==='鹿児島市'?'catalog-kagoshima':'records-yamato'});
+    }
+    const schools=candidates.filter(s=>{
       if(prefecture&&s.regionPrefecture!==prefecture)return false;
       if(schoolType&&s.type!==schoolType)return false;
-      if(t&&!themeHit(regionById[s.regionId]||{}))return false;
-      return !q||has([s.name,s.regionName,s.regionPrefecture,`${s.regionPrefecture}${s.regionName}`,...(s.documents||[]).map(d=>d.title)],q);
+      if(t&&!themeHit(regionById[s.regionId]||{})&&!(s.recordUrl&&['fee','membership'].includes(t.id)))return false;
+      return !q||has([s.name,s.regionName,s.regionPrefecture,s.regionName+s.name,s.regionName+"立"+s.name,s.regionPrefecture+s.regionName+"立"+s.name,`${s.regionPrefecture}${s.regionName}`,...(s.documents||[]).map(d=>d.title)],q);
     });
     const responses=(data.responses.responses||[]).filter(r=>{
       if(schoolType)return false;
@@ -177,7 +186,7 @@
     if(want('response'))for(const x of r.responses){const xy=pins.responses[String(x.no)]||pins.prefs[x.prefecture];if(xy)out.push({kind:'response',xy,pref:x.prefecture,title:`${respTitle(x)}`,href:safeSourceLink(x.url)});}
     if(want('municipality'))for(const m of r.municipalities){const xy=pins.regions[m.id]||pins.prefs[m.prefecture];if(xy)out.push({kind:'region',xy,pref:m.prefecture,title:`${m.name}：自治体の調査`,href:regionLink(m.id)});}
     if(want('school')){const by=new Map();for(const s of r.schools){const k=s.regionId;if(!by.has(k))by.set(k,[]);by.get(k).push(s);}
-      for(const [id,list] of by){const m=data.map.municipalities.find(x=>x.id===id);if(!m)continue;const xy=pins.regions[id]||pins.prefs[m.prefecture];if(xy)out.push({kind:'school',xy,pref:m.prefecture,count:list.length,title:`${m.name}：学校の資料 ${list.length}校`,href:`explore.html?tab=school&q=${encodeURIComponent(m.name)}`});}}
+      for(const [id,list] of by){const m=data.map.municipalities.find(x=>x.id===id)||{name:list[0].regionName,prefecture:list[0].regionPrefecture};if(!m)continue;const xy=pins.regions[id]||pins.prefs[m.prefecture];if(xy)out.push({kind:'school',xy,pref:m.prefecture,count:list.length,title:`${m.name}：学校の資料 ${list.length}校`,href:`explore.html?tab=school&q=${encodeURIComponent(m.name)}`});}}
     return out;
   }
   async function renderListMaps(){
@@ -232,8 +241,12 @@
     return `<article class="result-row"><span class="row-icon">${icon('home')}</span><div class="row-body">${label('自治体の調査','region')}<h3><a href="${regionLink(m.id)}">${esc(m.prefecture===m.name?m.name:m.prefecture+' '+m.name)}</a></h3><p>${esc((m.summary||[])[0]||'学校別資料の索引のみ登録されています。')}</p><div class="meta">${n?`<span>学校索引 ${n}校</span>`:''}${rs?`<span>教育委員会回答 ${rs}件</span>`:''}${m.updated?`<span>${icon('calendar')}${esc(m.updated)}</span>`:''}</div></div><a class="row-go" href="${regionLink(m.id)}" aria-label="${esc(m.name)}の調査">${icon('chevron')}</a></article>`;
   }
   function rowSchool(s){
+    if(s.recordOnly){
+      const href=esc(localLink(s.recordUrl));
+      return `<article class="result-row"><span class="row-icon">${icon('folder')}</span><div class="row-body">${label('学校別資料','school')}<h3><a href="${href}">${esc(s.name)}</a></h3><div class="meta">${esc(s.regionPrefecture)} ${esc(s.regionName)}　${s.regionName==='大和市'?'配付資料・口座資料の索引':'入会手続・会費徴収の調査表'}</div></div><a class="row-go" href="${href}" aria-label="${esc(s.name)}の記録">${icon('chevron')}</a></article>`;
+    }
     const st=schoolStatus(s);
-    return `<article class="result-row"><span class="row-icon">${icon('folder')}</span><div class="row-body">${label('学校の資料','school')}<h3><a href="${schoolLink(s.url)}">${esc(s.name)}</a></h3><div class="meta"><span>${icon('pin')}${esc(s.regionPrefecture)} ${esc(s.regionName)}</span><span>${esc(s.type||'学校種別未記載')}</span><span>文書 ${(s.documents||[]).length}件</span>${label(st,st==='原本未掲載'?'caution':'')}</div></div><a class="row-go" href="${schoolLink(s.url)}" aria-label="${esc(s.name)}の資料">${icon('chevron')}</a></article>`;
+    return `<article class="result-row"><span class="row-icon">${icon('folder')}</span><div class="row-body">${label('学校の資料','school')}<h3><a href="${schoolLink(s.url)}">${esc(s.name)}</a></h3><div class="meta"><span>${icon('pin')}${esc(s.regionPrefecture)} ${esc(s.regionName)}</span><span>${esc(s.type||'学校種別未記載')}</span><span>文書 ${(s.documents||[]).length}件</span>${s.recordUrl?'<a href="'+esc(localLink(s.recordUrl))+'">学校別資料索引</a>':''}${label(st,st==='原本未掲載'?'caution':'')}</div></div><a class="row-go" href="${schoolLink(s.url)}" aria-label="${esc(s.name)}の資料">${icon('chevron')}</a></article>`;
   }
   function rowResponse(r){
     const href=esc(safeSourceLink(r.url));
