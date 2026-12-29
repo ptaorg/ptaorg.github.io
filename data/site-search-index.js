@@ -1,5 +1,17 @@
 window.PTA_SITE_SEARCH_INDEX = [
   [
+    "鹿児島市のPTA会費と入会手続",
+    (window.__ROOT||"")+"kagoshima-106.html",
+    "鹿児島県鹿児島市の小学校78校、中学校28校の学校徴収・入会申込書・業務委託を学校名で検索。",
+    "current-canonical"
+  ],
+  [
+    "学校とPTAの記録を読む",
+    (window.__ROOT||"")+"records-guide.html",
+    "入会、非会員の個人情報、会費、校務分掌、教育行政、運営点検、学校別資料の七つのテーマで旧論考を読む。",
+    "current-canonical"
+  ],
+  [
     "大崎市25校｜PTAの法令別統合評価（15法令審査）",
     (window.__ROOT||"")+"research/osaki-legal-review.html",
     "加入意思、会費徴収経路、学校の公法上の権限、個人情報保護法61条・69条、教職員の職務、私金保管、学校徴収資料確認5校、経路未立証20校、法令15項目、個別評価25校",
