@@ -6,6 +6,10 @@ on:
       - '.github/workflows/research-map-source-sync.yml'
       - 'scripts/research-map-layout.cjs'
       - 'data/research-map-index.json'
+      - 'data/board-responses.json'
+      - 'data/board-responses-additions.json'
+      - 'data/journal-index.json'
+      - 'scripts/build-home-index.mjs'
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,20 +29,22 @@ jobs:
           node-version: '22'
       - name: Regenerate map body without removing the primary survey
         run: |
+          node scripts/build-home-index.mjs
+          node scripts/build-home-index.mjs --check
           node scripts/refresh-national-map.mjs
           node scripts/refresh-national-map.mjs --check
           node --test tests/research-map-editorial.test.mjs
           git diff --check
-      - name: Commit map HTML if source changes require it
+      - name: Commit map HTML and homepage index if source changes require it
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- research-map.html)" ]; then
+          if [ -z "$(git status --porcelain -- research-map.html data/home-index.json)" ]; then
             echo "Map HTML already synchronized."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research-map.html
-          git commit -m "Sync nationwide map content with current evidence index"
+          git add research-map.html data/home-index.json
+          git commit -m "Sync map and homepage index with current evidence index"
           git pull --rebase origin main
           git push origin HEAD:main

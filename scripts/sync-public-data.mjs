@@ -32,5 +32,6 @@ for(const file of fs.readdirSync(journalDir).filter(f=>f.endsWith('.html'))){
 }
 articles.sort((a,b)=>String(b.published||b.modified||'').localeCompare(String(a.published||a.modified||'')));
 fs.writeFileSync(path.join(dest,'journal-index.json'),JSON.stringify({source:'https://ptaorg.com/journal.html',note:'公開済み論考のタイトル・日付・説明文のみ。本文は ptaorg.com を正本とする。',articles},null,1)+'\n');
+await import('./build-home-index.mjs');
 console.log(`Synced publicly hosted data only: ${m.municipalities.length} municipalities, ${total} indexed schools, ${r.responses.length} public response records, ${articles.length} journal articles.`);
 console.log('Manual review required before any eventual production release; unreviewed document files were not imported.');

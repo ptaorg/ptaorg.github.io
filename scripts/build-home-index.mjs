@@ -3,7 +3,7 @@ const read = name => JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',
 const extra=read('board-responses-additions');
 const municipalities=read('research-map-index').municipalities.map(({id,name,prefecture,status,url,catalogUrl,schools})=>
   ({id,name,prefecture,status,url,catalogUrl,schoolCount:schools?.length||0}));
-const responses=[...read('board-responses').responses,...extra.responses].map(({no,municipality,prefecture,url})=>({no,municipality,prefecture,url}));
+const responses=[...read('board-responses').responses,...extra.responses].map(({no,municipality,prefecture,url,date})=>({no,municipality,prefecture,url,date}));
 const pages=[...new Set([...extra.pages,...read('journal-index').articles].map(x=>x.prefecture).filter(Boolean))].map(prefecture=>({prefecture}));
 const output=JSON.stringify({map:{municipalities},responses:{responses},journal:{articles:[]},additions:{pages}})+'\n';
 const target=new URL('../data/home-index.json',import.meta.url);

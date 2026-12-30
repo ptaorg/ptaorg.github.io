@@ -247,6 +247,14 @@
     return box;
   }
   let lastFilterKey;
+  let answerIndex=[];
+  const answerBox=document.createElement('div');
+  if(status && form){
+    status.parentElement.insertAdjacentElement('afterend',answerBox);
+    fetch((window.__ROOT||'')+'data/home-index.json',{cache:'no-cache'})
+      .then(r=>r.json()).then(index=>{answerIndex=index.responses.responses;render();})
+      .catch(()=>{answerBox.replaceChildren();});
+  }
   function render() {
     const found = data.municipalities.filter(match);
     const activeFilters=Object.keys(fields).some(k=>!!value(k));
@@ -289,10 +297,29 @@
       for (const li of el.querySelectorAll("[data-school-url]"))
         li.hidden = !visible.has(li.dataset.schoolUrl);
     }
-    if (status) status.textContent = found.length + "自治体・地域を表示中";
+    const prefecture=value('prefecture');
+    const answers=prefecture && !Object.keys(fields).some(k=>k!=='prefecture' && value(k))
+      ? answerIndex.filter(r=>r.prefecture===prefecture) : [];
+    answerBox.replaceChildren();
+    if (status) status.textContent = answers.length
+      ? prefecture+'の教育委員会回答 '+answers.length+'件'+(found.length?' ／ 地域別調査 '+found.length+'件':'')
+      : found.length + "自治体・地域を表示中";
+    if(answers.length){
+      const list=document.createElement('ul');
+      for(const r of answers){
+        const url=new URL(r.url,location.origin);
+        if(url.origin!==location.origin && url.hostname!=='ptaorg.com')continue;
+        const li=document.createElement('li'),link=document.createElement('a');
+        link.href=url.pathname+url.search+url.hash;
+        link.textContent=r.municipality+'の回答'+(r.date?'（'+r.date+'）':'');
+        link.style.cssText='display:inline-block;padding:10px 0;text-decoration:underline';
+        li.append(link);list.append(li);
+      }
+      answerBox.append(list);
+    }
     const empty = document.getElementById("research-empty");
     if (empty) {
-      empty.hidden = found.length > 0;
+      empty.hidden = found.length > 0 || answers.length > 0;
       const related = document.getElementById("research-related-pref");
       if(related){
         related.hidden = !value("prefecture");

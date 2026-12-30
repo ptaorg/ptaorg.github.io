@@ -205,8 +205,10 @@
   async function renderMap(){
     const box=document.querySelector('[data-japan-map]');const grid=document.querySelector('[data-pref-grid]');
     const prefLink=p=>"research-map.html?prefecture="+encodeURIComponent(p);
-    const active=prefsWithData();const count=p=>data.map.municipalities.filter(m=>m.prefecture===p).length;
-    if(grid){grid.innerHTML=PREFS.map(p=>`<a class="pref ${active.includes(p)?"is-active":""}" href="${prefLink(p)}" title="${esc(p)}：${count(p)}地域">${esc(p)}</a>`).join('');}
+    const active=prefsWithData();
+    const count=p=>data.map.municipalities.filter(m=>m.prefecture===p).length;
+    const summary=p=>[count(p)?count(p)+'地域':'',data.responses.responses.filter(r=>r.prefecture===p).length].map((v,i)=>i&&v?v+'件の回答':v).filter(Boolean).join('・')||'地域別の資料を探す';
+    if(grid){grid.innerHTML=PREFS.map(p=>`<a class="pref ${active.includes(p)?"is-active":""}" href="${prefLink(p)}" title="${esc(p)}：${summary(p)}">${esc(p)}</a>`).join('');}
     const note=document.querySelector('[data-pref-note]');if(note)note.textContent=`公開索引のある都道府県：${active.length}／47`;
     if(!box)return;
     if('IntersectionObserver' in window){
@@ -221,7 +223,7 @@
       box.innerHTML=await getSvg();
       box.querySelectorAll('.prefecture').forEach(g=>{
         const name=PREFS[Number(g.dataset.code)-1];if(!name)return;
-        const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=active.includes(name)?`${name}（${count(name)}地域）`:name;g.prepend(t);
+        const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=active.includes(name)?`${name}（${summary(name)}）`:name;g.prepend(t);
         if(active.includes(name))g.classList.add('has-data');
         g.style.cursor='pointer';
         g.addEventListener('click',()=>{location.href=prefLink(name);});
@@ -277,8 +279,14 @@
     const tabs=[...document.querySelectorAll('[data-tab]')];const out=document.getElementById('results');const empty=document.getElementById('empty-results');
     PREFS.forEach(p=>pref.add(new Option(p,p)));
     const u=new URL(location.href);q.value=u.searchParams.get('q')||'';pref.value=u.searchParams.get('pref')||'';type.value=u.searchParams.get('type')||'';topic.value=u.searchParams.get('topic')||'';
-    let active=u.searchParams.get('tab')||'all';if(!['all','municipality','school','response','page'].includes(active))active='all';let max=30;
-    const sync=()=>{const p=new URLSearchParams();if(q.value.trim())p.set('q',q.value.trim());if(pref.value)p.set('pref',pref.value);if(topic.value)p.set('topic',topic.value);if(type.value)p.set('type',type.value);if(active!=='all')p.set('tab',active);history.replaceState(null,'',`explore.html${p.toString()?'?'+p:''}`);};
+    let active=u.searchParams.get('tab')||'all';if(!['all','municipality','school','response','page'].includes(active))active='all';const stored=history.state?.ptaList;
+    let max=Number.isInteger(stored?.limit)&&stored.limit>=30&&stored.limit<=10000?stored.limit:30;
+    out.addEventListener('click',event=>{
+      const row=event.target.closest('.result-row');
+      if(!row)return;
+      history.replaceState({...history.state,ptaList:{limit:max,index:Array.from(out.children).indexOf(row),top:row.getBoundingClientRect().top}},'');
+    },true);
+    const sync=()=>{const p=new URLSearchParams();if(q.value.trim())p.set('q',q.value.trim());if(pref.value)p.set('pref',pref.value);if(topic.value)p.set('topic',topic.value);if(type.value)p.set('type',type.value);if(active!=='all')p.set('tab',active);history.replaceState({...history.state,ptaList:{limit:max}},'',`explore.html${p.toString()?'?'+p:''}`);};
     const other=document.getElementById('show-other-results');
     const countEmpty=()=>{if(!empty.hidden && typeof window.gtag==='function')window.gtag('event','pta_search_empty',{content_category:other&&!other.hidden?'other_categories':'no_match'});};
     other?.addEventListener('click',()=>{active='all';max=30;draw();jump();});
@@ -307,14 +315,17 @@
       if(mapEl)getPins().then(pins=>drawPinMap(mapEl,pinsForResults(r,pins,active==='page'?'none':active)));
     }
     const jump=()=>{const h=document.getElementById('result-title');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView();}};
-    if(location.hash==='#result-title'||(!location.hash&&(q.value||pref.value||type.value||topic.value)))requestAnimationFrame(jump);
+    if(stored?.index>=0 && Number.isFinite(stored.top)){
+      requestAnimationFrame(()=>{const row=out.children[stored.index];if(row)window.scrollBy({top:row.getBoundingClientRect().top-stored.top,behavior:'instant'});});
+    }else if(location.hash==='#result-title'||(!location.hash&&(q.value||pref.value||type.value||topic.value)))requestAnimationFrame(jump);
     form.addEventListener('submit',e=>{e.preventDefault();max=30;draw();countEmpty();jump();});
     [q,pref,type,topic].forEach(el=>el.addEventListener(el===q?'input':'change',()=>{max=30;draw();}));
     tabs.forEach(t=>t.addEventListener('click',()=>{active=t.dataset.tab;max=30;draw();}));
     document.getElementById('clear-filters').addEventListener('click',()=>{q.value='';pref.value='';type.value='';topic.value='';active='all';max=30;draw();q.focus();});
     const copy=document.getElementById('copy-url');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent='コピーしました';}catch{copy.textContent='URLをコピーできませんでした';}setTimeout(()=>{copy.textContent='検索条件をコピー';},2000);});
     draw();
-    if(q.value||pref.value||topic.value||type.value)countEmpty();
+    if(stored?.index>=0)history.replaceState({...history.state,ptaList:stored},'');
+    if(!stored&&(q.value||pref.value||topic.value||type.value))countEmpty();
   }
 
   /* ---------- municipality ---------- */

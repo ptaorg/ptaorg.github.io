@@ -112,16 +112,25 @@
 
   function start(){
     var id=new URLSearchParams(location.search).get('id');
-    if(!id){
-      showError('資料IDが指定されていません。全国資料ページから資料を選択してください。');
-      return;
-    }
     fetch((window.__ROOT||"")+'assets/data/national-materials.json',{cache:'no-store'})
       .then(function(response){
         if(!response.ok)throw new Error('台帳データを取得できませんでした。');
         return response.json();
       })
       .then(function(data){
+        if(!id){
+          var list=document.createElement('ul');
+          (data.documents||[]).forEach(function(doc){
+            var a=document.createElement('a'),li=document.createElement('li');
+            a.href='document.html?id='+encodeURIComponent(doc.id);
+            a.textContent=doc.municipality+'　'+doc.title;
+            a.style.cssText='display:inline-block;padding:12px 0;text-decoration:underline';
+            li.append(a);list.append(li);
+          });
+          byId('documentLoading').hidden=true;
+          byId('documentLoading').after(list);
+          return;
+        }
         var item=(data.documents||[]).find(function(candidate){return candidate.id===id;});
         if(!item){
           showError('指定された資料IDは資料台帳にありません。全国資料ページから資料を選択してください。');
