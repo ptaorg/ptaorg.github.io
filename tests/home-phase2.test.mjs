@@ -5,7 +5,7 @@ test('approved home visual sequence is intact and source content remains',()=>{
  assert.ok(main.length>5000,'home content missing');
  assert.equal((main.match(/<h1\b/g)||[]).length,1);
  for(const id of ['hero-search-shell','home-resource-nav','home-feature-layout','home-issues','id="map"','home-updates','home-boundary','home-practical','id="roles"'])assert.ok(main.includes(id),id);
- const order=['hero-search-shell','home-resource-nav','home-feature-layout','home-issues','id="map"','home-updates','home-boundary','home-practical'];
+ const order=['hero-search-shell','id="map"','muni-alerts','home-resource-nav','home-feature-layout','home-updates','home-issues','home-boundary','home-practical'];
  for(let i=1;i<order.length;i++)assert.ok(main.indexOf(order[i-1])<main.indexOf(order[i]),order[i]);
  assert.equal((main.match(/class="home-search"/g)||[]).length,1,'one global homepage search');
  assert.equal((main.match(/class="[^"]*\bhome-resource-nav\b[^"]*"/g)||[]).length,1,'one five-way resource entrance');
@@ -25,7 +25,12 @@ test('statistics and latest essays render statically from the source datasets',(
  const m=JSON.parse(read('data/research-map-index.json')).municipalities;
  const r=JSON.parse(read('data/board-responses.json')).responses;
  const j=JSON.parse(read('data/journal-index.json')).articles;
- const expected=[m.length,new Set(m.flatMap(x=>(x.schools||[]).map(s=>s.url)).filter(Boolean)).size,r.length+(read('board-responses.html').match(/<article\b[^>]*\sdata-full-response(?=[\s=>])/g)||[]).length,j.length];
+ const rows=JSON.parse(read('data/school-record-links.js').split(' = ')[1].trim().replace(/;$/,''));
+ const schools=new Set(m.flatMap(x=>x.schools.map(s=>x.prefecture+x.name+s.name)));
+ for(const [pref,city,name] of rows) schools.add(pref+city+name);
+ const add=JSON.parse(read('data/board-responses-additions.json')).responses;
+ assert.equal(add.length,(read('board-responses.html').match(/<article\b[^>]*\sdata-full-response(?=[\s=>])/g)||[]).length);
+ const expected=[m.length,schools.size,r.length+(read('board-responses.html').match(/<article\b[^>]*\sdata-full-response(?=[\s=>])/g)||[]).length,j.length];
  assert.deepEqual([...read('index.html').matchAll(/<dd><strong>(\d+)<\/strong>/g)].map(x=>Number(x[1])),expected);
  const titles=[...j].sort((a,b)=>(b.modified||b.published||'').localeCompare(a.modified||a.published||'')).slice(0,4);
  for(const item of titles)assert.ok(read('index.html').includes(item.title.replaceAll('&','&amp;')),item.title);

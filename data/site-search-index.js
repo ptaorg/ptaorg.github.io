@@ -1,4 +1,5 @@
 window.PTA_SITE_SEARCH_INDEX = [
+  ["全国PTA関連事件・被害申告・行政相談事例", (window.__ROOT||"")+"pta-case-archive.html", "PTAをめぐる事件・被害申告・行政相談の記録と出典。", "current-canonical"],
   [
     "鹿児島市のPTA会費と入会手続",
     (window.__ROOT||"")+"kagoshima-106.html",
