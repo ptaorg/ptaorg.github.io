@@ -215,7 +215,7 @@
       });
       const svg=box.querySelector('svg');const pins=await getPins();
       for(const r of data.responses.responses||[]){const xy=pins.responses[String(r.no)];if(xy)addPin(svg,xy[0],xy[1],4.2,'map-pin-resp',`${r.municipality}：教育委員会の回答`,safeSourceLink(r.url));}
-      for(const m of data.map.municipalities){if(["archive-koka","catalog-kagoshima"].includes(m.id))continue;const xy=pins.regions[m.id]||pins.prefs[m.prefecture];if(xy)addPin(svg,xy[0],xy[1],5.2,'map-pin',`${m.name}：自治体の調査${(m.schools||[]).length?`・学校資料${m.schools.length}校`:''}`,regionLink(m.id));}
+      for(const m of data.map.municipalities){if(["archive-koka","catalog-kagoshima","records-yamato"].includes(m.id))continue;const xy=pins.regions[m.id]||pins.prefs[m.prefecture];if(xy)addPin(svg,xy[0],xy[1],5.2,'map-pin',`${m.name}：自治体の調査${(m.schools||[]).length?`・学校資料${m.schools.length}校`:''}`,regionLink(m.id));}
       for(const [x,y,name,url] of [[573,687,"大和市 28校","yamato-28.html"],[415,699,"甲賀市 27校","koka-27.html"],[109,883,"鹿児島市 106校","kagoshima-106.html"]])addPin(svg,x,y,4,"map-pin",name,url);
     }catch(e){box.textContent='地図を読み込めませんでした。右の一覧から選択できます。';}
   }
