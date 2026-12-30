@@ -8,7 +8,7 @@
     const eligible = all.filter(s => (!filters.school || s.type === filters.school) &&
       (!filters.publication || s.documents.some(d => d.status === filters.publication)));
     const identityMatch = query && normalize(m.prefecture + m.name).includes(query);
-    const schoolMatches = all.filter(s => normalize([s.name, ...(s.documents || []).map(d => d.title)].join(" ")).includes(query));
+    const schoolMatches = all.filter(s => [s.name, m.name+s.name, m.name+"立"+s.name, m.prefecture+m.name+s.name, m.prefecture+m.name+"立"+s.name, ...(s.documents || []).map(d => d.title)].some(part => normalize(part).includes(query)));
     const { schools, ...region } = m;
     const regionMatch = !query || identityMatch || normalize(JSON.stringify(region)).includes(query);
     // A school/document match narrows the list; a municipality name intentionally keeps all eligible schools.
@@ -43,7 +43,10 @@
         m.catalogUrl="/"+list[0][3].split("#")[0];
         m.cityIndex=true;
         if(!m.schools.length)m.schools=list.map(([, ,name,url])=>({name,url:"/"+url,type:name.endsWith("小学校")?"小学校":"中学校",documents:[]}));
-        m.summary=[m.name+"の学校別資料 "+m.schools.length+"校"];
+        for(const s of m.schools){
+          const link=list.find(row=>row[2]===s.name);
+          if(link) s.recordUrl="/"+link[3];
+        }
       }
     }
   } catch (_) {
@@ -84,6 +87,12 @@
     foot:document.getElementById("research-feature-foot"),
     reset:document.getElementById("research-feature-reset")
   };
+  // A school-name search should land on that school's row, not the city heading.
+  function focusedRecord(m) {
+    if (!m.cityIndex) return null;
+    const hit = selection(m);
+    return hit.schoolQuery && hit.schools.length === 1 && hit.schools[0].recordUrl ? hit.schools[0] : null;
+  }
   function selectFeature(m) {
     if (!feature.panel || !m) return;
     feature.panel.dataset.featureMode="selected";
@@ -95,6 +104,11 @@
     feature.links.hidden=true;
     feature.go.href=m.url || m.catalogUrl || "#region-"+m.id;
     feature.go.firstChild.textContent=m.url ? "この自治体の評価を読む " : "この自治体の資料を見る ";
+    const focus=focusedRecord(m);
+    if(focus){
+      feature.go.href=focus.recordUrl;
+      feature.go.firstChild.textContent=focus.name+"の資料を見る ";
+    }
     feature.foot.textContent=m.driveFolderUrl ? "原本はこちら：地図ピンまたは自治体一覧からGoogle Driveの全国資料を開けます（閲覧権限が必要な場合があります）。" : "確認事実と未確認事項を区別して掲載しています。";
     feature.reset.hidden=false;
   }
@@ -159,7 +173,7 @@
             "背景地図を取得できません。自治体一覧・検索は引き続き利用できます。";
       });
       tiles.addTo(map);
-      maps.push({ map, layer });
+      maps.push({ map, layer, initialZoom });
     }
   function selectedSchools(m) { return selection(m).schools; }
   function match(m) {
@@ -205,6 +219,11 @@
       m.url && value("mode") !== "学校別資料"
         ? (m.schoolReportCount ? "市の総合評価・" + m.schoolReportCount + "校の評価を見る" : "自治体の評価を読む")
         : m.cityIndex ? m.name+"の資料を開く" : m.catalogUrl ? "既存資料館を開く" : "学校別一覧を開く";
+    const focus=focusedRecord(m);
+    if(focus){
+      a.href=focus.recordUrl;
+      a.textContent=focus.name+"の資料を開く";
+    }
     a.addEventListener("click", () => {
       const region = document.querySelector('[data-region="' + m.id + '"]');
       const wrapper = region?.closest("#research-more-regions");
@@ -227,15 +246,39 @@
     }
     return box;
   }
+  let lastFilterKey;
   function render() {
     const found = data.municipalities.filter(match);
     const activeFilters=Object.keys(fields).some(k=>!!value(k));
+    const filterKey=JSON.stringify(Object.keys(fields).map(value));
+    if(lastFilterKey!==filterKey){
+      lastFilterKey=filterKey;
+      if(found.length===1)selectFeature(found[0]);
+      else if(feature.panel?.dataset.featureMode==="selected")resetFeature();
+      if(activeFilters){
+        const coords=found.map(m=>m.coordinates).filter(Boolean);
+        for(const {map} of maps){
+          if(coords.length===1)map.setView(coords[0],Math.max(map.getZoom(),8),{animate:false});
+          else if(coords.length>1)map.fitBounds(L.latLngBounds(coords),{padding:[44,44],maxZoom:10,animate:false});
+        }
+      }else if(form){
+        for(const {map,initialZoom} of maps)map.setView([37.6,138.2],initialZoom,{animate:false});
+      }
+    }
     if (moreRegions && activeFilters && found.some(m=>moreRegions.querySelector('[data-region="' + m.id + '"]'))) moreRegions.open=true;
     for (const m of data.municipalities) {
       const el = document.querySelector('[data-region="' + m.id + '"]');
       if (!el) continue;
       el.id = "region-" + m.id;
       el.hidden = !found.includes(m);
+      if(m.cityIndex){
+        const focus=focusedRecord(m);
+        const go=el.querySelector(".research-region-go a");
+        if(go){
+          go.href=focus?.recordUrl||m.catalogUrl;
+          go.textContent=focus?focus.name+"の資料を見る":m.name+"の学校別資料を見る";
+        }
+      }
       const details = el.querySelector("details");
       if (details) {
         details.open = value("mode") === "学校別資料" || selection(m).schoolQuery;
@@ -325,7 +368,7 @@
       render();
     }, 0));
   }
-  for (const { map } of maps) map.on("moveend", render);
+  for (const { map } of maps) map.on("moveend", () => { if (!map.getContainer().querySelector(".leaflet-popup")) render(); });
   render();
 })();
 
