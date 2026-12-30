@@ -34,6 +34,18 @@
     const response = await fetch((window.__ROOT||"")+"data/research-map-index.json?v=20261116-japan-focus-v2");
     if (!response.ok) throw Error("index");
     data = await response.json();
+    const links=window.PTA_SCHOOL_RECORD_LINKS||[];
+    if(links.length){
+      if(!data.municipalities.some(m=>m.name==="大和市"))data.municipalities.push({id:"records-yamato",name:"大和市",prefecture:"神奈川県",prefectureCode:"14",coordinates:[35.488,139.458],schools:[],themes:[],flags:{},boardResponses:[],status:"source-catalog"});
+      for(const m of data.municipalities){
+        const list=links.filter(([p,c])=>m.prefecture===p&&m.name===c);
+        if(!list.length)continue;
+        m.catalogUrl="/"+list[0][3].split("#")[0];
+        m.cityIndex=true;
+        if(!m.schools.length)m.schools=list.map(([, ,name,url])=>({name,url:"/"+url,type:name.endsWith("小学校")?"小学校":"中学校",documents:[]}));
+        m.summary=[m.name+"の学校別資料 "+m.schools.length+"校"];
+      }
+    }
   } catch (_) {
     if (status)
       status.textContent =
@@ -179,7 +191,7 @@
     box.append(title);
     const p = document.createElement("p");
     p.textContent =
-      (m.url ? (m.schoolReportCount ? "自治体の総合評価を公開" : "研究ノートあり") : m.catalogUrl ? "既存資料館に所在掲載" : "学校別資料目録") +
+      (m.url ? (m.schoolReportCount ? "自治体の総合評価を公開" : "研究ノートあり") : m.cityIndex ? "学校別資料" : m.catalogUrl ? "既存資料館に所在掲載" : "学校別資料目録") +
       " ／ " +
       (m.schoolReportCount ? "学校別評価 " + m.schoolReportCount + "校（市の総合評価から閲覧）" : selectedSchools(m).length + "校（登録全" + m.schools.length + "校）");
     box.append(p);
@@ -192,7 +204,7 @@
     a.textContent =
       m.url && value("mode") !== "学校別資料"
         ? (m.schoolReportCount ? "市の総合評価・" + m.schoolReportCount + "校の評価を見る" : "自治体の評価を読む")
-        : m.catalogUrl ? "既存資料館を開く" : "学校別一覧を開く";
+        : m.cityIndex ? m.name+"の資料を開く" : m.catalogUrl ? "既存資料館を開く" : "学校別一覧を開く";
     a.addEventListener("click", () => {
       const region = document.querySelector('[data-region="' + m.id + '"]');
       const wrapper = region?.closest("#research-more-regions");
