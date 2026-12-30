@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-30",
   "themes": [
     "PTA任意加入",
     "入会申込書・加入意思確認",
@@ -6002,9 +6002,13 @@
       ],
       "prefectureCode": "25",
       "type": "市",
-      "updated": "2026-11-15",
+      "updated": "2026-12-30",
       "boardResponses": [],
-      "driveFolderUrl": "https://drive.google.com/drive/folders/12qu6QBshchvWY7z-_8PgadhkGuSxbY4P"
+      "driveFolderUrl": "https://drive.google.com/drive/folders/12qu6QBshchvWY7z-_8PgadhkGuSxbY4P",
+      "catalogUrl": "/koka-27.html",
+      "summary": [
+        "甲賀市立小学校21校・中学校6校の原資料と調査報告書。"
+      ]
     },
     {
       "id": "archive-kuki",
@@ -12707,14 +12711,14 @@
         130.5572
       ],
       "coordinateNote": "既存全国資料館の概略座標を継承。県域の座標未登録地域も一覧に保持。",
-      "catalogUrl": "/national-archive.html#national-list",
+      "catalogUrl": "/kagoshima-106.html",
       "summary": [
-        "既存全国資料館に自治体別資料の所在を掲載。研究ノートと学校別JSONの統合は未完了。制度・運用の確認済みを意味しません。"
+        "鹿児島市立小学校78校・中学校28校の入会手続と会費徴収。"
       ],
       "flags": {},
       "schools": [],
       "type": "市",
-      "updated": "2026-11-15",
+      "updated": "2026-12-30",
       "boardResponses": [],
       "driveFolderUrl": "https://drive.google.com/drive/folders/1e_hGtMycHhm-VnPQfynoSiVGxtDuwXk7"
     },
@@ -13043,6 +13047,30 @@
         "summary": "学校事務職員標準職務要綱と行政開示の業務委任契約等を対照。学校固有の事務権限とPTA内部事務の区別を審査する。市の包括的な授権や個別行為の適法性は未立証。",
         "rightsReview": "個人の尊重、結社の自由、財産権、個人情報保護への影響を具体的な資料に即して審査する。個々の違法行為の認定とは区別する。"
       }
+    },
+    {
+      "id": "records-yamato",
+      "name": "大和市",
+      "prefecture": "神奈川県",
+      "prefectureCode": "14",
+      "schoolMunicipality": "大和市",
+      "type": "市",
+      "coordinates": [
+        35.488,
+        139.458
+      ],
+      "coordinateNote": "市の概略位置",
+      "schools": [],
+      "themes": [],
+      "flags": {},
+      "boardResponses": [],
+      "url": null,
+      "status": "source-catalog",
+      "updated": "2026-12-30",
+      "catalogUrl": "/yamato-28.html",
+      "summary": [
+        "大和市立小学校19校・中学校9校の学校配付資料と口座関係資料。"
+      ]
     }
   ]
 }
