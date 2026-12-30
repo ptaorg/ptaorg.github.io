@@ -19,7 +19,7 @@
   // same-site paths stay inside this site (relative to the page)
   const localLink = p => {if(typeof p!=='string'||!p.trim())return '/';const q=p.trim().replace(/^https?:\/\/(?:www\.)?ptaorg\.(?:com|github\.io)(?=\/|$)/i,'');const m=q.match(/^\/?((?:[\w.%~-]+\/)*(?:[\w.%~-]+\.(?:html|pdf)|)?)(\?[^#\s]*)?(#[^\s]*)?$/i);if(!m||q.startsWith('//')||/%(?:2f|5c|00|2e)/i.test(m[1])||m[1].split('/').some(v=>v==='.'||v==='..'))return '/';return (!m[1]||m[1]==='index.html'?'/':ROOT+m[1])+(m[2]||'')+(m[3]||'');};
   const schoolLink = p => allSchools().some(s=>s.url===p&&s.assessmentPublished===true) ? localLink(p) : `school.html?url=${encodeURIComponent(p)}`;
-  const regionLink = id => {const m=data.map.municipalities.find(region=>region.id===id);return m?.status==='published-research'&&m.url?localLink(m.url):`municipality.html?id=${encodeURIComponent(id)}`;};
+  const regionLink = id => {const m=data.map.municipalities.find(region=>region.id===id);if(['records-yamato','catalog-kagoshima','archive-koka'].includes(id)&&m?.catalogUrl)return localLink(m.catalogUrl);return m?.status==='published-research'&&m.url?localLink(m.url):`municipality.html?id=${encodeURIComponent(id)}`;};
   function safeSourceLink(url){try{const x=new URL(url,SITE);return x.origin===SITE?(x.pathname==='/'||x.pathname==='/index.html'?'/':ROOT+x.pathname.slice(1))+x.search+x.hash:ROOT+'board-responses.html';}catch{return ROOT+'board-responses.html';}}
   const fmtDate = d => {const s=String(d||'').trim();const m=s.match(/^(\d{4})[\/.-](\d{1,2})(?:[\/.-](\d{1,2}))?$/);if(m)return [m[1],m[2].padStart(2,'0'),m[3]&&m[3].padStart(2,'0')].filter(Boolean).join('-');return s.replace(/\s+/g,'');};
   let data = {map:{municipalities:[]},responses:{responses:[]},journal:{articles:[]},demo:true};
@@ -115,7 +115,7 @@
     document.querySelectorAll('[data-topic-select]').forEach(sel=>TOPICS.forEach(t=>sel.add(new Option(t.label,t.id))));
   }
   function writeCounts(){
-    const n={regions:data.map.municipalities.length,schools:allSchools().length,responses:data.responses.responses.length,journal:(data.journal.articles||[]).length};
+    const n={regions:data.map.municipalities.length,schools:matchedRecords({}).schools.length,responses:data.responses.responses.length,journal:(data.journal.articles||[]).length};
     document.querySelectorAll('[data-stat]').forEach(e=>{const v=n[e.dataset.stat];if(v!=null)e.textContent=v.toLocaleString('ja-JP');});
     const d=data.map.updated;document.querySelectorAll('[data-index-date]').forEach(e=>{e.textContent=data.demo?'画面確認用の抜粋データ':(d?`${d}時点の公開済み索引`:'公開済み索引');});
     const note=document.getElementById('data-note');
@@ -239,7 +239,7 @@
 
   /* ---------- explore ---------- */
   function rowMunicipality(m){
-    const n=(m.schools||[]).length;const rs=responsesFor(m).length;
+    const n=(m.schools||[]).length||(window.PTA_SCHOOL_RECORD_LINKS||[]).filter(([p,c])=>m.prefecture===p&&m.name===c).length;const rs=responsesFor(m).length;
     return `<article class="result-row"><span class="row-icon">${icon('home')}</span><div class="row-body">${label('自治体の調査','region')}<h3><a href="${regionLink(m.id)}">${esc(m.prefecture===m.name?m.name:m.prefecture+' '+m.name)}</a></h3><p>${esc((m.summary||[])[0]||'学校別資料の索引のみ登録されています。')}</p><div class="meta">${n?`<span>学校索引 ${n}校</span>`:''}${rs?`<span>教育委員会回答 ${rs}件</span>`:''}${m.updated?`<span>${icon('calendar')}${esc(m.updated)}</span>`:''}</div></div><a class="row-go" href="${regionLink(m.id)}" aria-label="${esc(m.name)}の調査">${icon('chevron')}</a></article>`;
   }
   function rowSchool(s){
