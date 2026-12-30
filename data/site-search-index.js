@@ -3631,9 +3631,15 @@ window.PTA_SITE_SEARCH_INDEX = [
     "current-canonical"
   ],
   [
-    "大和市と甲賀市の学校別資料｜全国資料館・55校の索引",
-    (window.__ROOT||"")+"school-records.html",
-    "神奈川県大和市28校の学校配付資料・口座関係資料と、滋賀県甲賀市27校の委任契約書・学校徴収金案内などの資料を学校名で検索できます。",
+    "大和市の学校別資料（28校）",
+    (window.__ROOT||"")+"yamato-28.html",
+    "神奈川県大和市の学校配付資料と口座関係資料。",
+    "current-canonical"
+  ],
+  [
+    "甲賀市の学校別資料（27校）",
+    (window.__ROOT||"")+"koka-27.html",
+    "滋賀県甲賀市の委任契約書、学校徴収金案内、調査報告書。",
     "current-canonical"
   ],
   [
