@@ -1526,3 +1526,16 @@ body[data-page="home"] #boundary .home-boundary-more{
   #main .legacy .form-table th { width: 36%; }
 }
 .section-jumps{display:flex;flex-wrap:wrap;gap:0 1.5rem}.section-jumps a{display:inline-flex;align-items:center;min-height:44px}#result-title,#map-title,#issues-title,#practical-title,#results-map-title{scroll-margin-top:110px}
+@media screen and (max-width:760px){
+  body .finding-links a[href], body a[href^="#archive-"] {
+    display:inline-flex !important;
+    align-items:center;
+    vertical-align:middle;
+    min-height:44px !important;
+    min-width:44px;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .finding-links {flex-wrap:wrap}
+}
