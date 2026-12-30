@@ -291,7 +291,15 @@
     }
     if (status) status.textContent = found.length + "自治体・地域を表示中";
     const empty = document.getElementById("research-empty");
-    if (empty) empty.hidden = found.length > 0;
+    if (empty) {
+      empty.hidden = found.length > 0;
+      const related = document.getElementById("research-related-pref");
+      if(related){
+        related.hidden = !value("prefecture");
+        related.href = "explore.html?pref=" + encodeURIComponent(value("prefecture"));
+        related.textContent = value("prefecture")+"の関連資料を検索";
+      }
+    }
     const scope = document.getElementById("research-query-scope");
     if (scope) scope.textContent = found.some(m => selection(m).schoolQuery)
       ? "学校名・資料名に一致する自治体を表示しています。" : "";
@@ -322,7 +330,10 @@
           keyboard: true,
           title: group.map(m => m.prefecture + " " + m.name).join("、"),
         }).addTo(layer).bindPopup(box);
-        marker.on("click", () => selectFeature(group[0]));
+        marker.on("click", () => {
+          selectFeature(group[0]);
+          if(typeof window.gtag==="function")window.gtag("event","pta_city_select",{content_category:"map"});
+        });
         const element = marker.getElement();
         if (element) {
           element.setAttribute("tabindex", "0");

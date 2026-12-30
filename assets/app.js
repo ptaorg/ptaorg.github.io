@@ -201,9 +201,9 @@
   }
   async function renderMap(){
     const box=document.querySelector('[data-japan-map]');const grid=document.querySelector('[data-pref-grid]');
-    const prefLink=p=>["神奈川県","滋賀県","鹿児島県"].includes(p)?"research-map.html?prefecture="+encodeURIComponent(p):"explore.html?pref="+encodeURIComponent(p);
+    const prefLink=p=>"research-map.html?prefecture="+encodeURIComponent(p);
     const active=prefsWithData();const count=p=>data.map.municipalities.filter(m=>m.prefecture===p).length;
-    if(grid){grid.innerHTML=PREFS.map(p=>active.includes(p)?`<a class="pref is-active" href="${prefLink(p)}" title="${esc(p)}：${count(p)}地域">${esc(p)}</a>`:`<span class="pref">${esc(p)}</span>`).join('');}
+    if(grid){grid.innerHTML=PREFS.map(p=>`<a class="pref ${active.includes(p)?"is-active":""}" href="${prefLink(p)}" title="${esc(p)}：${count(p)}地域">${esc(p)}</a>`).join('');}
     const note=document.querySelector('[data-pref-note]');if(note)note.textContent=`公開索引のある都道府県：${active.length}／47`;
     if(!box)return;
     try{
@@ -211,7 +211,9 @@
       box.querySelectorAll('.prefecture').forEach(g=>{
         const name=PREFS[Number(g.dataset.code)-1];if(!name)return;
         const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=active.includes(name)?`${name}（${count(name)}地域）`:name;g.prepend(t);
-        if(active.includes(name)){g.classList.add('has-data');g.addEventListener('click',()=>{location.href=prefLink(name);});}
+        if(active.includes(name))g.classList.add('has-data');
+        g.style.cursor='pointer';
+        g.addEventListener('click',()=>{location.href=prefLink(name);});
       });
       const svg=box.querySelector('svg');const pins=await getPins();
       for(const r of data.responses.responses||[]){const xy=pins.responses[String(r.no)];if(xy)addPin(svg,xy[0],xy[1],4.2,'map-pin-resp',`${r.municipality}：教育委員会の回答`,safeSourceLink(r.url));}
@@ -414,6 +416,20 @@
     // search terms, clipboard content, email addresses or external URLs.
     if(typeof window.gtag!=='function')return;
     const emit=(name,category)=>window.gtag('event',name,{content_category:category});
+    // Only send fixed categories. Selections never include city, school or query text.
+    document.addEventListener('change',e=>{
+      const id=e.target.id;
+      if(!e.target.value)return;
+      if(id==='research-prefecture')emit('pta_prefecture_select','filter');
+      if(id==='research-city')emit('pta_city_select','filter');
+    });
+    document.addEventListener('submit',e=>{
+      if(e.target.matches('form.city-jump'))emit('pta_city_select','home');
+    });
+    document.addEventListener('click',e=>{
+      if(e.target.closest('[data-japan-map] .prefecture,[data-pref-grid] a'))emit('pta_prefecture_select','home');
+      else if(e.target.closest('[data-japan-map] .map-pin'))emit('pta_city_select','map');
+    },true);
     const classify=p=>{
       if(/^\/board-responses(?:\/|\.html)/.test(p))return 'administrative_response';
       if(/^\/archive\//.test(p))return 'school_archive';
@@ -434,8 +450,13 @@
       if(/^tel:/i.test(href)){emit('pta_contact_click','telephone');return;}
       let u;try{u=new URL(href,location.href)}catch{return;}
       if(!/^https?:$/.test(u.protocol))return;
-      if(/(?:^|\.)paypay\.ne\.jp$/.test(u.hostname)){emit('pta_support_click','payment_link');return;}
+      if(/(?:^|\.)paypay\.ne\.jp$/.test(u.hostname)){emit('pta_payment_open','payment_link');emit('pta_support_click','payment_link');return;}
+      if(u.hostname==='drive.google.com'){emit('pta_drive_open','drive');return;}
       if(u.origin!==location.origin)return;
+      if(a.closest('[data-school-url],.map-pin-school')||/^\/(?:school\.html$|archive\/[^/]+\/[^/]+(?:\/index\.html|\/)?$)/.test(u.pathname)||(/^\/(?:yamato-28|koka-27|kagoshima-106)\.html$/.test(u.pathname)&&u.hash))
+        emit('pta_school_open','school');
+      else if(a.closest('.research-region-go')||u.pathname==='/municipality.html'||(u.pathname==='/research-map.html'&&u.searchParams.has('city')))
+        emit('pta_city_select','link');
       if(/\.pdf$/i.test(u.pathname)){emit('pta_document_click','pdf');return;}
       if(/\.(?:docx?|xlsx?|zip)$/i.test(u.pathname)){emit('pta_document_click','attachment');return;}
       const dest=classify(u.pathname);
