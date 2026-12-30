@@ -7,7 +7,7 @@
   <meta name="description" content="学校名、自治体名、論点から、全国のPTA関連資料・自治体研究・教育委員会回答を横断検索。">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261114-readable"><script defer src="data/site-search-index.js"></script><script defer src="data/school-record-links.js?v=1230city"></script><script defer src="assets/app.js?v=mobile1230"></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261114-readable"><script defer src="data/site-search-index.js"></script><script defer src="data/school-record-links.js?v=1230city"></script><script defer src="assets/app.js?v=1230routes"></script>
 
 
 
@@ -37,7 +37,7 @@
 <meta name="twitter:image" content="https://ptaorg.com/assets/ptaorg-x-card-20261129.jpg?v=20261210">
 <meta name="twitter:image:alt" content="濃紺の背景にPTA適正化推進委員会の名称とPOPCロゴ">
 <link rel="stylesheet" href="css/components/editorial-map.css?v=20261215-explore">
-</head>
+<style>#query,#result-title{scroll-margin-top:110px}#empty-results [hidden]{display:none!important}#empty-results>*{margin:6px}#empty-results a{display:inline-block;padding:12px}</style></head>
 <body data-page="explore" data-section="regions">
   <a class="skip-link" href="#main">本文へ移動</a>
 <!-- chrome:header -->
@@ -121,6 +121,7 @@
       <header class="page-head">
         <span class="label">地域・学校から探す</span>
         <h1>全国の資料を探す</h1>
+        <nav class="section-jumps" aria-label="検索へ移動"><a href="#query">学校名・自治体名で検索</a><a href="#result-title">検索結果へ</a></nav>
         <p class="page-lead">自治体の調査、学校の資料、教育委員会の回答、解説・論考ページを、一つの検索で横断します。</p>
         <p class="data-note" id="data-note" role="status">データを読み込んでいます…</p>
       </header>
@@ -152,7 +153,7 @@
 
       <nav class="section-jumps" aria-label="検索結果の表示"><a href="#result-title">検索結果一覧へ</a><a href="#results-map-title">地図へ</a></nav><form class="search-panel search-panel-compact" id="explore-form" role="search">
         <div class="search-panel-body">
-          <div class="search-field"><label class="sr-only" for="query">キーワード</label><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" placeholder="自治体名・学校名・回答本文・論点" autocomplete="off"><button type="submit">検索</button></div>
+          <div class="search-field"><label class="sr-only" for="query">キーワード</label><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" placeholder="例：大崎市 会費" autocomplete="off"><button type="submit">検索</button></div>
           
         </div>
         <div class="search-panel-side"><button class="link-button" id="clear-filters" type="button">条件を解除</button><button class="link-button" id="copy-url" type="button">検索条件をコピー</button></div>
@@ -173,9 +174,9 @@
             <label>学校種別<select id="school-type"><option value="">すべて</option><option value="小学校">小学校</option><option value="中学校">中学校</option><option value="義務教育学校">義務教育学校</option><option value="特別支援学校">特別支援学校</option><option value="高等学校">高等学校</option></select></label>
           </div></details></aside>
       <section class="results-section" aria-labelledby="result-title">
-        <div class="results-head"><h2 id="result-title">検索結果</h2><span class="result-count" id="result-count" aria-live="polite">読み込み中</span></div>
+        <div class="results-head"><h2 id="result-title">検索結果</h2><a href="#query">条件を変更</a><span class="result-count" id="result-count" aria-live="polite">読み込み中</span></div>
         <div id="results" class="result-list" aria-live="polite"></div>
-        <div id="empty-results" class="empty-state" hidden><h3>一致する資料がありません</h3><p>学校名の一部や自治体名だけで試すか、条件を解除してください。</p></div>
+        <div id="empty-results" class="empty-state" hidden><h3>一致する資料がありません</h3><p>学校名の一部や自治体名だけで試すか、条件を解除してください。</p><button id="show-other-results" class="button button-primary" type="button" hidden></button> <button id="retry-search" type="button" class="button button-secondary">検索語を変える</button> <a href="explore.html#query">条件をすべて解除</a></div>
       </section>
       
       </div>

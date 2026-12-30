@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/prose.css?v=20261113-phase4">
   <link rel="stylesheet" href="css/pages/board-response-updates.css">
   <link rel="stylesheet" href="assets/legacy-theme.css">
-  <script defer src="assets/app.js?v=20261230-map47"></script><script defer src="assets/legacy.js"></script>
+  <script defer src="assets/app.js?v=1230routes"></script><script defer src="assets/legacy.js"></script>
   <link rel="stylesheet" href="css/components/participation-entry.css?v=20261114">
 
 
@@ -132,8 +132,8 @@
 </div>
 
 </div></div></section>
-<div class="container response-archive-front"><section aria-labelledby="response-entry-title" class="response-direct-entry"><h2 id="response-entry-title">回答を探す</h2><form id="board-response-search" role="search"><label>自治体・部署・回答内容・論点<input id="board-query" placeholder="厚木市、委任、61条…" type="search"/></label><label>論点<select id="board-topic"><option value="">すべて</option><option>PTA組織不存在</option><option>みなし加入</option><option>会費徴収・委任</option><option>個人情報・名簿</option><option>個人情報保護法61条（検討論点）</option><option>個人情報保護法69条（検討論点）</option><option>入会意思確認</option><option>委任・校務性</option><option>学校施設利用</option><option>学校資源・連絡手段</option><option>対応状況</option><option>教委指導・是正</option><option>教職員関与</option><option>職専免・兼職</option></select></label><label>回答状況<select id="board-status"><option value="">すべて</option><option>旧サイト収録分</option><option>従来公開本文</option><option>追加公開本文</option><option>一部回答・追加回答予定</option><option>問合せ先案内</option><option>回答準備・検討中</option><option>担当課案内</option><option>方針・計画回答</option><option>是正回答</option><option>正式回答</option><option>確認・調査中</option><option>確認済み回答</option><option>組織なし回答</option><option>資料本文未確認</option><option>追加正式回答</option></select></label><button type="reset">条件を解除</button></form>
-<p id="board-query-status" role="status">追補73件・従来公開本文72件・追加公開本文8件（西宮市の個別ページを含む）を掲載しています。</p><p id="board-full-response-results" hidden></p><p hidden="" id="board-query-empty">一致する記録はありません。検索語や条件を変更してください。</p><nav class="response-archive-links" aria-label="回答資料の索引"><a href="#response-bodies">全国72件の回答全文へ</a><a href="#municipality-index">自治体別索引</a><a href="#membership-replies">加入意思と徴収の6件</a><a href="#response-updates">2026年10月の追補67件</a><a href="#data-download">公開データ</a></nav></section>
+<div class="container response-archive-front"><section aria-labelledby="response-entry-title" class="response-direct-entry"><h2 id="response-entry-title">回答を探す</h2><form id="board-response-search" role="search"><label>自治体・部署・回答内容・論点<input id="board-query" placeholder="例：横浜市 会費" type="search"/></label><label>論点<select id="board-topic"><option value="">すべて</option><option>PTA組織不存在</option><option>みなし加入</option><option>会費徴収・委任</option><option>個人情報・名簿</option><option>個人情報保護法61条（検討論点）</option><option>個人情報保護法69条（検討論点）</option><option>入会意思確認</option><option>委任・校務性</option><option>学校施設利用</option><option>学校資源・連絡手段</option><option>対応状況</option><option>教委指導・是正</option><option>教職員関与</option><option>職専免・兼職</option></select></label><label>回答状況<select id="board-status"><option value="">すべて</option><option>旧サイト収録分</option><option>従来公開本文</option><option>追加公開本文</option><option>一部回答・追加回答予定</option><option>問合せ先案内</option><option>回答準備・検討中</option><option>担当課案内</option><option>方針・計画回答</option><option>是正回答</option><option>正式回答</option><option>確認・調査中</option><option>確認済み回答</option><option>組織なし回答</option><option>資料本文未確認</option><option>追加正式回答</option></select></label><button type="reset">条件を解除</button></form>
+<p id="board-query-status" role="status">追補73件・従来公開本文72件・追加公開本文8件（西宮市の個別ページを含む）を掲載しています。</p><p id="board-full-response-results" hidden></p><p hidden="" id="board-query-empty">一致する記録はありません。<button id="board-retry" type="button">条件を解除して再検索</button>　<a href="explore.html#query">学校資料・論考も探す</a></p><nav class="response-archive-links" aria-label="回答資料の索引"><a href="#response-bodies">全国72件の回答全文へ</a><a href="#municipality-index">自治体別索引</a><a href="#membership-replies">加入意思と徴収の6件</a><a href="#response-updates">2026年10月の追補67件</a><a href="#data-download">公開データ</a></nav></section>
 <section class="list-map-block map-index-map" id="response-map-section" aria-label="教育委員会の回答を地域から探す">
   <div class="map-index-heading">
     <div><p class="map-index-kicker">NATIONAL RESPONSES / 自治体別索引</p><h2>教育委員会の回答を地域から探す</h2></div>
@@ -5459,6 +5459,6 @@ PTA適正化推進委員会日頃より当町教育行政に対しまして、�
 <script src="data/board-responses-index.js"></script>
 <script src="data/board-responses-permalinks.js"></script>
 <script src="js/board-responses.js"></script>
-<script src="js/board-response-search.js"></script>
+<script src="js/board-response-search.js?v=1230routes"></script>
 </body>
 </html>

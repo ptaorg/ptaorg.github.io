@@ -15,11 +15,13 @@
     function update() {
       const q = norm(query.value), t = topic.value, s = status.value;
       const active = !!(q || t || s);
+      const terms=query.value.trim().split(/\s+/).map(norm);
+      const matches=text=>{const value=norm(text);return terms.every(term=>value.includes(term));};
       let newer = 0, legacy = 0, fullCount = 0;
       const fullMatches = [];
       for (const article of full) {
         const tags = JSON.parse(article.dataset.topics || '[]');
-        article.hidden = !!((q && !norm(article.textContent).includes(q)) || (t && !tags.includes(t)) || (s && s !== '追加公開本文'));
+        article.hidden = !!((q && !matches(article.textContent)) || (t && !tags.includes(t)) || (s && s !== '追加公開本文'));
         if (!article.hidden) { fullCount++; fullMatches.push(article); }
         if (article.dataset.resultUrl) article.hidden = true;
       }
@@ -36,7 +38,7 @@
       }
       for (const article of supplement) {
         const topics = JSON.parse(article.dataset.topics);
-        article.hidden = !!((q && !norm(article.textContent).includes(q)) || (t && !topics.includes(t)) || (s && article.dataset.status !== s));
+        article.hidden = !!((q && !matches(article.textContent)) || (t && !topics.includes(t)) || (s && article.dataset.status !== s));
         if (!article.hidden) {
           newer++;
           if (active && resultLinks) {
@@ -50,7 +52,7 @@
       oldItems.forEach((article, i) => {
         const d = old.find(d => String(d.no) === article.id.replace('ans-', '')) || old[i] || {}, m = municipalities.find(m => m.municipality === d.municipality) || {};
         const tags = (m.usefulTags || []).map(t => t.label);
-        article.hidden = !!((q && !norm([d.municipality,d.prefecture,d.body,...tags].join(' ')).includes(q)) || (t && !tags.includes(t)) || (s && s !== '従来公開本文'));
+        article.hidden = !!((q && !matches([d.municipality,d.prefecture,d.body,...tags].join(' '))) || (t && !tags.includes(t)) || (s && s !== '従来公開本文'));
         if (!article.hidden) {
           legacy++; shownNames.add(d.municipality);
           if (active && resultLinks) {
@@ -84,6 +86,7 @@
     });
     // The older municipality field delegates to the shared query rather than filtering a second, inconsistent result set.
     if (oldSearch) oldSearch.addEventListener('input', () => { query.value = oldSearch.value; update(); });
+    document.getElementById('board-retry')?.addEventListener('click',()=>{form.reset();query.focus();});
     update();
   }
   document.addEventListener('DOMContentLoaded', init);
