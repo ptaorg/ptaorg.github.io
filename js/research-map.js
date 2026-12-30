@@ -330,8 +330,8 @@
           keyboard: true,
           title: group.map(m => m.prefecture + " " + m.name).join("、"),
         }).addTo(layer).bindPopup(box);
+        marker.on("click", () => selectFeature(group[0]));
         marker.on("click", () => {
-          selectFeature(group[0]);
           if(typeof window.gtag==="function")window.gtag("event","pta_city_select",{content_category:"map"});
         });
         const element = marker.getElement();

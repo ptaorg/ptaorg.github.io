@@ -37,7 +37,7 @@ return `<section class="research-introduction" aria-labelledby="research-introdu
 <form id="research-filters" role="search" aria-label="調べたい自治体を探す">
  <div class="research-search-simple">
   <label class="research-search-query">自治体名・学校名から探す<input id="research-query" type="search" placeholder="例：大崎市、横浜市、学校名" autocomplete="off"></label>
-  ${option("research-prefecture","都道府県",[...new Set(regions.map(m=>m.prefecture))])}
+  ${option("research-prefecture","都道府県",["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"])}
   <button type="reset" class="research-reset">条件を解除</button>
  </div>
  <details class="research-search-advanced" id="research-advanced"><summary>詳しい条件で探す</summary><div class="research-search-extra">${advanced}</div></details>
@@ -68,7 +68,7 @@ return `<section class="research-introduction" aria-labelledby="research-introdu
 <p class="research-map-disclaimer">地図は自治体の代表位置を示し、学校所在地や違反件数・重大度を示すものではありません。現在の掲載は調査中の地域も含み、全国全自治体を網羅するものではありません。</p>
 <section id="research-results" aria-labelledby="research-results-title">
  <div class="research-list-heading"><h2 id="research-results-title">自治体の評価・資料を見る</h2><p>資料を確認した自治体から掲載しています。詳しい学校資料は個別のページで確認できます。</p></div>
- <p hidden id="research-empty">一致する自治体がありません。自治体名の一部で検索するか、条件を解除してください。</p>
+ <p hidden id="research-empty">一致する自治体がありません。自治体名の一部で検索するか、条件を解除してください。 <a hidden id="research-related-pref" href="explore.html">関連資料を検索</a></p>
  <p id="research-query-scope" class="research-scope"></p>
  <div class="research-region-grid research-region-featured">${featured.map(regionCard).join("")}</div>
  ${remaining.length?`<details class="research-more" id="research-more-regions"><summary>そのほかの自治体・地域を表示（${remaining.length}地域）</summary><div class="research-region-grid research-region-remaining">${remaining.map(regionCard).join("")}</div></details>`:""}
