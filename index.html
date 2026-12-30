@@ -7,8 +7,8 @@
   <title>PTA適正化推進委員会｜学校とPTAの関係を法令と資料から検証する</title>
   <meta name="description" content="PTAは学校とは別の任意加入団体です。会費、個人情報、教職員の関与について、全国の行政回答と公文書から制度と実務を検証します。">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261114-readable"><script defer src="assets/app.js?v=20261230-map47"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=20261114-readable"><script defer src="assets/app.js?v=20261230-front1"></script>
 
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D18ZSSLMH"></script>
@@ -262,7 +262,8 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
 .city-jump label{font-weight:600;color:#163745}.city-jump select,.city-jump button{font:inherit;border-radius:4px;padding:8px 14px;min-height:46px}.city-jump select{background:white;color:#193743;border:1px solid #879b9c;flex:1;min-width:0}.city-jump button{color:white;background:#115952;border:0;cursor:pointer}
 #map .pref-grid a.pref{min-height:44px;display:flex;align-items:center;justify-content:center}
 @media(max-width:650px){#map .city-jump label{width:100%}#map .city-jump{gap:8px}#map .pref-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head>
+</style><link rel="stylesheet" href="assets/home.css?v=1230a">
+</head>
 <body data-page="home" data-section="">
   <a class="skip-link" href="#main">本文へ移動</a>
 <!-- chrome:header -->
@@ -343,33 +344,33 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
   <main id="main" data-home-phase="2">
 
 
+<div class="front-zone" data-zone="search">
 <section class="hero">
-      <div class="hero-photo" aria-hidden="true"><img src="assets/img/hero-building.webp" alt="" width="666" height="382" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/slides/1.jpg'"></div>
       <div class="container hero-inner">
         <span class="hero-rule" aria-hidden="true"></span>
         <h1>PTAは、学校とは別の<br>任意加入団体です。</h1>
         <p class="hero-lead">学校とPTAの境界を、全国の教育委員会の回答と公文書から検証しています。</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="board-responses.html">教育委員会の回答を読む</a>
-          <a class="hero-guide-link" href="guide-parent.html">保護者向けガイド</a>
-        </div>
       </div>
     </section>
-
-
-<div class="container hero-search-shell"><div class="home-search"><nav class="section-jumps" aria-label="ページ内目次"><a href="#map-title">全国の調査</a><a href="#issues-title">論点別</a><a href="#practical-title">書式・照会</a></nav><form class="search-panel" action="explore.html#result-title" method="get" role="search" data-search-panel>
+<div class="container hero-search-shell"><div class="home-search"><form class="search-panel" action="explore.html#result-title" method="get" role="search" data-search-panel>
         <div class="search-panel-title"><svg aria-hidden="true"><use href="#i-search"/></svg><div><h2 class="home-search-heading">資料・記録を検索する</h2><p>行政回答の本文、自治体・学校資料を横断検索。</p></div></div>
         <div class="search-panel-body">
-          <div class="search-field"><label class="sr-only" for="home-q">キーワード</label><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="home-q" name="q" placeholder="例：横浜市、学校徴収、個人情報、教育委員会回答" autocomplete="off"><button type="submit">検索</button></div>
+          <div class="search-field"><label class="sr-only" for="home-q">キーワード</label><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="home-q" name="q" placeholder="学校名・自治体名など" autocomplete="off"><button type="submit">検索</button></div>
           <div class="search-filters">
             <label>資料種別<select name="tab"><option value="">すべての資料</option><option value="municipality">自治体の調査</option><option value="school">学校の資料</option><option value="response">教育委員会の回答</option><option value="page">解説・論考ページ</option></select></label>
             <label>対象地域<select name="pref" data-pref-select><option value="">全国</option></select></label>
             <label>論点<select name="topic" data-topic-select><option value="">すべて</option></select></label>
           </div>
         </div>
-        <div class="search-panel-side"><a href="explore.html">詳細検索<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#map">日本地図から探す<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+        <div class="search-panel-side"><a href="explore.html">詳細検索<svg aria-hidden="true"><use href="#i-chevron"/></svg></a><a href="#practical-title">書式・照会</a><a href="#roles">立場別ガイド<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
       </form></div></div>
-
+<nav class="front-links" aria-label="目的から探す">
+<a href="#map-title">学校・自治体を探す</a>
+<a href="board-responses.html">教育委員会の回答を読む</a>
+<a href="#issues-title">PTAの問題を知る</a>
+</nav>
+</div>
+<div class="front-zone" data-zone="map">
 
 <span id="hc-evidence-title" class="sr-only">根拠資料の確認</span><span id="regions-title" class="sr-only">自治体別の研究記録</span>
 <section class="block" id="map" aria-labelledby="map-title">
@@ -377,13 +378,13 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
         <div class="block-head"><h2 id="map-title">全国の調査</h2><a class="more-link" href="research-map.html">全国調査マップを開く<svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
         
 
-<p class="home-map-path">自治体の総合評価、制度の特徴、学校別評価を地図から探せます。</p>
+<p class="home-map-path"><a href="#pref-list">都道府県の一覧</a>と地図から自治体の調査結果と学校別評価を探せます。</p>
 <form class="city-jump" action="research-map.html"><label for="city-jump-select">自治体から直接開く</label><select id="city-jump-select" required><option value="">自治体・地域を選択</option><option value="/research/osaki.html">宮城県　大崎市</option><option value="municipality.html?id=catalog-sendai">宮城県　仙台市</option><option value="municipality.html?id=archive-iwaki">福島県　いわき市</option><option value="/research/kawaguchi.html">埼玉県　川口市</option><option value="municipality.html?id=archive-kuki">埼玉県　久喜市</option><option value="municipality.html?id=catalog-saitama">埼玉県</option><option value="municipality.html?id=archive-ota">東京都　大田区</option><option value="/research/kawasaki.html">神奈川県　川崎市</option><option value="/research/yokohama.html">神奈川県　横浜市</option><option value="/research/atsugi.html">神奈川県　厚木市</option><option value="municipality.html?id=archive-sagamihara">神奈川県　相模原市</option><option value="municipality.html?id=catalog-kanagawa">神奈川県</option><option value="/yamato-28.html">神奈川県　大和市</option><option value="municipality.html?id=archive-imizu">富山県　射水市</option><option value="/research/kakamigahara.html">岐阜県　各務原市</option><option value="/research/shizuoka.html">静岡県</option><option value="municipality.html?id=archive-toyohashi">愛知県　豊橋市</option><option value="municipality.html?id=catalog-nagakute">愛知県　長久手市</option><option value="municipality.html?id=catalog-fuso">愛知県　扶桑町</option><option value="/research/ichinomiya.html">愛知県　一宮市</option><option value="/research/shiga.html">滋賀県</option><option value="municipality.html?id=archive-hikone">滋賀県　彦根市</option><option value="/koka-27.html">滋賀県　甲賀市</option><option value="municipality.html?id=archive-kameoka">京都府　亀岡市</option><option value="/research/osaka.html">大阪府　大阪市</option><option value="municipality.html?id=archive-daito">大阪府　大東市</option><option value="municipality.html?id=archive-hirakata">大阪府　枚方市</option><option value="municipality.html?id=catalog-ibaraki">大阪府　茨木市</option><option value="/research/hyogo.html">兵庫県</option><option value="/research/nishinomiya.html">兵庫県　西宮市</option><option value="/research/hiroshima.html">広島県　広島市</option><option value="/research/matsuyama.html">愛媛県　松山市</option><option value="/kagoshima-106.html">鹿児島県　鹿児島市</option></select><button type="submit">開く</button></form><div class="map-layout">
           <figure class="map-figure">
             <div class="japan-map" data-japan-map role="img" aria-label="公開索引のある都道府県を示した日本地図"></div>
             <figcaption><span class="legend-swatch" aria-hidden="true"></span>公開索引のある都道府県　<span class="legend-pin" aria-hidden="true"></span>自治体の調査　<span class="legend-pin resp" aria-hidden="true"></span>教育委員会の回答　<span class="map-hint">地図または都道府県の一覧から都道府県を選択</span></figcaption>
           </figure>
-          <div class="pref-picker">
+          <div class="pref-picker" id="pref-list">
             <h3>都道府県から探す</h3>
             <div class="pref-grid" data-pref-grid></div>
             <p class="pref-note" data-pref-note></p>
@@ -391,6 +392,15 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
         </div>
       
 </div></section>
+<aside class="home-feature-stats" aria-label="公開データの状況"><h2>公開データの状況</h2><!-- phase2:stats:start -->
+<dl class="home-source-stats">
+<div><dt>自治体・地域別の調査索引</dt><dd><strong>33</strong><span>地域</span></dd></div>
+<div><dt>学校別資料の検索対象</dt><dd><strong>703</strong><span>校</span></dd></div>
+<div><dt>教育委員会の公開回答</dt><dd><strong>80</strong><span>件</span></dd></div>
+<div><dt>論考・分析の登録</dt><dd><strong>34</strong><span>本</span></dd></div>
+</dl><p class="home-source-note">公開索引に登録された件数です。学校別目録には原本画像やPDFを掲載していないページも含まれます。</p>
+<!-- phase2:stats:end --></aside></div>
+<div class="front-zone" data-zone="decisions">
 <section class="muni-alerts" aria-label="重要な自治体行政回答">
 <div class="container muni-alerts-inner">
 <div class="muni-alert-eyebrow"><span>注目</span> 教育委員会の重要回答</div>
@@ -414,6 +424,7 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
 <a class="muni-alert-link muni-alert-primary" href="nishinomiya-pta-privacy-20261119.html" aria-label="西宮市教育委員会のPTA運営指針と個人情報提供の分析を読む">指針と分析を見る <span aria-hidden="true">→</span></a><a class="muni-alert-link" href="board-responses/nishinomiya-20261019.html">正式回答32ページ</a><a class="muni-alert-link" href="board-responses/nishinomiya-20261020-materials.html">関連資料5点・12ページ</a>
 </article>
 </div></section>
+<details class="front-fold"><summary>調査分野と公開資料</summary>
 <nav class="container home-resource-nav" aria-label="資料の種類から探す">
 <a href="research-index.html"><svg aria-hidden="true"><use href="#i-chart"/></svg><span><strong>全国調査</strong><small>全国の制度・運用を比較</small></span><span aria-hidden="true">›</span></a>
 <a href="explore.html?tab=school"><svg aria-hidden="true"><use href="#i-folder"/></svg><span><strong>自治体・学校の資料</strong><small>条例・規則・決算・学校資料</small></span><span aria-hidden="true">›</span></a>
@@ -422,14 +433,6 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
 <a href="journal.html"><svg aria-hidden="true"><use href="#i-book"/></svg><span><strong>論考</strong><small>制度の成り立ち・課題と提言</small></span><span aria-hidden="true">›</span></a>
 </nav>
 
-<span id="audience-gateway" class="sr-only">立場別の案内</span>
-<nav id="roles" class="container audience-entry" aria-label="立場別の入口">
-      <a href="guide-parent.html"><strong>保護者の方</strong><span>加入・退会・会費を確認する →</span></a>
-      <a href="guide-pta.html"><strong>PTA役員の方</strong><span>会員管理・会計・運営を見直す →</span></a>
-      <a href="guide-board.html"><strong>学校・教育委員会の方</strong><span>学校の事務・権限を確認する →</span></a>
-    </nav>
-
-
 <section class="container home-feature-layout" aria-label="注目の調査と公開資料">
 <div class="home-feature-main"><h2>注目の調査・研究</h2>
 <p><strong>大崎市25校・全校評価公開（2026年11月15日）</strong>　<a href="research/osaki.html">大崎市の総合評価と全25校の学校別評価</a> ／ <a href="research/osaki-documents.html">入会申込書・退会届・同意書など10種類250記録の存否一覧</a> ／ <a href="research/osaki-membership-causation.html">加入意思と会費請求原因の検証</a> ／ <a href="archive/osaki/tajiri-jhs/">田尻中学校の詳細</a></p>
@@ -437,20 +440,17 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
 <a class="home-feature-article" href="journal/matsuyama-pta-fee-sorting-account-report-20261111.html">
 <img src="assets/img/research-book.webp" alt="資料と文献のイメージ" loading="lazy" width="384" height="260">
 <span class="home-feature-copy"><small>調査報告・2026年11月11日</small><strong>松山市のPTA会費公的徴収と「仕分口座」説明変更に関する調査報告</strong><span>PTA会費徴収と学校・自治体の権限を、行政回答と一次資料から検証します。</span><em>調査報告を読む ›</em></span>
-</a></div><aside class="home-feature-stats" aria-label="公開データの状況"><h2>公開データの状況</h2><!-- phase2:stats:start -->
-<dl class="home-source-stats">
-<div><dt>自治体・地域別の調査索引</dt><dd><strong>33</strong><span>地域</span></dd></div>
-<div><dt>学校別資料の検索対象</dt><dd><strong>703</strong><span>校</span></dd></div>
-<div><dt>教育委員会の公開回答</dt><dd><strong>80</strong><span>件</span></dd></div>
-<div><dt>論考・分析の登録</dt><dd><strong>34</strong><span>本</span></dd></div>
-</dl><p class="home-source-note">公開索引に登録された件数です。学校別目録には原本画像やPDFを掲載していないページも含まれます。</p>
-<!-- phase2:stats:end --></aside></section>
+</a></div></section>
+</details>
+</div>
+<div class="front-zone" data-zone="reports">
 <span id="featured-title" class="sr-only">注目の研究</span><span id="core-essays-entry" class="sr-only">制度史の論考</span><span id="core-essays-entry-title" class="sr-only">制度史の論考</span>
 <section class="block home-updates" aria-labelledby="latest-title">
 <div class="container">
-        <div class="block-head"><h2 id="latest-title">最新の論考・更新</h2><a class="more-link" href="journal.html">論考一覧へ →</a></div>
-        <p class="section-lead">当委員会の論考・分析。新規公開と更新を区別して掲載しています。</p>
+        <div class="block-head"><h2 id="latest-title">調査報告と論考</h2><a class="more-link" href="journal.html">論考一覧へ →</a></div>
+
         <ol class="news-list">
+<li><div class="update-meta"><span class="update-kind">調査報告</span><time datetime="2026-12-09">2026-12-09</time></div><h3><a href="/research/kakamigahara.html">各務原市立小中学校25校のPTA調査　第2次統合報告</a></h3></li>
 <!-- phase2:news:start -->
 <li><div class="update-meta"><span class="update-kind">新規公開</span><time datetime="2026-11-19">2026-11-19</time></div><h3><a href="nishinomiya-pta-privacy-20261119.html">西宮市教育委員会のPTA運営指針と学校からの個人情報提供</a></h3></li>
 <li><div class="update-meta"><span class="update-kind">新規公開</span><time datetime="2026-11-19">2026-11-19</time></div><h3><a href="yokohama-pta-fee-20261102.html">「PTAには自由に入れる」。ならば、なぜ学校が会費を集めていたのか――横浜市教育委員会の二つの転換</a></h3></li>
@@ -460,6 +460,7 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
 </ol>
       
 </div></section>
+<details class="front-fold"><summary>各務原市の学校別評価と全国79団体の会費徴収調査</summary>
 <section class="block" aria-labelledby="kakamigahara-research-title">
 <div class="container"><div class="block-head"><h2 id="kakamigahara-research-title">各務原市立小中学校25校のPTA調査</h2><a class="more-link" href="/research/kakamigahara.html">総合調査報告へ →</a></div>
 <p style="color:#a5202a;font-weight:700">重大な教育行政・人権上の問題｜2026年12月9日 第2次統合報告</p>
@@ -473,10 +474,23 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
 <p>全国79団体の行政回答・資料から、「委任」「同意」「学校徴収金規則」など、学校によるPTA会費徴収を説明する根拠を検証。</p>
 <p><a href="pta-fee-collection.html">全国調査の説明と対象一覧を見る →</a></p>
 </div></section>
+</details>
+</div>
+<div class="front-zone" data-zone="guides">
+<h2 class="front-label">立場から探す</h2><span id="audience-gateway" class="sr-only">立場別の案内</span>
+<nav id="roles" class="container audience-entry" aria-label="立場別の入口">
+      <a href="guide-parent.html"><strong>保護者の方</strong><span>加入・退会・会費を確認する →</span></a>
+      <a href="guide-pta.html"><strong>PTA役員の方</strong><span>会員管理・会計・運営を見直す →</span></a>
+      <a href="guide-board.html"><strong>学校・教育委員会の方</strong><span>学校の事務・権限を確認する →</span></a>
+      <a href="key-materials.html"><strong>議員・報道・研究者の方</strong><span>法令と一次資料を調べる →</span></a>
+    </nav>
+
+
 <section class="block home-issues" aria-labelledby="issues-title">
 <div class="container"><div class="block-head"><h2 id="issues-title">5つの論点から探す</h2></div><p class="hc-section-lead">任意加入、会費、個人情報、教職員関与、学校資源の問題は別々の問題ではありません。学校とPTAという別主体の境界が曖昧なまま運用されることで、五つの論点が連鎖して生じます。</p>
 <div class="hc-issue-list"><a href="membership.html"><strong>1</strong><svg aria-hidden="true" class="hc-icon hc-issue-icon"><use href="assets/icons/home-symbols.svg#membership"></use></svg><span class="hc-issue-copy"><b>入会手続</b>本人の加入申込みを確認できるか</span></a><a href="fee-collection.html"><strong>2</strong><svg aria-hidden="true" class="hc-icon hc-issue-icon"><use href="assets/icons/home-symbols.svg#fee"></use></svg><span class="hc-issue-copy"><b>会費徴収</b>PTA会費と学校徴収金が分かれているか</span></a><a href="privacy.html"><strong>3</strong><svg aria-hidden="true" class="hc-icon hc-issue-icon"><use href="assets/icons/home-symbols.svg#privacy"></use></svg><span class="hc-issue-copy"><b>個人情報</b>取得元、利用目的、提供先が説明されているか</span></a><a href="personnel.html"><strong>4</strong><svg aria-hidden="true" class="hc-icon hc-issue-icon"><use href="assets/icons/home-symbols.svg#staff"></use></svg><span class="hc-issue-copy"><b>教職員の関与</b>勤務時間中のPTA事務に根拠があるか</span></a><a href="facilities.html"><strong>5</strong><svg aria-hidden="true" class="hc-icon hc-issue-icon"><use href="assets/icons/home-symbols.svg#facility"></use></svg><span class="hc-issue-copy"><b>学校施設・媒体</b>学校の資源とPTA内部事務が分離されているか</span></a></div>
 </div></section>
+<details class="front-fold"><summary>学校とPTAの境界・入会の意思確認</summary>
 <section class="home-section home-boundary" id="boundary" aria-labelledby="boundary-title"><div class="container">
 <span id="hc-title" class="sr-only">学校とPTAの境界</span>
 <h2 id="boundary-title">学校への在籍とPTA加入は、別々の関係</h2>
@@ -493,18 +507,26 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
 <a href="pta-school-processing.html">PTA内部事務を学校が扱う法的根拠</a><a href="pta-membership-optin.html">PTA加入の明示的な意思確認</a>
 </nav></div></section>
 
+</details>
+<details class="front-fold"><summary>照会書式・運営点検・実務ガイド</summary>
 <section class="home-section home-practical" id="practical" aria-labelledby="practical-title"><div class="container">
 <h2 id="practical-title">実務で確かめる・照会する</h2>
 <div class="home-practical-grid"><section class="hc-section hc-tools"><div class="home-wrap"><h3>確認した後に使えるもの</h3><div class="hc-tool-grid"><a href="audit/index.html">運営チェックリスト<span>立場別の設問に沿って確認 →</span></a><a href="guide-parent.html#pdf-dl">PTA加入記録等照会書<span>申込み・承諾・会費の根拠を確認 →</span></a><a href="forms/pta-kyouiku-iinkai-shokaisho.html">教育委員会宛て照会書<span>学校側の関与を文書で確認 →</span></a><a href="evidence-checklist.html">証拠整理表<span>事実・資料・未確認点を整理 →</span></a></div></div></section>
 <section aria-labelledby="quick-check-title" class="hc-section hc-checks"><div class="home-wrap"><aside class="hc-quick-check"><p class="hc-quick-label">実務確認</p><h3 id="quick-check-title">まず、4つだけ確認</h3><ul><li>入会の意思確認がある？</li><li>PTA会費は学校徴収金・学校口座から分離されている？</li><li>学校の名簿・口座情報・連絡ツールをPTA内部事務に使っていない？</li><li>PTAの会員管理・会計をPTA自身が担っている？</li></ul><a href="audit/index.html"><span><small>初めての方へ</small>3分セルフチェック</span><span>立場を選んでチェックする <span aria-hidden="true">→</span></span></a><p><a href="guide-parent.html#parent-selfcheck">保護者向け30秒チェックはこちら</a></p></aside></div></section></div>
 </div></section>
 
+</details>
+<details class="front-fold"><summary>事件・被害申告・行政相談の記録</summary>
 <section class="container home-national-feature" aria-labelledby="pta-case-archive-title">
 <div><p class="research-kicker">全国事例記録｜2026年12月15日</p>
 <h2 id="pta-case-archive-title">PTAをめぐる事件・被害申告・行政相談</h2>
 <p>役員の重責による体調不良、退会妨害、子どもへの不利益、会費・個人情報の問題、横領事件。自治体の公式回答と報道を、概要・対応・原資料URLとともに掲載します。初回33項目。</p>
 <p><a href="pta-case-archive.html">全国事例アーカイブを読む →</a></p></div></section>
 
+</details>
+</div>
+<div class="front-zone" data-zone="about">
+<h2 class="front-label"><a href="about.html">PTA適正化推進委員会について →</a></h2><details class="front-fold"><summary>刊行書籍と試し読み</summary>
 <section class="block home-publications" id="publications" aria-labelledby="publications-title">
   <div class="container">
     <div class="block-head"><h2 id="publications-title">刊行書籍</h2></div>
@@ -529,7 +551,9 @@ body[data-page="home"] .muni-alert-card .muni-alert-primary{width:100%;max-width
   </div>
 </section>
 
+</details>
 <section class="participation-entry" aria-labelledby="participation-pathway-title"><div class="participation-entry-inner"><div><h2 id="participation-pathway-title">学校やPTAに関する資料をお持ちですか</h2><p>配布された文書、会費徴収のお知らせ、教育委員会からの回答などをお寄せください。調査・公開活動を支える方法も、同じページでご案内しています。</p></div><a href="contact.html">情報提供・相談・活動支援の窓口へ</a></div></section>
+</div>
 </main>
 <!-- chrome:footer -->
 <footer class="site-footer">

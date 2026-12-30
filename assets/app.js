@@ -206,6 +206,14 @@
     if(grid){grid.innerHTML=PREFS.map(p=>`<a class="pref ${active.includes(p)?"is-active":""}" href="${prefLink(p)}" title="${esc(p)}：${count(p)}地域">${esc(p)}</a>`).join('');}
     const note=document.querySelector('[data-pref-note]');if(note)note.textContent=`公開索引のある都道府県：${active.length}／47`;
     if(!box)return;
+    if('IntersectionObserver' in window){
+      await new Promise(resolve=>{
+        const observer=new IntersectionObserver(entries=>{
+          if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();resolve();}
+        },{rootMargin:'40px'});
+        observer.observe(box);
+      });
+    }
     try{
       box.innerHTML=await getSvg();
       box.querySelectorAll('.prefecture').forEach(g=>{
@@ -217,26 +225,26 @@
       });
       const svg=box.querySelector('svg');const pins=await getPins();
       for(const r of data.responses.responses||[]){const xy=pins.responses[String(r.no)];if(xy)addPin(svg,xy[0],xy[1],4.2,'map-pin-resp',`${r.municipality}：教育委員会の回答`,safeSourceLink(r.url));}
-      for(const m of data.map.municipalities){if(["archive-koka","catalog-kagoshima","records-yamato"].includes(m.id))continue;const xy=pins.regions[m.id]||pins.prefs[m.prefecture];if(xy)addPin(svg,xy[0],xy[1],5.2,'map-pin',`${m.name}：自治体の調査${(m.schools||[]).length?`・学校資料${m.schools.length}校`:''}`,regionLink(m.id));}
+      for(const m of data.map.municipalities){if(["archive-koka","catalog-kagoshima","records-yamato"].includes(m.id))continue;const xy=pins.regions[m.id]||pins.prefs[m.prefecture];if(xy)addPin(svg,xy[0],xy[1],5.2,'map-pin',`${m.name}：自治体の調査${m.schoolCount?`・学校資料${m.schoolCount}校`:''}`,regionLink(m.id));}
       for(const [x,y,name,url] of [[573,687,"大和市 28校","yamato-28.html"],[415,699,"甲賀市 27校","koka-27.html"],[109,883,"鹿児島市 106校","kagoshima-106.html"]])addPin(svg,x,y,4,"map-pin",name,url);
     }catch(e){box.textContent='地図を読み込めませんでした。右の一覧から選択できます。';}
   }
-  function renderHome(){
-    renderMap();
-    const list=document.querySelector('[data-region-list]');
-    if(list){
-      const ranked=[...data.map.municipalities].sort((a,b)=>(b.summary?1:0)-(a.summary?1:0)||(b.schools||[]).length-(a.schools||[]).length).slice(0,8);
-      list.innerHTML=ranked.map(m=>{const sub=(m.themes||[]).slice(0,3).join('・')||`学校別資料 ${(m.schools||[]).length}校`;return `<li><a href="${regionLink(m.id)}"><strong>${esc(m.name)}</strong><span>${esc(sub)}</span>${icon('chevron')}</a></li>`;}).join('');
-    }
-    const news=document.querySelector('[data-journal-list]');
-    if(news){
-      const date=a=>a.modified||a.published||'';
-      const items=[...(data.journal.articles||[])].sort((a,b)=>date(b).localeCompare(date(a))).slice(0,3);
-      news.innerHTML=items.length?items.map(a=>{
-        const updated=!!(a.modified&&a.published&&a.modified>a.published);
-        return `<li><div class="update-meta"><span class="label label-analysis">当委員会の論考</span><span class="update-kind">${updated?'更新':'新規公開'}</span><time datetime="${esc(date(a))}">${esc(date(a))}</time></div><h3><a href="${esc(safeSourceLink(a.url))}">${esc(a.title)}</a></h3>${a.description?`<p>${esc(a.description)}</p>`:''}</li>`;
-      }).join(''):'<li>論考データを読み込めませんでした。論考一覧をご覧ください。</li>';
-    }
+  async function renderHome(){
+    const reveal=()=>{
+      const target=document.getElementById(location.hash.slice(1));
+      if(!target)return;
+      let changed=false;
+      for(let parent=target.parentElement;parent;parent=parent.parentElement){
+        if(parent.tagName==='DETAILS'&&!parent.open){parent.open=true;changed=true;}
+      }
+      if(changed)requestAnimationFrame(()=>target.scrollIntoView());
+    };
+    window.addEventListener('hashchange',reveal);
+    reveal();
+    try{data=await loadJSON('data/home-index.json');}
+    catch{data=await loadData();}
+    fillSelects();
+    await renderMap();
   }
 
   /* ---------- explore ---------- */
@@ -486,8 +494,9 @@
     if(document.body.dataset.page==='legacy'){document.querySelectorAll('[data-map]').forEach(renderMapEl);tocSpy();
       if(document.querySelector('[data-list-map]')){try{data=await loadData();await renderListMaps();}catch(e){console.error(e);}}
       return;}
+    if(document.body.dataset.page==='home'){await renderHome();return;}
     try{data=await loadData();fillSelects();writeCounts();const p=document.body.dataset.page;
-      if(p==='home')renderHome();if(p==='explore')renderExplorer();if(p==='municipality')renderMunicipality();if(p==='school')renderSchool();
+      if(p==='explore')renderExplorer();if(p==='municipality')renderMunicipality();if(p==='school')renderSchool();
     }catch(e){console.error('Failed to load public site data:',e);const t=document.getElementById('data-note')||document.getElementById('municipality-root')||document.getElementById('school-root');if(t)t.textContent='データを読み込めませんでした。HTTPサーバー経由で開いてください。';}
   }
   if(typeof module!=='undefined'&&module.exports)module.exports={normalize,TOPICS,PREFS,safeSourceLink,localLink,fmtDate,matchedRecordsFactory:(map,responses,query,journal={articles:[]})=>{data={map,responses,journal};return matchedRecords(query);}};
