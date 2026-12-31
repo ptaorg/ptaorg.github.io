@@ -182,7 +182,7 @@
 <section class="pfc-muted" id="japan-map" aria-labelledby="pfc-map-heading"><div class="pfc-wrap">
 <h2 class="pfc-section-title" id="pfc-map-heading">日本地図から探す</h2>
 <p>地図で都道府県を選ぶと、該当する調査対象が表示されます。<strong>色は抽出件数を示すもので、違法性の評価ではありません。</strong></p>
-<div class="pfc-maptools"><label for="pfc-pref"><strong>都道府県</strong></label><select id="pfc-pref"><option value="">全国79団体</option></select><button id="pfc-map-clear" type="button">全国表示に戻す</button></div>
+<div class="pfc-maptools"><label for="pfc-pref"><strong>都道府県</strong></label><select id="pfc-pref"><option value="">全国79団体</option></select><button id="pfc-map-clear" type="button">全国表示に戻す</button><button type="button" id="pfc-zoom" aria-controls="pfc-map-svg" aria-pressed="false">地図を拡大</button></div>
 <div class="pfc-mapbox"><div><div class="pfc-mapview"><svg id="pfc-map-svg" class="geolonia-svg-map" aria-label="日本の47都道府県" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
   <title>Japanese Prefectures</title>
   <desc>Created by Geolonia (https://geolonia.com/).</desc>
@@ -505,6 +505,27 @@ for(const name of names){
 }
 for(const [g,p] of areas){g.style.fill=p.name===selected?'#d49c32':color(p.count);g.style.stroke=p.name===selected?'#926414':'#4c6675';g.style.strokeWidth=p.name===selected?'2.8':'1.1';g.setAttribute('aria-pressed',String(p.name===selected))}
 }
+const zoom=document.getElementById('pfc-zoom');
+const frame=map.parentElement;
+function magnify(enabled){
+  if(enabled){
+    const bounds=map.getBoundingClientRect();
+    frame.style.minWidth="0";frame.parentElement.style.minWidth="0";frame.style.height=frame.offsetHeight+'px';
+    frame.style.overflow='auto';
+    map.style.cssText+=';max-height:none;max-width:none;width:'+Math.max(2000,bounds.width*4)+'px;height:'+Math.max(2000,bounds.width*4)+'px';
+    const focus=areas.find(([,p])=>p.name===selected)?.[0] || map;
+    const r=focus.getBoundingClientRect(),box=frame.getBoundingClientRect();
+    frame.scrollLeft=r.left-box.left+(r.width-frame.clientWidth)/2;
+    frame.scrollTop=r.top-box.top+(r.height-frame.clientHeight)/2;
+  }else{
+    for(const prop of ['max-height','max-width','width','height'])map.style.removeProperty(prop);
+    frame.style.removeProperty('height');frame.style.removeProperty('overflow');
+  }
+  zoom.setAttribute('aria-pressed',String(enabled));
+  zoom.textContent=enabled?'元の大きさに戻す':'地図を拡大';
+}
+zoom.addEventListener('click',()=>magnify(zoom.getAttribute('aria-pressed')!=='true'));
+clear.addEventListener('click',()=>magnify(false));
 function choose(p){selected=p;input.value='';apply();}
 choice.addEventListener('change',()=>choose(choice.value));clear.addEventListener('click',()=>choose(''));
 input.addEventListener('input',apply);

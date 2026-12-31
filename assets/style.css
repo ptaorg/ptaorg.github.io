@@ -1578,3 +1578,6 @@ main nav.next-read a:not(.button) > span > small {
 .source-directory details details {margin-inline-start:1rem}
 .source-directory details div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:0 1rem;padding-bottom:.75rem}
 .source-directory a {display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere;text-underline-offset:.25em}
+body[data-page="explore"] #explore-form .search-panel-side .link-button {
+  min-height:44px;min-width:44px;
+}
