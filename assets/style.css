@@ -1487,7 +1487,7 @@ body[data-page="home"] #boundary .home-boundary-more{
 
 
 /* Reading paths: chapter lists, source pages and municipal reports. */
-@media screen and (max-width: 760px) {
+@media screen {
   body :is(
     nav.os2-breadcrumb, nav.support-breadcrumb, nav[aria-label="パンくず"]:not(.breadcrumb),
     nav.next-read, nav.research-note-links, nav.response-archive-links,
@@ -1511,6 +1511,8 @@ body[data-page="home"] #boundary .home-boundary-more{
     row-gap: 4px;
   }
   body nav.next-read a[href] { display: flex !important; }
+}
+@media screen and (max-width: 760px) {
   .site-header .header-inner .menu-button { min-height: 44px; }
   #main .legacy .form-table {
     width: 100%;
@@ -1526,7 +1528,7 @@ body[data-page="home"] #boundary .home-boundary-more{
   #main .legacy .form-table th { width: 36%; }
 }
 .section-jumps{display:flex;flex-wrap:wrap;gap:0 1.5rem}.section-jumps a{display:inline-flex;align-items:center;min-height:44px}#result-title,#map-title,#issues-title,#practical-title,#results-map-title{scroll-margin-top:110px}
-@media screen and (max-width:760px){
+@media screen {
   body .finding-links a[href], body a[href^="#archive-"] {
     display:inline-flex !important;
     align-items:center;
@@ -1538,4 +1540,11 @@ body[data-page="home"] #boundary .home-boundary-more{
     overflow-wrap:anywhere;
   }
   .finding-links {flex-wrap:wrap}
+}
+
+@media screen {
+  :is(a,button,input,select,summary,textarea):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
 }

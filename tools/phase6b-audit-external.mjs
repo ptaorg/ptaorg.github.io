@@ -3,20 +3,22 @@
 // 404 is a candidate, not proof that a source or document has been removed.
 import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
-const dirs=['','journal','research'],pages=[];
-for(const dir of dirs)for(const n of fs.readdirSync(path.join(root,dir))){
- const p=path.posix.join(dir,n);
- if(n.endsWith('.html')&&fs.statSync(path.join(root,p)).isFile())pages.push(p);
+const dirs=['public HTML'],pages=[];
+const excluded=fs.readFileSync(path.join(root,'_config.yml'),'utf8').split('defaults:')[0]
+ .split('\n').filter(line=>line.startsWith('  - ')).map(line=>line.trim().slice(2));
+for(const file of fs.readdirSync(root,{recursive:true})){
+ if(!file.endsWith('.html')||file.startsWith('.')||excluded.some(x=>file===x||x.endsWith('/')&&file.startsWith(x)))continue;
+ pages.push(file);
 }
 const safe=u=>{try{const h=u.hostname.toLowerCase();return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password&&h!=='localhost'&&h!=='::1'&&h!=='0.0.0.0'&&!h.endsWith('.localhost')&&!h.endsWith('.local')&&!h.endsWith('.internal')&&!h.startsWith('127.')&&!h.startsWith('10.')&&!h.startsWith('192.168.')&&!/^172\.(1[6-9]|2\d|3[01])\./.test(h)}catch{return false}};
 const redacted=s=>{try{const u=new URL(s);u.hash='';if(u.search)u.search='?query-omitted';return u.href}catch{return s.split('?')[0]}};
 const index=new Map();
 for(const p of pages){
  const html=fs.readFileSync(path.join(root,p),'utf8');
- for(const m of html.matchAll(/<a\b[^>]*\bhref=(["'])(https?:\/\/[^"']+)\1/gi)){
+ for(const m of html.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])(https?:\/\/[^"']+)\1/gi)){
   const original=m[2].replace(/&amp;/g,'&').split('#')[0];
   let parsed;try{parsed=new URL(original)}catch{continue}
-  if(!safe(parsed))continue;
+  if(parsed.hostname==="ptaorg.com"||!safe(parsed))continue;
   if(!index.has(original))index.set(original,{original,display:redacted(original),pages:new Set()});
   index.get(original).pages.add(p);
  }
@@ -63,7 +65,7 @@ const byKind=results.reduce((x,r)=>(x[r.kind]=(x[r.kind]||0)+1,x),{});
 const outdir=path.join(root,'reports');fs.mkdirSync(outdir,{recursive:true});
 const json='phase6b-external-link-status-20261113.json',md='phase6b-external-link-status-20261113.md';
 fs.writeFileSync(path.join(outdir,json),JSON.stringify({checked_on:'2026-11-13',scope:dirs,html_pages:pages.length,unique_urls:urls.length,by_kind:byKind,results},null,2)+'\n');
-const lines=['# フェーズ6B 外部リンクのHTTP検査結果','','確認日：2026年11月13日（GitHub Actions）。対象はルート・journal・researchのHTML '+pages.length+'ページ。外部リンク '+urls.length+'URL（重複除去後）。','','HTTP 404/410は再確認候補であり、原典が削除されたと断定しません。403・429・通信失敗もリンク切れと認定しません。原典の同一性・内容まで検証するものではありません。URLのクエリ文字列は報告から省略しています。','','## HTTP状況（URL数）',''];
+const lines=['# フェーズ6B 外部リンクのHTTP検査結果','','確認日：2026年11月13日（GitHub Actions）。対象は公開HTML '+pages.length+'ページ。外部リンク '+urls.length+'URL（重複除去後）。','','HTTP 404/410は再確認候補であり、原典が削除されたと断定しません。403・429・通信失敗もリンク切れと認定しません。原典の同一性・内容まで検証するものではありません。URLのクエリ文字列は報告から省略しています。','','## HTTP状況（URL数）',''];
 for(const k of Object.keys(byKind).sort())lines.push('- '+k+'：'+byKind[k]);
 lines.push('','## 404・410（再確認候補）','');
 for(const x of results.filter(x=>x.kind==='possible_404'))lines.push('- '+x.status+' '+x.url+' （掲載：'+x.used_on.slice(0,3).join(', ')+'）');

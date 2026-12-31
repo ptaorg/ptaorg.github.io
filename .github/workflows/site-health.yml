@@ -1,0 +1,31 @@
+name: Site health
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/site-health.py', '.github/workflows/site-health.yml']
+  schedule:
+    - cron: '17 20 * * *'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install lxml
+      - name: Check live pages
+        run: |
+          if [[ "${{ github.event_name }}" == push ]]; then sleep 100; fi
+          if [[ "${{ github.event_name }}" == schedule && "$(date -u +%d)" != 01 ]]; then
+            python3 scripts/site-health.py --daily
+          else
+            python3 scripts/site-health.py
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: html-response-times
+          path: health.json
+          retention-days: 40
