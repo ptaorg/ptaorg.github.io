@@ -3,7 +3,7 @@ import concurrent.futures, json, sys, time
 from xml.etree import ElementTree
 from urllib.request import urlopen
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urljoin, urlsplit
 from lxml import html
 
 origin = 'https://ptaorg.com/'
@@ -11,9 +11,25 @@ urls = [e.text for e in ElementTree.parse('sitemap.xml').findall('.//{*}loc')]
 assert urls and all(u.startswith(origin) for u in urls)
 errors = []
 titles = {}
+linked = set()
 for u in urls:
     path = unquote(u[len(origin):]) + ('index.html' if u.endswith('/') else '')
     doc = html.fromstring(Path(path).read_text())
+    graphs = doc.xpath('//script[@type="application/ld+json"]/text()')
+    if not graphs:
+        errors.append([u, 'missing JSON-LD'])
+    for graph in graphs:
+        try:
+            json.loads(graph)
+        except ValueError:
+            errors.append([u, 'invalid JSON-LD'])
+    for href in doc.xpath('//main//a/@href'):
+        target = urlsplit(urljoin(u, href))
+        if target.hostname == 'ptaorg.com':
+            path_only = target.path[:-10] if target.path.endswith("/index.html") else target.path
+            dest = origin + path_only.lstrip("/")
+            if dest != u:
+                linked.add(dest)
     title = doc.xpath('//head/title/text()')
     if len(title) != 1 or not title[0].strip() or title[0] in titles:
         errors.append([u, 'title'])
@@ -26,6 +42,7 @@ for u in urls:
         errors.append([u, 'canonical'])
     if doc.xpath('//img[not(@alt)]'):
         errors.append([u, 'alt'])
+errors.extend([u, 'no incoming main link'] for u in urls if u not in linked)
 print('Metadata and structure', len(urls), 'issues', len(errors), errors[:10])
 if '--offline' in sys.argv:
     sys.exit(bool(errors))

@@ -1562,3 +1562,11 @@ body[data-page="home"] #boundary .home-boundary-more{
 .reading-index a[aria-current],.yf-page nav a[aria-current],.hero-lead a {
   text-decoration:underline;text-underline-offset:.25em;font-weight:700;
 }
+
+/* Topic pages: separate the source label from the destination. */
+main nav.next-read a:not(.button) > span:has(> small) {
+  display:block;max-width:100%;padding-block:.6rem;line-height:1.65;
+}
+main nav.next-read a:not(.button) > span > small {
+  display:block;font-size:.875rem;color:var(--navy);font-weight:400;
+}
