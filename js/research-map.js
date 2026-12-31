@@ -8,7 +8,8 @@
     const eligible = all.filter(s => (!filters.school || s.type === filters.school) &&
       (!filters.publication || s.documents.some(d => d.status === filters.publication)));
     const identityMatch = query && normalize(m.prefecture + m.name).includes(query);
-    const schoolMatches = all.filter(s => [s.name, m.name+s.name, m.name+"立"+s.name, m.prefecture+m.name+s.name, m.prefecture+m.name+"立"+s.name, ...(s.documents || []).map(d => d.title)].some(part => normalize(part).includes(query)));
+    const terms = String(filters.query || "").trim().split(/\s+/).map(normalize);
+    const schoolMatches = all.filter(s => terms.every(term => [s.name, m.name+s.name, m.name+"立"+s.name, m.prefecture+m.name+s.name, m.prefecture+m.name+"立"+s.name, ...(s.documents || []).map(d => d.title)].some(part => normalize(part).includes(term))));
     const { schools, ...region } = m;
     const regionMatch = !query || identityMatch || normalize(JSON.stringify(region)).includes(query);
     // A school/document match narrows the list; a municipality name intentionally keeps all eligible schools.
@@ -40,9 +41,9 @@
       for(const m of data.municipalities){
         const list=links.filter(([p,c])=>m.prefecture===p&&m.name===c);
         if(!list.length)continue;
-        m.catalogUrl="/"+list[0][3].split("#")[0];
+        m.catalogUrl=list[0][3].startsWith("archive/") ? "/explore.html?tab=school&q="+encodeURIComponent(m.name) : "/"+list[0][3].split("#")[0];
         m.cityIndex=true;
-        if(!m.schools.length)m.schools=list.map(([, ,name,url])=>({name,url:"/"+url,type:name.endsWith("小学校")?"小学校":"中学校",documents:[]}));
+        if(!m.schools.length)m.schools=list.map(([, ,name,url])=>({name,url:"/"+url,type:name.endsWith("小中学校")?"義務教育学校":name.endsWith("小学校")?"小学校":"中学校",documents:[]}));
         for(const s of m.schools){
           const link=list.find(row=>row[2]===s.name);
           if(link) s.recordUrl="/"+link[3];
@@ -326,6 +327,14 @@
         related.href = "explore.html?pref=" + encodeURIComponent(value("prefecture"));
         related.textContent = value("prefecture")+"の関連資料を検索";
       }
+    }
+    const cross = document.getElementById("map-cross");
+    if (cross) {
+      const params = new URLSearchParams({tab:"school"});
+      if(value("query").trim()) params.set("q",value("query").trim());
+      if(value("prefecture")) params.set("pref",value("prefecture"));
+      cross.href = "explore.html?" + params;
+      cross.textContent = value("query").trim() || value("prefecture") ? "同じ地域・検索語で学校別資料を探す" : "学校別資料を一覧で探す";
     }
     const scope = document.getElementById("research-query-scope");
     if (scope) scope.textContent = found.some(m => selection(m).schoolQuery)

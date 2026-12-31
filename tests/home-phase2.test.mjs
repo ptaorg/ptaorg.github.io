@@ -42,3 +42,13 @@ test('migrated explanations and past entries remain in existing research/about/j
  for(const s of ['掲載済みの更新記録','2026.09.10'])assert.ok(journal.includes(s),s);
  for(const s of ['PTA加入はなぜ「オプトイン」なのか','id="school-pta-boundary"','id="membership-in-practice"'])assert.ok(home.includes(s),s);
 });
+test('Every school archive is represented in the search catalogue',()=>{
+ const rows=JSON.parse(read('data/school-record-links.js').split(' = ')[1].trim().replace(/;$/,''));
+ const urls=new Set(rows.map(r=>r[3]));
+ const cities=JSON.parse(read('data/research-map-index.json')).municipalities;
+ for(const m of cities)for(const school of m.schools||[])if(school.url)urls.add(school.url.replace(/^\//,'').replace(/index\.html$/,''));
+ const pages=[...read('sitemap.xml').matchAll(/<loc>https:\/\/ptaorg.com\/(archive\/[^/]+\/[^/]+\/)<\/loc>/g)].map(m=>m[1]);
+ assert.ok(pages.length>500);
+ const missing=pages.filter(p=>!urls.has(p));
+ assert.deepEqual(missing,[]);
+});

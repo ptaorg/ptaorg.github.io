@@ -52,7 +52,7 @@
   /* ---------- search ---------- */
   const sitePages = () => {
     const records = new Map();
-    const key = url => url.replace(/^\//,'');
+    const key = url => url.replace(/^https?:\/\/(?:www\.)?ptaorg\.com\//i,'').replace(/^\//,'').replace(/(^|\/)index\.html$/, '$1');
     const put = p => { if(p.title && p.url) records.set(key(p.url),p); };
     const index = typeof window !== 'undefined' && Array.isArray(window.PTA_SITE_SEARCH_INDEX) ? window.PTA_SITE_SEARCH_INDEX : [];
     index.forEach(([title,url,desc])=>put({title:String(title||'').replace(/\s*[｜|]\s*PTA適正化推進委員会.*$/,''),url:String(url||''),desc:String(desc||'')}));
@@ -67,7 +67,10 @@
   };
   const has = (parts,q) => {
     const fields=parts.map(normalize);
-    return q.every(term=>fields.some(field=>field.includes(term)));
+    // Common short forms used in municipal and school documents.
+    const variants = {入会:["加入"],加入:["入会"],退会:["脱退"],引き落とし:["引落","口座振替"],引落:["引き落とし","口座振替"],名簿:["個人情報"],教委:["教育委員会"]};
+    q=q.map(term=>[term,...(variants[term]||[])]);
+    return q.every(group=>group.some(term=>fields.some(field=>field.includes(term))));
   };
   function matchedRecords({query='',prefecture='',schoolType='',topic='',includePages=false}){
     const q=normalize(query)?query.trim().split(/\s+/).map(normalize):null;const t=topicById(topic);
@@ -81,7 +84,7 @@
       const hit=existing.get(regionPrefecture+regionName+name);
       if(hit){hit.recordUrl=recordUrl;continue;}
       candidates.push({regionPrefecture,regionName,name,recordUrl,recordOnly:true,
-        type:name.endsWith('小学校')?'小学校':'中学校',regionId:regionName==='鹿児島市'?'catalog-kagoshima':'records-yamato'});
+        type:name.endsWith('小中学校')?'義務教育学校':name.endsWith('小学校')?'小学校':'中学校',regionId:data.map.municipalities.find(m=>m.name===regionName&&m.prefecture===regionPrefecture)?.id || (regionName==='鹿児島市'?'catalog-kagoshima':'records-yamato')});
     }
     const schools=candidates.filter(s=>{
       if(prefecture&&s.regionPrefecture!==prefecture)return false;
@@ -514,6 +517,65 @@
     });
   }
 
+  function readingPath(){
+    const main=document.querySelector("main");
+    if(!main)return;
+    const track=(event,category)=>window.gtag?.("event",event,{content_category:category});
+    main.addEventListener("click",e=>{
+      const a=e.target.closest("a[href]");
+      if(!a)return;
+      if(a.closest(".next-read,.reading-next,.research-note-links,.response-archive-links"))track("pta_related_click","related");
+      if(a.closest(".hero-lead,.front-links,.search-panel-side"))track("pta_home_choice",a.closest(".hero-lead")?"feature":a.hash&&a.pathname===location.pathname?"section":"page");
+      if(a.id==="map-cross")track("pta_map_search","school");
+    });
+    if(!/^\/(journal\/|research\/|guide-|yokohama-pta-fee-|shimosuwa-pta-|board-responses\.html|fee-collection\.html|personnel\.html|guideline\.html)/.test(location.pathname))return;
+    const article=main.querySelector("article.yf-page")||main;
+    const heads=[...article.querySelectorAll("h2")].filter(h=>!h.closest("nav,aside,details,form,.result-row")&&h.textContent.trim()&&h.offsetHeight);
+    if(heads.length>=4 && heads.length<=40){
+      let toc=article.querySelector('nav[aria-label*="目次"],.side-toc');
+      if(!toc && !article.querySelector('[class*="toc"],[id*="toc"]')){
+        toc=document.createElement("details");
+        toc.className="reading-index";
+        const summary=document.createElement("summary");
+        summary.textContent="目次（"+heads.length+"項目）";
+        toc.append(summary);
+        const list=document.createElement("ol");
+        heads.forEach((h,i)=>{
+          if(!h.id)h.id="reading-part-"+i;
+          const a=document.createElement("a");
+          a.href="#"+encodeURIComponent(h.id);
+          a.textContent=h.textContent.trim();
+          const li=document.createElement("li");
+          li.append(a);list.append(li);
+        });
+        toc.append(list);
+        article.querySelector("h1")?.after(toc);
+      }
+      if(toc?.isConnected && "IntersectionObserver" in window){
+        const links=[...toc.querySelectorAll('a[href^="#"]')];
+        const observer=new IntersectionObserver(entries=>{
+          for(const entry of entries)if(entry.isIntersecting){
+            const active=links.find(a=>a.hash==="#"+entry.target.id);
+            if(!active)continue;
+            links.forEach(a=>a.removeAttribute("aria-current"));
+            active.setAttribute("aria-current","location");
+          }
+        },{rootMargin:"-10% 0px -55% 0px"});
+        heads.forEach(h=>{const node=h.id?h:h.closest("section[id]");if(node)observer.observe(node);});
+      }
+    }
+    const thresholds=[50,90];
+    function depth(){
+      if(document.hidden)return;
+      const rect=article.getBoundingClientRect();
+      if(rect.height<innerHeight)return;
+      const percent=100*(innerHeight-rect.top)/rect.height;
+      while(thresholds.length&&percent>=thresholds[0])track("pta_read_"+thresholds.shift(),"article");
+      if(!thresholds.length)window.removeEventListener("scroll",depth);
+    }
+    window.addEventListener("scroll",depth,{passive:true});
+  }
+
   function tocSpy(){
     const links=[...document.querySelectorAll('.side-toc a[href^="#"]')];if(!links.length||!('IntersectionObserver' in window))return;
     const map=new Map(links.map(a=>[decodeURIComponent(a.getAttribute('href').slice(1)),a]));
@@ -523,6 +585,7 @@
   async function init(){
     chrome();
     initPtaMeasurement();
+    readingPath();
     if(document.body.dataset.page==='legacy'){document.querySelectorAll('[data-map]').forEach(renderMapEl);tocSpy();
       if(document.querySelector('[data-list-map]')){try{data=await loadData();await renderListMaps();}catch(e){console.error(e);}}
       return;}

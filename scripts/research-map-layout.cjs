@@ -69,6 +69,7 @@ return `<section class="research-introduction" aria-labelledby="research-introdu
 <section id="research-results" aria-labelledby="research-results-title">
  <div class="research-list-heading"><h2 id="research-results-title">自治体の評価・資料を見る</h2><p>資料を確認した自治体から掲載しています。詳しい学校資料は個別のページで確認できます。</p></div>
  <p hidden id="research-empty">一致する自治体がありません。自治体名の一部で検索するか、条件を解除してください。 <a hidden id="research-related-pref" href="explore.html">関連資料を検索</a></p>
+ <a class="map-cross" href="explore.html?tab=school" id="map-cross">学校別資料を一覧で探す</a>
  <p id="research-query-scope" class="research-scope"></p>
  <div class="research-region-grid research-region-featured">${featured.map(regionCard).join("")}</div>
  ${remaining.length?`<details class="research-more" id="research-more-regions"><summary>そのほかの自治体・地域を表示（${remaining.length}地域）</summary><div class="research-region-grid research-region-remaining">${remaining.map(regionCard).join("")}</div></details>`:""}

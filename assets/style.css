@@ -1548,3 +1548,17 @@ body[data-page="home"] #boundary .home-boundary-more{
     outline-offset: 3px;
   }
 }
+
+/* Article navigation and transfer from the map to the school index */
+#board-query, #research-query, main h2[id^="reading-part-"] {scroll-margin-top:7rem}
+.reading-index,.reading-next {margin:1.5rem auto;border-block:1px solid #ced8df;padding:.5rem 0;max-width:48rem}
+.reading-index summary {cursor:pointer;padding:.75rem 0;font-weight:600}
+.reading-index ol {padding-inline-start:1.6rem}
+.reading-index a,.reading-next a,body a.map-cross {
+  display:inline-flex;align-items:center;min-height:44px;min-width:44px;
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;text-underline-offset:.25em;
+}
+.reading-next {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}
+.reading-index a[aria-current],.yf-page nav a[aria-current],.hero-lead a {
+  text-decoration:underline;text-underline-offset:.25em;font-weight:700;
+}
