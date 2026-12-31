@@ -9,6 +9,41 @@
     const old = (window.PTA_BOARD_RESPONSE_INDEX || {}).details || [];
     const municipalities = (window.PTA_BOARD_RESPONSE_INDEX || {}).municipalities || [];
     const supplement = [...document.querySelectorAll('[data-board-update]')];
+    for(const article of supplement){
+      const title=article.querySelector(':scope > h3');
+      if(!title)continue;
+      const fold=document.createElement('details'), summary=document.createElement('summary');
+      const body=document.createElement('div');
+      fold.className='record-fold';
+      body.className='record-copy';
+      summary.append(title);
+      const statusText=document.createElement('small');
+      statusText.textContent=article.dataset.status || '回答記録';
+      summary.insertAdjacentElement('beforeend',statusText);
+      body.append(...article.childNodes);
+      fold.append(summary,body);
+      article.append(fold);
+    }
+    function reveal(link){
+      const target=document.getElementById(link.slice(1));
+      if(!target || target.hidden)return;
+      const fold=target.querySelector(':scope > .record-fold');
+      if(fold){
+        fold.open=true;
+        requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+      }
+    }
+    window.addEventListener('hashchange',()=>reveal(location.hash));
+    document.addEventListener('click',e=>{
+      const link=e.target.closest('a[href^="#"]');
+      if(link)reveal(link.hash);
+    });
+    let beforePrint=[];
+    window.addEventListener('beforeprint',()=>{
+      beforePrint=[...document.querySelectorAll('#main details:not([open])')];
+      beforePrint.forEach(d=>d.open=true);
+    });
+    window.addEventListener('afterprint',()=>beforePrint.forEach(d=>d.open=false));
     const full = [...document.querySelectorAll('[data-full-response]')];
     const oldItems = [...document.querySelectorAll('#responseBodiesContent .response-item')];
     const oldSearch = document.getElementById('muniSearch');
@@ -76,8 +111,8 @@
     }
     const params = new URLSearchParams(location.search);
     query.value = params.get('boardQuery') || ''; topic.value = params.get('boardTopic') || ''; status.value = params.get('boardStatus') || '';
-    form.addEventListener('submit', e => { e.preventDefault(); update(); });
-    form.addEventListener('input', update); form.addEventListener('change', update);
+    form.addEventListener('submit', e => { e.preventDefault(); update(); document.getElementById('board-query-status').scrollIntoView({block:'start'}); });
+    form.addEventListener('input', update);
     form.addEventListener('reset', event => {
       event.preventDefault();
       query.value = ''; topic.value = ''; status.value = '';
@@ -88,6 +123,7 @@
     if (oldSearch) oldSearch.addEventListener('input', () => { query.value = oldSearch.value; update(); });
     document.getElementById('board-retry')?.addEventListener('click',()=>{form.reset();query.focus();});
     update();
+    reveal(location.hash);
   }
   document.addEventListener('DOMContentLoaded', init);
 })();
