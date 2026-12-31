@@ -1490,7 +1490,7 @@ body[data-page="home"] #boundary .home-boundary-more{
 @media screen {
   body :is(
     nav.os2-breadcrumb, nav.support-breadcrumb, nav[aria-label="パンくず"]:not(.breadcrumb),
-    nav.next-read, nav.research-note-links, nav.response-archive-links,
+    nav.kit-direct-links, nav.next-read, nav.research-note-links, nav.response-archive-links,
     nav.map-index-links, nav.knav, .research-pathways__shortcuts,
     nav.home-boundary-more, nav.law-toc, nav[aria-label$="章の目次"]
   ) a[href] {

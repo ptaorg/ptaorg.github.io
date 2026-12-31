@@ -44,7 +44,9 @@ jobs:
           for(const item of data.results.filter(x=>x.kind!=='ok')){
             console.log('PHASE6G_UNVERIFIED='+JSON.stringify({url:item.url,kind:item.kind,status:item.status,used_on:item.used_on,final:item.final,error:item.error||''}));
           }
-          if(data.by_kind.possible_404)process.exitCode=1;
+          const changed=data.results.filter(x=>x.kind==='possible_404'&&!x.marked || x.kind==='ok'&&x.marked);
+          console.log('LINK_STATUS_CHANGES='+JSON.stringify(changed.map(x=>x.url)));
+          if(changed.length)process.exitCode=1;
           NODE
       - uses: actions/upload-artifact@v4
         if: always()

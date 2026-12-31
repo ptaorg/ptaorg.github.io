@@ -19,8 +19,11 @@ for(const p of pages){
   const original=m[2].replace(/&amp;/g,'&').split('#')[0];
   let parsed;try{parsed=new URL(original)}catch{continue}
   if(parsed.hostname==="ptaorg.com"||!safe(parsed))continue;
-  if(!index.has(original))index.set(original,{original,display:redacted(original),pages:new Set()});
-  index.get(original).pages.add(p);
+  if(!index.has(original))index.set(original,{original,display:redacted(original),pages:new Set(),marked:true});
+  const entry=index.get(original);
+  entry.pages.add(p);
+  const end=html.indexOf('</a>',m.index);
+  if(end<0||!html.slice(m.index,end).includes('data-http-status="404"'))entry.marked=false;
  }
 }
 async function call(url,method){
@@ -57,7 +60,7 @@ const results=Array(urls.length);let counter=0;
 await Promise.all(Array.from({length:12},async()=>{
  while(counter<urls.length){
   const pos=counter++,entry=urls[pos],r=await inspect(entry.original);
-  results[pos]={url:entry.display,used_on:[...entry.pages].slice(0,8),occurrences:entry.pages.size,...r};
+  results[pos]={url:entry.display,used_on:[...entry.pages].slice(0,8),marked:entry.marked,occurrences:entry.pages.size,...r};
   if(pos%100===0)console.log('HTTP checked '+(pos+1)+'/'+urls.length);
  }
 }));
